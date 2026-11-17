@@ -2694,7 +2694,7 @@ if (!existsSync(distPath)) {
       // differentiator from the body. Framing the split as "Desktop and Web vs
       // Mobile", and listing Windows only on our side, put that claim back.
       title: 'Stop Biting vs SmartBehavior: Which Fits Where You Bite?',
-      description: 'SmartBehavior has native iPhone, Android and Windows apps and showed $0.99 on the US App Store; Stop Biting is $2.99/mo or $29/yr on Mac, Windows and browser.',
+      description: 'SmartBehavior has native iPhone, Android and Windows apps and showed $4.99 on the US App Store; Stop Biting is $2.99/mo or $29/yr on Mac, Windows and browser.',
       date: '2026-08-11',
     },
     '/compare/stop-biting-vs-habitaware': {

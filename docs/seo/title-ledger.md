@@ -218,3 +218,14 @@ only reads the literals in `server.js`. The two overruns above got in on 2026-10
 - New description (148 chars): `Nailed is free on its site and the Mac App Store, so price is its win. Stop Biting adds Windows, the browser, deeper tracking. An honest comparison.`
 - Why it changed despite the freeze: on 2026-11-11 nailedapp.io read "Free · macOS only" and no longer contained "$4.99" (checked with a browser User-Agent; the US Mac App Store listing still shows Free, `offers.price` 0, `hasInAppPurchases` false). The old description said the two sources disagreed, which is no longer true. `title` and the h1 are untouched. The page body was corrected in the same commit, as the `COMPARE_META` comment requires.
 - Also corrected in the same commit, body only: Nailed's macOS requirement (the listing now says macOS 13.0 or later, the pages said 12) on `/compare/stop-biting-vs-nailed`, `/compare/ai-detection-apps` and `/blog/best-apps-to-stop-nail-biting`.
+
+## Correctness change, 2026-11-17 (series 7, competitor price re-check)
+
+| Date | URL | What changed | Baseline | Evaluate on |
+|---|---|---|---|---|
+| 2026-11-17 | `/compare/stop-biting-vs-smartbehavior` | description only (`COMPARE_META` in `server.js`, mirrored in `public/llms.txt`): "showed $0.99" to "showed $4.99" | not in the top-20 list and not in this ledger; metadata last changed 2026-10-23 | not a CTR experiment; no evaluation |
+
+- Old description: `SmartBehavior has native iPhone, Android and Windows apps and showed $0.99 on the US App Store; Stop Biting is $2.99/mo or $29/yr on Mac, Windows and browser. An honest comparison.`
+- New: same text with `$4.99`. Same length. `title` untouched.
+- Why it changed despite the freeze: Apple's lookup API (id 6752805381, country=us) returns formattedPrice "$4.99" on 2026-11-17 (version 1.4 unchanged), so the description quoted a price the listing no longer shows. Same reason as the Nailed correction of 2026-11-11.
+- Body-only corrections in the same commit, from a re-read of every vendor in the fact-check log (`src/data/comparePages.ts`): Pavlok has a 6-month money-back guarantee (our 8 Oct read missed it and said none was stated); HabitAware prices now stated (Keen2 $169, regular $179; Keen3 preorder with a year of Pro $199); Unbite's in-app purchases ($17.99 annual, $2.99 weekly); Streaks wording and the "heart rate and blood pressure" goals its site no longer lists (`/compare/habit-tracking-apps`); Mavala Stop price in `/blog/stop-biting-vs-mavala-stop` ($19 on mavala.us, was "$10-$12"). Unchanged on purpose: Pavlok's dated October prices (the store was in a Black Friday sale), re-check after the sale.

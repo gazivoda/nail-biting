@@ -212,7 +212,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Comparison",
     readingMinutes: 12,
     datePublished: "2026-04-19",
-    dateModified: "2026-11-11",
+    dateModified: "2026-11-17",
   },
   {
     slug: "stop-biting-vs-mavala-stop",
@@ -221,7 +221,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Comparison",
     readingMinutes: 4,
     datePublished: "2026-04-19",
-    dateModified: "2026-10-23",
+    dateModified: "2026-11-17",
   },
   {
     slug: "nail-biting-adhd",

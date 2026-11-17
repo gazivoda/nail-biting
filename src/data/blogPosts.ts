@@ -1022,7 +1022,7 @@ BLOG_POSTS.push({
   tag: 'Comparison',
   readingMinutes: 12,
   datePublished: '2026-04-19',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-17',
   ogImage: '/og/best-apps-to-stop-nail-biting.png',
   sections: [
     {
@@ -1031,7 +1031,7 @@ BLOG_POSTS.push({
     },
     {
       heading: 'Camera apps: alerts while your hand is near your mouth',
-      body: `Stop Biting uses a computer webcam and on-device hand and face tracking to alert when a fingertip stays close to the mouth. Camera frames are processed locally. Proximity is a proxy for biting: false alarms and missed episodes are possible, and it cannot monitor you away from the camera.\n\nIts alert is intended as an awareness aid. Habit Reversal Training (HRT) combines awareness training with other components, including competing responses and social support. Evidence for that treatment package is not evidence that a particular app produces the same results.\n\nStop Biting costs $2.99/month or $29/year after a free ${TRIAL_HYPHEN} trial, with no credit card required to start.\n\nThere are other camera apps. Our 10 September 2026 vendor check recorded Hands Off for Mac and Windows and SmartBehavior with iOS and Android apps. Both describe support for behaviours beyond nail biting. Hands Off's homepage, rechecked on 23 October, says it costs €2.99/month with a 3-day trial. SmartBehavior's September store price was $0.99; confirm its current listing before buying.\n\nNailed is a macOS menu bar app. On 23 October 2026, both its official site and its linked US Mac App Store listing showed it as free; both still did on 11 November 2026, when the listing required macOS 13.0 or later and a Mac with an Apple M1 chip or later.`,
+      body: `Stop Biting uses a computer webcam and on-device hand and face tracking to alert when a fingertip stays close to the mouth. Camera frames are processed locally. Proximity is a proxy for biting: false alarms and missed episodes are possible, and it cannot monitor you away from the camera.\n\nIts alert is intended as an awareness aid. Habit Reversal Training (HRT) combines awareness training with other components, including competing responses and social support. Evidence for that treatment package is not evidence that a particular app produces the same results.\n\nStop Biting costs $2.99/month or $29/year after a free ${TRIAL_HYPHEN} trial, with no credit card required to start.\n\nThere are other camera apps. Our 10 September 2026 vendor check recorded Hands Off for Mac and Windows and SmartBehavior with iOS and Android apps. Both describe support for behaviours beyond nail biting. Hands Off's homepage, rechecked on 23 October, says it costs €2.99/month with a 3-day trial. SmartBehavior's US App Store price was $0.99 in September and $4.99 on 17 November 2026; confirm its current listing before buying.\n\nNailed is a macOS menu bar app. On 23 October 2026, both its official site and its linked US Mac App Store listing showed it as free; both still did on 11 November 2026, when the listing required macOS 13.0 or later and a Mac with an Apple M1 chip or later.`,
       list: [
         `For a browser-based alert at your desk: compare Stop Biting's setup and limits with the installed camera apps.`,
         `For several BFRBs: check which specific behaviours Hands Off and SmartBehavior say they cover.`,
@@ -1056,7 +1056,7 @@ BLOG_POSTS.push({
     },
     {
       heading: 'Also worth knowing: a photo tracker and a wrist sensor',
-      body: `NailKeeper and HabitAware serve different contexts from a desktop webcam. Their details below retain the October check dates from our earlier comparisons; confirm current features and prices before buying.\n\nNailKeeper describes photo tracking, a quit timer and photo reminders on iPhone and Android. Its US App Store listing on 6 October 2026 showed a free download with in-app purchases of $4.99, $9.99 and $19.99. The site, rechecked on 23 October, still describes photos and a timer. We found no real-time detection described there, which is a statement about the page rather than a test of the app.\n\nHabitAware's Keen2 bracelet is a wearable. Its site says it vibrates when it detects the behaviour and names hair pulling, skin picking and nail biting. It can be worn away from a computer. Our 5 October check did not record a bracelet price; that is a gap in our comparison, not a claim that the vendor has no published price.`,
+      body: `NailKeeper and HabitAware serve different contexts from a desktop webcam. Their details below retain the October check dates from our earlier comparisons; confirm current features and prices before buying.\n\nNailKeeper describes photo tracking, a quit timer and photo reminders on iPhone and Android. Its US App Store listing on 6 October 2026 showed a free download with in-app purchases of $4.99, $9.99 and $19.99. The site, rechecked on 23 October, still describes photos and a timer. We found no real-time detection described there, which is a statement about the page rather than a test of the app.\n\nHabitAware's Keen2 bracelet is a wearable. Its site says it vibrates when it detects the behaviour and names hair pulling, skin picking and nail biting. It can be worn away from a computer. Our 5 October check did not record a bracelet price. On 17 November 2026 its US store listed the Keen2 bracelet at $169 (regular $179) and a Keen3 preorder at $199; sales run, so verify with the vendor.`,
       html: `<p>Side-by-side pages: <a href="/compare/stop-biting-vs-nailkeeper">Stop Biting vs NailKeeper</a> and <a href="/compare/stop-biting-vs-habitaware">Stop Biting vs HabitAware (Keen)</a>.</p>`,
     },
     {
@@ -1098,10 +1098,10 @@ BLOG_POSTS.push({
     <tr><td><strong>Physical barriers</strong> (gloves, cots)</td><td>A physical barrier while worn</td><td>Where practical for the activity</td><td>Varies by product</td></tr>
     <tr><td><strong>Habitica / Streaks</strong> (habit trackers)</td><td>Manual habit entries</td><td>Where you can use the app</td><td>Check the individual app's current listing</td></tr>
     <tr><td><strong>NailKeeper</strong> (photo tracker)</td><td>Photos, a quit timer and reminders; real-time detection not described</td><td>iPhone and Android</td><td>Free; in-app $4.99–$19.99 (US App Store, 6 Oct 2026)</td></tr>
-    <tr><td><strong>HabitAware Keen2</strong> (wrist sensor)</td><td>Vibrates when it detects the behaviour, per its site</td><td>Wherever worn</td><td>No price recorded in our 5 Oct 2026 check; verify with vendor</td></tr>
+    <tr><td><strong>HabitAware Keen2</strong> (wrist sensor)</td><td>Vibrates when it detects the behaviour, per its site</td><td>Wherever worn</td><td>$169 (regular $179) on its US store, 17 Nov 2026; Keen3 preorder $199; verify with vendor</td></tr>
     <tr><td><strong>Pavlok</strong> (wearable)</td><td>Its nail-biting page describes triggering the shock yourself</td><td>Wherever worn</td><td>$99.99–$134.99 devices shown, plus a $19/mo option (8 Oct 2026)</td></tr>
     <tr><td><strong>BiteLess</strong> (Apple Watch)</td><td>Automatic alerts, per its listing</td><td>Apple Watch and iPhone, left wrist in the checked version</td><td>In-app $9.99/mo or $69.99/yr (US App Store, 8 Oct 2026)</td></tr>
-    <tr><td><strong>Unbite</strong> (tap-logging tracker)</td><td>Tap logging of urges, episodes and triggers; camera detection not described</td><td>iPhone and iPad (iOS 16.4+)</td><td>Free download; premium subscription after a free trial (US App Store, 13 Oct 2026)</td></tr>
+    <tr><td><strong>Unbite</strong> (tap-logging tracker)</td><td>Tap logging of urges, episodes and triggers; camera detection not described</td><td>iPhone and iPad (iOS 16.4+)</td><td>Free download; premium subscription after a free trial, in-app purchases listed as Annual Full Access $17.99 and Weekly Full Access $2.99 (US App Store, 17 Nov 2026)</td></tr>
     <tr><td><strong>HabitCam</strong> (webcam app)</td><td>Local webcam detection, per its site</td><td>Windows and Linux computer with webcam</td><td>$19.99 launch lifetime price, regularly $39.99; 7-day trial (13 Oct 2026)</td></tr>
     <tr><td><strong>NailBiteMenu</strong> (Mac menu bar app)</td><td>On-device camera detection, per its README</td><td>Mac with camera</td><td>No price found; described as open source (13 Oct 2026)</td></tr>
   </tbody>
@@ -1134,7 +1134,7 @@ BLOG_POSTS.push({
   tag: 'Comparison',
   readingMinutes: 4,
   datePublished: '2026-04-19',
-  dateModified: '2026-10-23',
+  dateModified: '2026-11-17',
   ogImage: '/og/stop-biting-vs-mavala-stop.png',
   sections: [
     {
@@ -1148,7 +1148,7 @@ BLOG_POSTS.push({
         'Mechanism — Stop Biting: AI webcam detection fires an alert before the bite. Mavala Stop: bitter taste deters on contact.',
         'Works away from screen — Stop Biting: No (screen-time only). Mavala Stop: Yes (works 24/7).',
         'Effective for established habits — Stop Biting: Strong (awareness mechanism directly addresses automaticity). Mavala Stop: Variable (habituation risk within 2–3 weeks).',
-        `Price — Stop Biting: $2.99/month or $29/year with ${TRIAL_HYPHEN} free trial. Mavala Stop: ~$10–$12 one-time purchase.`,
+        `Price — Stop Biting: $2.99/month or $29/year with ${TRIAL_HYPHEN} free trial. Mavala Stop: $19 a bottle on Mavala’s US site (17 November 2026), £14.60 on its UK site.`,
         'Privacy — Stop Biting: detection runs on your device and no camera data is sent while it runs. Mavala Stop: physical product, no data.',
         'Addresses root trigger — Stop Biting: Yes (builds awareness). Mavala Stop: No (deterrent only).',
       ],
@@ -1164,12 +1164,12 @@ BLOG_POSTS.push({
     },
     {
       heading: 'Which should you use?',
-      body: `Choose Mavala Stop if you bite across all contexts (not mainly at a screen), have a mild or early-stage habit, want the simplest possible solution, or want monitoring that works 24/7 including during sleep.\n\nChoose Stop Biting if most of your biting happens at the computer, you have an established habit where awareness interruption is needed, or privacy matters: detection runs on your device and no camera data is sent while it runs.\n\nUse both if you bite in multiple contexts. Stop Biting handles screen time; Mavala handles everything else. The combination costs under $15/month (Mavala is a one-off purchase) and provides the closest thing to full-day monitoring available without a dedicated wearable.\n\nDisclosure: Stop Biting is our product. We've tried to present both tools honestly — the evidence for Mavala Stop's mechanism is real and it works for many people, particularly casual biters and those with early-stage habits.`,
+      body: `Choose Mavala Stop if you bite across all contexts (not mainly at a screen), have a mild or early-stage habit, want the simplest possible solution, or want monitoring that works 24/7 including during sleep.\n\nChoose Stop Biting if most of your biting happens at the computer, you have an established habit where awareness interruption is needed, or privacy matters: detection runs on your device and no camera data is sent while it runs.\n\nUse both if you bite in multiple contexts. Stop Biting handles screen time; Mavala handles everything else. The combination is $2.99/month plus the cost of a Mavala bottle ($19 on Mavala’s US site on 17 November 2026), and provides the closest thing to full-day monitoring available without a dedicated wearable.\n\nDisclosure: Stop Biting is our product. We've tried to present both tools honestly — the evidence for Mavala Stop's mechanism is real and it works for many people, particularly casual biters and those with early-stage habits.`,
     },
     {
       heading: 'Frequently asked questions',
       body: `Answers to the questions people ask most about these tools.`,
-      html: `<h3>Can you use Stop Biting and Mavala Stop together?</h3><p>Yes — they work through different mechanisms and cover different contexts. Mavala handles biting when you're away from a screen; Stop Biting handles biting during computer use. The combination costs under $15/month and provides the closest thing to full-day monitoring without a dedicated wearable.</p><h3>Is Mavala Stop the same as Orly No Bite?</h3><p>Both use denatonium benzoate as the active bitter ingredient. The main differences are formulation (Orly markets a longer-wear formula), availability (Mavala is more widely distributed in Europe), and price (roughly equivalent). If one isn't available in your region, the other is a direct substitute.</p>`,
+      html: `<h3>Can you use Stop Biting and Mavala Stop together?</h3><p>Yes — they work through different mechanisms and cover different contexts. Mavala handles biting when you're away from a screen; Stop Biting handles biting during computer use. The combination is $2.99/month plus the cost of a Mavala bottle ($19 on Mavala’s US site on 17 November 2026), and provides the closest thing to full-day monitoring without a dedicated wearable.</p><h3>Is Mavala Stop the same as Orly No Bite?</h3><p>Both use denatonium benzoate as the active bitter ingredient. The main differences are formulation (Orly markets a longer-wear formula), availability (Mavala is more widely distributed in Europe), and price (roughly equivalent). If one isn't available in your region, the other is a direct substitute.</p>`,
     },
     MEDICAL_DISCLAIMER_SECTION,
   ],
