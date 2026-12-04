@@ -342,3 +342,13 @@ Commit the page first, then sync, then commit the generated files.
 **Merged-tree sweep: boot `startRigFrom` from scripts/flags-off-diff/rig.mjs around the built dist and fetch every sitemap URL with a crawler user agent**, flags off and on. Asserting the new raw-HTML header on all 188 posts took one small script; keep it next to the gates.
 
 **`cd` in the shell tool persists.** A `cd docs/off-site-kit` for a sed moved the working directory for later calls. Use `cd /repo && ...` or absolute paths for every command.
+
+## 2026-12-04 — series 8 (StepTo skills pointed at this repo)
+
+**Skills written for another repo carry that repo's paths and facts.** /stepto-seo-geo and /stepto-aeo `cd` into stepto-website and quote StepTo's approved facts; invoked from nail-habit-app they are a method, not a script. Ask which site before launching browser lanes, and write this product's own facts into the brief.
+
+**A fact-check date sentence goes stale when a later correction lands in only one answer.** Five FAQ intros still said "every answer rests on the same 10 September check" after 11 and 17 November corrections. When correcting one vendor fact, grep the page for "same .* check" and "re-verified .* on" and re-date them.
+
+**Write a product's platform exactly as the site states it in probe briefs.** "Mac, Windows and browser" made four correct "browser app" answers look like wrong claims. The product is a PWA in a browser on Mac or Windows.
+
+**The owner's Chrome is signed in to Perplexity, so the logged-out condition of 11-09 cannot be reproduced there**, and the free limit hit after one query. Record the condition change; do not compare signed-in counts with the logged-out baseline.
