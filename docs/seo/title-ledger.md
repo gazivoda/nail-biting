@@ -229,3 +229,19 @@ only reads the literals in `server.js`. The two overruns above got in on 2026-10
 - New: same text with `$4.99`. Same length. `title` untouched.
 - Why it changed despite the freeze: Apple's lookup API (id 6752805381, country=us) returns formattedPrice "$4.99" on 2026-11-17 (version 1.4 unchanged), so the description quoted a price the listing no longer shows. Same reason as the Nailed correction of 2026-11-11.
 - Body-only corrections in the same commit, from a re-read of every vendor in the fact-check log (`src/data/comparePages.ts`): Pavlok has a 6-month money-back guarantee (our 8 Oct read missed it and said none was stated); HabitAware prices now stated (Keen2 $169, regular $179; Keen3 preorder with a year of Pro $199); Unbite's in-app purchases ($17.99 annual, $2.99 weekly); Streaks wording and the "heart rate and blood pressure" goals its site no longer lists (`/compare/habit-tracking-apps`); Mavala Stop price in `/blog/stop-biting-vs-mavala-stop` ($19 on mavala.us, was "$10-$12"). Unchanged on purpose: Pavlok's dated October prices (the store was in a Black Friday sale), re-check after the sale.
+
+## 2026-12-04 read of the 2026-10-27 rows, and one new experiment (series 8)
+
+Read through the owner's Chrome, read-only; numbers and date ranges in `docs/seo/audits/2026-12-04/gsc-data.md`. Push date taken as 2026-10-27 (merge date; the reflog no longer reaches it).
+- Four pooled pages (pinworm, toenails, acrylics, fingerprints): **no detectable effect.** Pooled CTR 0.79% before, 0.28% after, 7 clicks in each window; three of four pages fell; no page moved more than 0.6 positions. Per rule 4, leave these titles alone; do not try another variant.
+- alternatives: not readable (position moved 3). finger-tape: no detectable effect from the description (position moved 2.0; the 10-20 retitle falls inside the before window). swallowing-fingernails: evaluate after 2026-12-07 as planned.
+
+| Date | URL | What changed | Baseline (28 d, 2026-11-05 to 2026-12-02) | Evaluate on |
+|---|---|---|---|---|
+| 2026-12-04 | `/blog/nail-biting-cancer` | description only | 1 click / 1,295 impr / 0.1% / pos 7.2 (previous 28 d: 1 / 782 / 0.1% / 6.3) | 2027-01-08 |
+
+- Old: `No study shows nail biting causes cancer. What a case report, a 261-patient nail cancer study and a melanonychia study found, and which signs need a doctor.`
+- New (158): `No study shows nail biting causes cancer. What the 2018 thumb melanoma story, a case report and a 261-patient study found, and which nail signs need a doctor.`
+- Hypothesis and test from `docs/seo/audits/2026-11-06/sxo-health-worry.md` (proposal 3): the trigger for these searches is the viral 2018 story, which the body has covered since 2026-11-09. Condition "finished ramping": weekly impressions 388, 368, 405, 265, 275, 350, no upward trend. Metric: pooled clicks on the cancer phrasings, 28 days after against 28 days before, with position within 2 of 7.2. Win: 5 or more clicks on comparable impressions. Failed if 2 or fewer: the AI Overview absorbs the click; stop editing this snippet.
+- Held, not applied: the nail-polish description (proposal 5). Its date condition is met, but the page became the site's top clicker after the 2026-11-06 body edit (4 clicks / 1,056 impr to 19 / 4,001 in the next 28 days, position 9.8 to 8.7). Changing the snippet now would make that gain unreadable. Re-read on 2027-01-08.
+- Body-only, no metadata change: `/blog/nail-biting-finger-tape` (AAD tape sentence and source; its 2026-11-27 evaluation is over), `/blog/best-apps-to-stop-nail-biting` (Pavlok price row re-dated to 4 December).

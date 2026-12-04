@@ -343,8 +343,8 @@ export const RULES = Object.freeze([
   lifetimeRule(
     'compare-pavlok-try',
     'Compare page: Stop Biting vs Pavlok, "What does Stop Biting do better"',
-    'It costs far less to try: $2.99/month or $29/year, against the device prices on Pavlok’s home page.',
-    usd => `It costs far less to try: $2.99/month, or $29/year, against the device prices on Pavlok’s home page. Stop Biting also has a one-time Lifetime plan at ${usd}.`,
+    'It costs far less to try: $2.99/month or $29/year, against the device prices in Pavlok’s store.',
+    usd => `It costs far less to try: $2.99/month, or $29/year, against the device prices in Pavlok’s store. Stop Biting also has a one-time Lifetime plan at ${usd}.`,
   ),
   lifetimeRule(
     'compare-nailed-is-subscription',

@@ -212,7 +212,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Comparison",
     readingMinutes: 12,
     datePublished: "2026-04-19",
-    dateModified: "2026-11-17",
+    dateModified: "2026-12-04",
   },
   {
     slug: "stop-biting-vs-mavala-stop",
@@ -1211,7 +1211,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Products",
     readingMinutes: 3,
     datePublished: "2026-07-24",
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-04",
   },
   {
     slug: "nail-biting-regular-nail-polish",
@@ -1423,7 +1423,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   {
     slug: "nail-biting-cancer",
     title: "Can Nail Biting Cause Cancer? What the Studies Show",
-    description: "No study shows nail biting causes cancer. What a case report, a 261-patient nail cancer study and a melanonychia study found, and which signs need a doctor.",
+    description: "No study shows nail biting causes cancer. What the 2018 thumb melanoma story, a case report and a 261-patient study found, and which nail signs need a doctor.",
     tag: "Health",
     readingMinutes: 6,
     datePublished: "2026-10-20",

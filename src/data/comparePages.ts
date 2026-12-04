@@ -105,7 +105,7 @@ function getHabitTrackingContent(): PageContent {
     sections: [
       {
         heading: 'Why can’t a habit tracker log nail biting accurately?',
-        body: 'Because logging requires noticing first: a manual log only records the episodes you noticed.\n\nHabit tracking apps like Habitica and Streaks require you to log each biting episode manually. Habitica’s own App Store listing describes the loop plainly: “When you do something in real life, check it off in the app.” This creates an immediate problem: you can only log episodes you notice.\n\nHow many episodes go unnoticed is not established. We found no study that measures it for nail biting, and a 2022 dermatology case report says nail biters are usually aware of the behavior (Cohen, Cureus 2022), so how much a manual log misses is unknown.\n\nManual tracking records the episodes you noticed. It provides no data on the ones you didn\'t, whatever their number.\n\nStreaks details in the table were verified against streaksapp.com on 10 September 2026.',
+        body: 'Because logging requires noticing first: a manual log only records the episodes you noticed.\n\nHabit tracking apps like Habitica and Streaks require you to log each biting episode manually. Habitica’s own App Store listing describes the loop plainly: “When you do something in real life, check it off in the app.” This creates an immediate problem: you can only log episodes you notice.\n\nHow many episodes go unnoticed is not established. We found no study that measures it for nail biting, and a 2022 dermatology case report says nail biters are usually aware of the behavior (Cohen, Cureus 2022), so how much a manual log misses is unknown.\n\nManual tracking records the episodes you noticed. It provides no data on the ones you didn\'t, whatever their number.\n\nStreaks details in the table were re-checked against streaks.app (formerly streaksapp.com) on 17 November 2026.',
         html: '<table><thead><tr><th></th><th>Manual habit trackers</th><th>Stop Biting</th></tr></thead><tbody>' +
           '<tr><td>How an episode gets recorded</td><td>You notice it, then log it yourself</td><td>Detected automatically by on-device AI and written to a timestamped log</td></tr>' +
           '<tr><td>Episodes it can capture</td><td>Only the ones that reached your conscious attention</td><td>Episodes that happen in front of the camera, whether or not you noticed them</td></tr>' +
@@ -131,7 +131,7 @@ function getHabitTrackingContent(): PageContent {
         body: 'Because a daily yes-or-no streak breaks immediately — it’s nearly impossible to go a full day without any biting in the first weeks of treatment — so it gives you no useful feedback.\n\nMost habit trackers measure streaks in days: did you complete the habit today? For nail biting cessation, a daily binary isn\'t useful — it\'s nearly impossible to go a full day without any biting in the first weeks of treatment, so the streak breaks immediately and provides no useful feedback.\n\nStop Biting tracks bite-free periods in hours and minutes. A 3-hour streak while working, then an alarm, then a 4-hour streak — this is the granularity that makes progress visible and gives users something to extend rather than something they\'ve already failed.',
       },
       faqSection(
-        'Short answers to the questions this page is most often asked, drawn from the sections above and from the same 10 September 2026 vendor check.',
+        'Short answers to the questions this page is most often asked, drawn from the sections above and from the vendor checks dated in them (Streaks last re-checked on 17 November 2026).',
         [
           ['Can I use a habit tracker to quit nail biting?', 'You can, as a journaling tool: it records the episodes you do notice, along with context and emotional state. That is useful data — it is just incomplete data for a habit that mostly runs below awareness.'],
           ['What’s the difference between manual logging and AI detection?', 'Manual logging captures only the episodes that reached your conscious attention. On-device AI detection writes a timestamped entry whenever it sees the behaviour in front of the camera, whether or not you noticed it.'],
@@ -664,6 +664,13 @@ function getWindowsContent(): PageContent {
 //       which favoured us. Prices are NOT re-stated: on 2026-11-17 the store was
 //       in a Black Friday sale and the home page no longer shows device prices,
 //       so the dated 8 October prices stay dated; re-check after the sale.
+//     CORRECTED 2026-12-04 — prices: a "Cyber Monday is here! 40% OFF + $20 in
+//       credit" sale was still running and the home page showed no device price.
+//       https://pavlok.com/products.json listed shock-clock-3 at 105.99
+//       (compare_at 159.99) and pavlok-ring from 105.99 (compare_at 159.99; a
+//       second variant 154.99 / 209.99); the menu reads "Try SC3 for $19/mo".
+//       The page now gives the 4 December sale prices with their date and keeps
+//       the October figures as history. Regular (non-sale) prices: re-check.
 //
 //   NailKeeper    https://nailkeeper.app and its App Store listing
 //     apps.apple.com/us/app/nailkeeper-stop-biting-nails/id1579004361 (both
@@ -692,6 +699,12 @@ function getWindowsContent(): PageContent {
 //       1 Year Pro Membership" at $199.00 (compare-at $249.00); the home page says
 //       "Preorder Keen3 Shipping January 2027. Includes one year of Keen3 Pro".
 //       Our pages said no price was stated. Black Friday sale prices: re-check.
+//     RE-CHECKED 2026-12-04 (products feed; product pages answered 429 to curl):
+//       Keen2 Bracelet 169.00 (compare_at 179.00, available false, home page
+//       shows "Sold out"); "Keen3 + Pro App" 199.00 (compare_at 249.00); home
+//       page still says "Shipping January 2027" and "one year of Keen3 Pro".
+//       The intro of /compare/stop-biting-vs-habitaware still said no bracelet
+//       price was stated, contradicting its own table; fixed.
 //
 //   Streaks       https://streaks.app      (streaksapp.com now answers 301 to it; re-fetched 2026-09-10 and 2026-11-17)
 //     CORRECTED 2026-11-17: the site was redesigned. Its Apple Health tasks are
@@ -917,7 +930,7 @@ function getVsSmartBehaviorContent(): PageContent {
     sections: [
       {
         heading: 'Stop Biting vs SmartBehavior: what’s the difference?',
-        body: 'Platform, mostly. SmartBehavior has native iOS and Android apps plus Windows; Stop Biting covers Mac, Windows and the browser, and publishes its pricing.\n\nDetails re-verified against smart-behavior.com and SmartBehavior’s App Store listing on 10 September 2026. Pricing and features change — confirm on the vendor’s site before deciding.',
+        body: 'Platform, mostly. SmartBehavior has native iOS and Android apps plus Windows; Stop Biting covers Mac, Windows and the browser, and publishes its pricing.\n\nDetails re-verified against smart-behavior.com and SmartBehavior’s App Store listing on 10 September 2026, and its App Store price again on 17 November 2026. Pricing and features change — confirm on the vendor’s site before deciding.',
         html: '<table><thead><tr><th></th><th>Stop Biting</th><th>SmartBehavior</th></tr></thead><tbody>' +
           '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>iOS, Android, Windows. No dedicated Mac app, but its App Store listing says the iPad app runs on a Mac with an Apple M1 chip or later</td></tr>' +
           '<tr><td>Native mobile app</td><td>No</td><td>Yes — iPhone and Android</td></tr>' +
@@ -948,7 +961,7 @@ function getVsSmartBehaviorContent(): PageContent {
         body: 'Choose SmartBehavior if: most of your biting happens away from a computer, you want a native iPhone or Android app, or you also struggle with skin picking or hair pulling on the go.\n\nChoose Stop Biting if: most of your biting happens at a desk, you want a browser app on a Mac rather than an iPad app running on one, you want a browser option for locked-down machines, you want published pricing with a free trial before paying, or you want habit-reversal coaching and incident history around the detector.',
       },
       faqSection(
-        'Every answer below rests on the same 10 September 2026 check of smart-behavior.com and its App Store listing.',
+        'Every answer below rests on the 10 September 2026 check of smart-behavior.com and its App Store listing; the price answer names its own, later check date.',
         [
           ['Does SmartBehavior work on a Mac?', 'Its website lists no dedicated macOS app, but its App Store listing states the iPad app runs on a Mac with an Apple M1 chip or later — so Apple Silicon Mac users get the iPad app rather than something built for a desktop.'],
           ['How much does SmartBehavior cost?', 'Its website publishes no pricing — the footer’s “Pricing” link doesn’t go anywhere. Its US App Store listing showed $4.99 when we checked on 17 November 2026 (it showed $0.99 in September), and storefront prices vary, so check your own.'],
@@ -976,7 +989,7 @@ function getAiDetectionAppsContent(): PageContent {
     sections: [
       {
         heading: 'Which apps detect nail biting in real time?',
-        body: 'Four, as of 10 September 2026: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device.\n\nAll details below were re-verified against each vendor’s public website, and their app store listings where those exist, on 10 September 2026. Pricing and features change — confirm before buying.',
+        body: 'Four, as of 10 September 2026: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device.\n\nAll details below were re-verified against each vendor’s public website, and their app store listings where those exist, on 10 September 2026; Nailed was re-checked on 11 November 2026 and SmartBehavior’s price on 17 November 2026. Pricing and features change — confirm before buying.',
         html: '<table><thead><tr><th></th><th>Stop Biting</th><th>Hands Off</th><th>Nailed</th><th>SmartBehavior</th></tr></thead><tbody>' +
           '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>Mac, Windows</td><td>macOS only; needs macOS 13+ and Apple M1 or later</td><td>iOS, Android, Windows; iPad app also runs on Apple Silicon Macs</td></tr>' +
           '<tr><td>Behaviors</td><td>Nail biting</td><td>Five BFRBs (nail biting, skin picking, brow/lash pulling, ear picking, nose picking listed)</td><td>Nail biting</td><td>Nail biting, skin picking, hair pulling, other BFRBs</td></tr>' +
@@ -1011,7 +1024,7 @@ function getAiDetectionAppsContent(): PageContent {
         body: 'Match the app to where your habit lives, not to feature counts.\n\nBite mainly at a computer, want tracking and a method around the alarm: Stop Biting — and the free trial needs no card, so testing it costs nothing.\n\nMultiple BFRBs (skin picking, brow pulling, ear picking) at a desktop: Hands Off.\n\nApple Silicon Mac user who wants nothing recurring: Nailed, which is free.\n\nBite mainly away from the computer, want it on your phone: SmartBehavior.\n\nWhichever you pick, the mechanism is the same evidence-aligned idea: automate the awareness that habit reversal training requires and the habit itself suppresses.',
       },
       faqSection(
-        'Every answer below rests on the same 10 September 2026 check of the four vendors’ own websites and app store listings.',
+        'Every answer below rests on the 10 September 2026 check of the four vendors’ own websites and app store listings; answers that depend on a later re-check name its date.',
         [
           ['Are there any free nail biting detection apps?', `Nailed is free on its own site and on its Mac App Store listing, which shows no in-app purchases (checked on 11 November 2026). Stop Biting has a ${TRIAL_HYPHEN} free trial that needs no credit card.`],
           ['Do these apps upload your camera feed?', 'No. All four process video on-device: Stop Biting and Nailed run MediaPipe models in WebAssembly, Hands Off states all processing is local, and SmartBehavior states it works 100% offline.'],
@@ -1231,7 +1244,7 @@ function getVsPavlokContent(): PageContent {
           '<tr><td>Who triggers it</td><td>The app, when it detects your hand nearing your mouth</td><td>On its nail biting page, you: by tapping the wristband or using the app remote when you catch yourself</td></tr>' +
           '<tr><td>Automatic nail biting detection</td><td>Yes, on-device AI through your webcam</td><td>Not described on the pages we checked</td></tr>' +
           '<tr><td>Where it works</td><td>Only in front of your computer webcam</td><td>Wherever you wear it</td></tr>' +
-          '<tr><td>Price</td><td>$2.99/month or $29/year</td><td>Its home page shows a Shock Clock 3 at $134.99, a Pavlok Ring at $99.99, and a $19/month subscription option</td></tr>' +
+          '<tr><td>Price</td><td>$2.99/month or $29/year</td><td>On 4 Dec 2026, during a sale, its store listed the Shock Clock 3 and the Pavlok Ring from $105.99 (regular $159.99), and its menu offered the Shock Clock 3 for $19/month</td></tr>' +
           `<tr><td>Free trial</td><td>${TRIAL_DAYS_TEXT}, no credit card</td><td>Not stated on the pages we checked</td></tr>` +
           '</tbody></table>',
       },
@@ -1245,26 +1258,26 @@ function getVsPavlokContent(): PageContent {
       },
       {
         heading: 'What does Stop Biting do better than Pavlok?',
-        body: `It catches the moment for you. On the nail biting page we read, Pavlok needs you to notice the biting and trigger the feedback yourself, which is the part that is hard when biting is automatic. Stop Biting detects the movement and alerts you without you having to catch it first. We found no automatic nail biting detection described on Pavlok’s pages, but we make no claim about every Pavlok model.\n\nIt needs no hardware and no shock. It runs in a browser tab, the ${TRIAL_HYPHEN} trial needs no card, and the alarm is a sound or a flash.\n\nIt costs far less to try: $2.99/month or $29/year, against the device prices on Pavlok’s home page.\n\nThe honest limit: it only sees biting that happens in front of your computer webcam.`,
+        body: `It catches the moment for you. On the nail biting page we read, Pavlok needs you to notice the biting and trigger the feedback yourself, which is the part that is hard when biting is automatic. Stop Biting detects the movement and alerts you without you having to catch it first. We found no automatic nail biting detection described on Pavlok’s pages, but we make no claim about every Pavlok model.\n\nIt needs no hardware and no shock. It runs in a browser tab, the ${TRIAL_HYPHEN} trial needs no card, and the alarm is a sound or a flash.\n\nIt costs far less to try: $2.99/month or $29/year, against the device prices in Pavlok’s store.\n\nThe honest limit: it only sees biting that happens in front of your computer webcam.`,
       },
       {
         heading: 'How much do Stop Biting and Pavlok cost?',
-        body: `Stop Biting: $2.99/month or $29/year, with a ${TRIAL_HYPHEN} free trial and no credit card required to start.\n\nPavlok: its home page on 8 October 2026 showed a Shock Clock 3 at $134.99, a Pavlok Ring at $99.99 and a $19/month subscription option for the Shock Clock 3. It did not state a price for the Pavlok 3. Its nail-biting page, read on 17 November 2026, offers a 6-month money-back guarantee. Prices change and sales run, so check pavlok.com for current prices.`,
+        body: `Stop Biting: $2.99/month or $29/year, with a ${TRIAL_HYPHEN} free trial and no credit card required to start.\n\nPavlok: on 4 December 2026, during a Cyber Monday sale, its store listed the Shock Clock 3 and the Pavlok Ring from $105.99 each (regular $159.99), and its menu offered the Shock Clock 3 for $19/month. On 8 October 2026 its home page had shown $134.99 and $99.99. It did not state a price for the Pavlok 3. Its nail-biting page, read on 17 November 2026, offers a 6-month money-back guarantee. Prices change and sales run, so check pavlok.com for current prices.`,
       },
       faqSection(
-        'Every answer below uses the same 8 October 2026 check of pavlok.com as the rest of this page.',
+        'Every answer below uses the 8 October 2026 check of pavlok.com behind the rest of this page; answers about price or the guarantee name their own, later check date.',
         [
           ['Does Pavlok use an electric shock?', 'Its home page describes feedback as an electric shock, vibration or a chime. Stop Biting uses none of these: it sounds an alarm, flashes the screen, or both.'],
           ['Does Pavlok detect nail biting automatically?', 'The nail biting page we read describes the user triggering the shock when they catch themselves biting. We found no automatic nail biting detection described there, and we make no claim about every Pavlok model. Stop Biting’s detection is automatic.'],
           ['Which works away from a computer?', 'Pavlok, because it is a wearable. Stop Biting only works in front of a webcam.'],
-          ['Which is cheaper to try?', `Stop Biting: a ${TRIAL_HYPHEN} free trial with no card, then $2.99/month or $29/year. Pavlok’s home page shows $99.99 for the ring and $134.99 for the Shock Clock 3.`],
+          ['Which is cheaper to try?', `Stop Biting: a ${TRIAL_HYPHEN} free trial with no card, then $2.99/month or $29/year. On 4 December 2026, during a sale, Pavlok’s store listed the ring and the Shock Clock 3 from $105.99 (regular $159.99).`],
         ],
       ),
       {
         heading: 'Which should you pick: Stop Biting or Pavlok?',
         body: 'Pick Pavlok if you want a wearable that works anywhere, you have several habits to change, and aversive feedback appeals to you.\n\nPick Stop Biting if you bite while you work at a computer, want the alert to come from the app rather than from you, and prefer not to use a shock.\n\nNeither is a medical treatment, and if your biting is severe or distressing, speak to a clinician.',
       },
-      verificationSection('Every Pavlok detail on this page (what it describes itself as, the feedback types, the nail biting use, the app, and the prices) was checked against pavlok.com and pavlok.com/pages/habit-nail-biting on 8 October 2026, and quoted phrases are Pavlok’s own. We looked for automatic nail biting detection and a Pavlok 3 price, did not find them on those pages, and state none. An earlier version of this page also said Pavlok states no refund or guarantee; that was wrong, because its nail-biting page says “We also offer a 6 month money back guarantee”, which we confirmed on 17 November 2026. We did not use claims about studies or success rates found in search results. We re-verify competitor details quarterly and date them here. Prices and features change: confirm on pavlok.com before buying.', ['https://pavlok.com/pages/habit-nail-biting']),
+      verificationSection('Every Pavlok detail on this page (what it describes itself as, the feedback types, the nail biting use, the app, and the prices) was checked against pavlok.com and pavlok.com/pages/habit-nail-biting on 8 October 2026, and quoted phrases are Pavlok’s own. We looked for automatic nail biting detection and a Pavlok 3 price, did not find them on those pages, and state none. An earlier version of this page also said Pavlok states no refund or guarantee; that was wrong, because its nail-biting page says “We also offer a 6 month money back guarantee”, which we confirmed on 17 November 2026. The prices were re-read on 4 December 2026 from pavlok.com and its store’s product list, during a sale (the October figures were $134.99 for the Shock Clock 3 and $99.99 for the ring). We did not use claims about studies or success rates found in search results. We re-verify competitor details quarterly and date them here. Prices and features change: confirm on pavlok.com before buying.', ['https://pavlok.com/pages/habit-nail-biting']),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
@@ -1342,7 +1355,7 @@ function getVsHabitAwareContent(): PageContent {
   return {
     title: 'Stop Biting vs HabitAware (Keen): Wrist Sensor or Webcam?',
     subtitle: 'A vibrating bracelet that senses hand movement versus an on-device webcam app that watches your hand reach your mouth: compared honestly',
-    intro: `Pick HabitAware’s Keen bracelet if you want something worn on your wrist that works away from a screen, or if you also pull hair or pick skin; pick Stop Biting if nail biting is your problem and you spend the hours you bite at a computer. Both interrupt the behavior at the moment it starts, which is the awareness step habit reversal training depends on. Stop Biting costs $2.99/month or $29/year with a ${TRIAL_HYPHEN} free trial and no card; HabitAware’s own pages we checked do not state a bracelet price, so this page does not quote one. Disclosure: Stop Biting is our product, and every HabitAware detail here was checked against habitaware.com on 5 October 2026.`,
+    intro: `Pick HabitAware’s Keen bracelet if you want something worn on your wrist that works away from a screen, or if you also pull hair or pick skin; pick Stop Biting if nail biting is your problem and you spend the hours you bite at a computer. Both interrupt the behavior at the moment it starts, which is the awareness step habit reversal training depends on. Stop Biting costs $2.99/month or $29/year with a ${TRIAL_HYPHEN} free trial and no card; on 4 December 2026 HabitAware’s US store listed the Keen2 bracelet at $169 (regular $179, shown as sold out) and a Keen3 preorder at $199 (regular $249). Disclosure: Stop Biting is our product, and every HabitAware detail here was checked against habitaware.com on 5 October 2026, with prices re-checked on 17 November and 4 December 2026.`,
     sections: [
       {
         heading: 'Stop Biting vs HabitAware: what’s the difference?',
@@ -1373,7 +1386,7 @@ function getVsHabitAwareContent(): PageContent {
         body: `Stop Biting: $2.99/month or $29/year, with a ${TRIAL_HYPHEN} free trial and no credit card required to start.\n\nHabitAware: the homepage and shop pages we checked on 5 October 2026 did not state a bracelet price. On 17 November 2026 its US store listed the Keen2 bracelet at $169 (regular $179) and a Keen3 preorder, with one year of Keen3 Pro included, at $199 (regular $249), shipping January 2027. It was running a Black Friday sale, so check habitaware.com for the current price. Hardware is normally a larger one-off cost than a $2.99 subscription, but compare the real figures before deciding.`,
       },
       faqSection(
-        'Every answer below uses the same 5 October 2026 check of habitaware.com as the rest of this page.',
+        'Every answer below uses the 5 October 2026 check of habitaware.com behind the rest of this page; the price answer names its own, later check date.',
         [
           ['Is HabitAware an app or a bracelet?', 'Its main product is a smart bracelet that vibrates on your wrist: the Keen2, with a newer Keen3 on preorder. Its site also lists a separate KeenLite Apple Watch app. Stop Biting is software only.'],
           ['Does HabitAware work for nail biting?', 'Yes. Its site names nail biting (onychophagia) alongside hair pulling and skin picking.'],

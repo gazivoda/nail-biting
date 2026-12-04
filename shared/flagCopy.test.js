@@ -276,7 +276,7 @@ describe('the Lifetime rules on the pages that quote our price', () => {
     expect(on('compare-ai-apps-cost')).toBe('Pricing is published: $2.99/month, $29/year (~$2.42/month) or $99 once, with a');
     expect(on('compare-nailed-cost')).toBe('Stop Biting: $2.99/month, $29/year (~$2.42/month) or $99 once for the Lifetime plan.');
     expect(on('compare-habitaware-plans')).toBe('It has published prices: $2.99/month, $29/year (about $2.42/month on the annual plan) or $99 once for the Lifetime plan.');
-    expect(on('compare-pavlok-try')).toBe('It costs far less to try: $2.99/month, or $29/year, against the device prices on Pavlok’s home page. Stop Biting also has a one-time Lifetime plan at $99.');
+    expect(on('compare-pavlok-try')).toBe('It costs far less to try: $2.99/month, or $29/year, against the device prices in Pavlok’s store. Stop Biting also has a one-time Lifetime plan at $99.');
     expect(on('compare-nailed-is-subscription')).toBe('Stop Biting is a subscription, or a one-time Lifetime plan, that adds');
     expect(on('compare-nailed-buys')).toBe('Stop Biting’s paid plans buy you things you may not need');
     expect(on('compare-nailed-pays')).toBe('What a Stop Biting plan pays for is the rest of the system');

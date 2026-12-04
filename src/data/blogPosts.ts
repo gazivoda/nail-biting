@@ -1022,7 +1022,7 @@ BLOG_POSTS.push({
   tag: 'Comparison',
   readingMinutes: 12,
   datePublished: '2026-04-19',
-  dateModified: '2026-11-17',
+  dateModified: '2026-12-04',
   ogImage: '/og/best-apps-to-stop-nail-biting.png',
   sections: [
     {
@@ -1099,7 +1099,7 @@ BLOG_POSTS.push({
     <tr><td><strong>Habitica / Streaks</strong> (habit trackers)</td><td>Manual habit entries</td><td>Where you can use the app</td><td>Check the individual app's current listing</td></tr>
     <tr><td><strong>NailKeeper</strong> (photo tracker)</td><td>Photos, a quit timer and reminders; real-time detection not described</td><td>iPhone and Android</td><td>Free; in-app $4.99–$19.99 (US App Store, 6 Oct 2026)</td></tr>
     <tr><td><strong>HabitAware Keen2</strong> (wrist sensor)</td><td>Vibrates when it detects the behaviour, per its site</td><td>Wherever worn</td><td>$169 (regular $179) on its US store, 17 Nov 2026; Keen3 preorder $199; verify with vendor</td></tr>
-    <tr><td><strong>Pavlok</strong> (wearable)</td><td>Its nail-biting page describes triggering the shock yourself</td><td>Wherever worn</td><td>$99.99–$134.99 devices shown, plus a $19/mo option (8 Oct 2026)</td></tr>
+    <tr><td><strong>Pavlok</strong> (wearable)</td><td>Its nail-biting page describes triggering the shock yourself</td><td>Wherever worn</td><td>From $105.99 in a sale (regular $159.99), plus a $19/mo option (4 Dec 2026)</td></tr>
     <tr><td><strong>BiteLess</strong> (Apple Watch)</td><td>Automatic alerts, per its listing</td><td>Apple Watch and iPhone, left wrist in the checked version</td><td>In-app $9.99/mo or $69.99/yr (US App Store, 8 Oct 2026)</td></tr>
     <tr><td><strong>Unbite</strong> (tap-logging tracker)</td><td>Tap logging of urges, episodes and triggers; camera detection not described</td><td>iPhone and iPad (iOS 16.4+)</td><td>Free download; premium subscription after a free trial, in-app purchases listed as Annual Full Access $17.99 and Weekly Full Access $2.99 (US App Store, 17 Nov 2026)</td></tr>
     <tr><td><strong>HabitCam</strong> (webcam app)</td><td>Local webcam detection, per its site</td><td>Windows and Linux computer with webcam</td><td>$19.99 launch lifetime price, regularly $39.99; 7-day trial (13 Oct 2026)</td></tr>
@@ -6105,13 +6105,13 @@ BLOG_POSTS.push(
     tag: 'Products',
     readingMinutes: 3,
     datePublished: '2026-07-24',
-    dateModified: '2026-10-30',
+    dateModified: '2026-12-04',
     ogImage: '/og/nail-biting-finger-tape.png',
     sections: [
       {
         heading: 'Is finger tape a practical barrier against nail biting?',
-        body: `No study we found has tested finger tape, plasters or finger covers as a way to stop nail biting. On 30 October 2026 we searched PubMed for "nail biting" with tape and got four results. Two were pinworm papers that use adhesive tape to collect eggs from the skin. The other two, a 2022 case report of three patients (Cohen) and a 2017 review (Singal and Daulatabad), mention tape only for habit-tic nail deformity, a groove caused by rubbing the nail fold, not for biting. Searches pairing nail biting with plaster, bandage and gloves found 0, 1 and 1 results. The bandage result is that 2017 review; the gloves result is a study of hand-to-mouth contact in workers.\n\nThe 2022 review by Lee and Lipner says that gloves or bandages around the fingers "are physical barriers that make biting more difficult", but that patients may find them unacceptable because they can interfere with daily activities, reduce sensation in the fingers and add to embarrassment in social settings. It reports no results for tape. Tape can be put on only the fingers you choose, which covers less of the hand than a glove. Whether that makes it easier to keep wearing has not been tested, and how tape suits work, typing or all-day wear differs from person to person.`,
-        html: `<p><strong>Sources for this section:</strong></p><ul><li>PubMed search "nail biting" AND tape, run 30 October 2026: 4 results. Same day, "nail biting" AND plaster: 0 results; AND bandage: 1; AND gloves: 1.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/35382180/" target="_blank" rel="noopener noreferrer">Cohen PR. Nail-Associated Body-Focused Repetitive Behaviors: Habit-Tic Nail Deformity, Onychophagia, and Onychotillomania. Cureus. 2022;14(3):e22818.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/27320768/" target="_blank" rel="noopener noreferrer">Singal A, Daulatabad D. Nail tic disorders: Manifestations, pathogenesis and management. Indian J Dermatol Venereol Leprol. 2017;83(1):19-26.</a></li></ul>`,
+        body: `No study we found has tested finger tape, plasters or finger covers as a way to stop nail biting. On 30 October 2026 we searched PubMed for "nail biting" with tape and got four results. Two were pinworm papers that use adhesive tape to collect eggs from the skin. The other two, a 2022 case report of three patients (Cohen) and a 2017 review (Singal and Daulatabad), mention tape only for habit-tic nail deformity, a groove caused by rubbing the nail fold, not for biting. Searches pairing nail biting with plaster, bandage and gloves found 0, 1 and 1 results. The bandage result is that 2017 review; the gloves result is a study of hand-to-mouth contact in workers.\n\nThe 2022 review by Lee and Lipner says that gloves or bandages around the fingers "are physical barriers that make biting more difficult", but that patients may find them unacceptable because they can interfere with daily activities, reduce sensation in the fingers and add to embarrassment in social settings. It reports no results for tape. The American Academy of Dermatology’s tips for stopping nail biting also suggest that you "cover your nails with tape or wear gloves to prevent biting", as advice rather than a tested treatment. Tape can be put on only the fingers you choose, which covers less of the hand than a glove. Whether that makes it easier to keep wearing has not been tested, and how tape suits work, typing or all-day wear differs from person to person.`,
+        html: `<p><strong>Sources for this section:</strong></p><ul><li>PubMed search "nail biting" AND tape, run 30 October 2026: 4 results. Same day, "nail biting" AND plaster: 0 results; AND bandage: 1; AND gloves: 1.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/35382180/" target="_blank" rel="noopener noreferrer">Cohen PR. Nail-Associated Body-Focused Repetitive Behaviors: Habit-Tic Nail Deformity, Onychophagia, and Onychotillomania. Cureus. 2022;14(3):e22818.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/27320768/" target="_blank" rel="noopener noreferrer">Singal A, Daulatabad D. Nail tic disorders: Manifestations, pathogenesis and management. Indian J Dermatol Venereol Leprol. 2017;83(1):19-26.</a></li><li><a href="https://www.aad.org/public/everyday-care/nail-care-secrets/basics/stop-biting-nails" target="_blank" rel="noopener noreferrer">American Academy of Dermatology. How to stop biting your nails (last updated 4 December 2024; read 4 December 2026).</a></li></ul>`,
       },
       {
         heading: 'How tape differs from bitter polish',
@@ -7185,7 +7185,7 @@ BLOG_POSTS.push({
   slug: 'nail-biting-cancer',
   title: `Can Nail Biting Cause Cancer? What the Studies Show`,
   seoTitle: 'Can Nail Biting Cause Cancer? What Studies Show',
-  description: `No study shows nail biting causes cancer. What a case report, a 261-patient nail cancer study and a melanonychia study found, and which signs need a doctor.`,
+  description: `No study shows nail biting causes cancer. What the 2018 thumb melanoma story, a case report and a 261-patient study found, and which nail signs need a doctor.`,
   tag: 'Health',
   readingMinutes: 6,
   datePublished: '2026-10-20',
