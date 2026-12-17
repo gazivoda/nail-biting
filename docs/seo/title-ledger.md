@@ -245,3 +245,13 @@ Read through the owner's Chrome, read-only; numbers and date ranges in `docs/seo
 - Hypothesis and test from `docs/seo/audits/2026-11-06/sxo-health-worry.md` (proposal 3): the trigger for these searches is the viral 2018 story, which the body has covered since 2026-11-09. Condition "finished ramping": weekly impressions 388, 368, 405, 265, 275, 350, no upward trend. Metric: pooled clicks on the cancer phrasings, 28 days after against 28 days before, with position within 2 of 7.2. Win: 5 or more clicks on comparable impressions. Failed if 2 or fewer: the AI Overview absorbs the click; stop editing this snippet.
 - Held, not applied: the nail-polish description (proposal 5). Its date condition is met, but the page became the site's top clicker after the 2026-11-06 body edit (4 clicks / 1,056 impr to 19 / 4,001 in the next 28 days, position 9.8 to 8.7). Changing the snippet now would make that gain unreadable. Re-read on 2027-01-08.
 - Body-only, no metadata change: `/blog/nail-biting-finger-tape` (AAD tape sentence and source; its 2026-11-27 evaluation is over), `/blog/best-apps-to-stop-nail-biting` (Pavlok price row re-dated to 4 December).
+
+## 2026-12-17 (series 9, owner asked for maximum inbound traffic)
+
+| Date | URL | What changed | Baseline (3 months, 2026-09-16 to 2026-12-15) | Evaluate on |
+|---|---|---|---|---|
+| 2026-12-17 | `/blog/swallowing-nail-polish-biting` | seoTitle and description | 7,585 impr / 0.4% CTR (page total from docs/seo/audits/2026-12-17/new-post-topics.md refresh table); top queries "what happens if you eat nail polish" 107 impr at 10.0, "if you eat nail polish will you die" 42 at 9.7 | 2027-01-28 (28 days after, pooled against the 28 days before) |
+
+- Old seoTitle `Is Swallowing Nail Polish Harmful?`; new `What Happens If You Eat Nail Polish?` (the head query's own wording).
+- Old description `No study covers flakes of polish, gel or acrylic swallowed by adult nail biters. Poisoning reports mainly involve liquid remover swallowed by toddlers.`; new (157) `Poison Control says a taste of nail polish is unlikely to be toxic; eating it can upset the stomach. No study covers bitten flakes of polish, gel or acrylic.` (proposal 4a in docs/seo/audits/2026-11-06/sxo-health-worry.md; the body has led with Poison Control since 2026-11-06).
+- This lifts the 2026-12-04 hold: the owner's goal is traffic now, so a readable before/after of the 11-06 body edit is given up. Title and description changed together, so the effect cannot be split between them.

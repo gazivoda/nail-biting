@@ -21,7 +21,7 @@ const TOPIC_HUBS: { hub: string | null; clusters: string[][] }[] = [
       // T2 Self-help techniques
       ['nail-biting-trigger-mapping', 'nail-biting-habit-tracking', 'nail-biting-stimulus-control', 'nail-biting-urge-surfing', 'nail-biting-mindfulness', 'nail-biting-habit-stacking', 'rubber-band-snap-nail-biting', 'nail-biting-accountability-partner', 'nail-biting-alternatives'],
       // T3 Barriers and deterrents
-      ['products-to-stop-nail-biting', 'bitter-nail-polish-review', 'stop-biting-vs-mavala-stop', 'nail-biting-home-remedies', 'nail-biting-essential-oils', 'nail-biting-gloves', 'nail-biting-finger-tape', 'nail-biting-regular-nail-polish', 'nail-biting-short-nails-trimming', 'nail-biting-night-guard'],
+      ['products-to-stop-nail-biting', 'bitter-nail-polish-review', 'stop-biting-vs-mavala-stop', 'raylex-pen-nail-biting', 'nail-biting-home-remedies', 'nail-biting-essential-oils', 'nail-biting-gloves', 'nail-biting-finger-tape', 'nail-biting-regular-nail-polish', 'nail-biting-short-nails-trimming', 'nail-biting-night-guard'],
       // T4 Manicure as barrier
       ['acrylics-to-stop-nail-biting', 'nail-biting-gel-manicure', 'press-on-nails-to-stop-nail-biting', 'uv-nail-lamps-safety', 'nail-biting-nail-technicians'],
       // T5 Hand and mouth substitutes
@@ -31,7 +31,7 @@ const TOPIC_HUBS: { hub: string | null; clusters: string[][] }[] = [
       // T7 Apps and detection tech
       ['best-apps-to-stop-nail-biting', 'how-ai-can-help-stop-nail-biting', 'stop-biting-app-review', 'nail-biting-wearable-technology', 'nail-biting-detection-accuracy', 'mediapipe-ai-detection-explained', 'webcam-privacy-nail-biting-app', 'nail-biting-camera-setup', 'nail-biting-app-battery-performance'],
       // T8 Plans and timelines
-      ['best-nail-biting-remedies', 'stop-nail-biting-fast', 'nail-biting-30-day-plan', 'stop-nail-biting-challenge', 'how-long-to-stop-nail-biting', 'nail-biting-cold-turkey-or-gradual', 'how-to-choose-nail-biting-treatment', 'nail-biting-mistakes', 'nail-biting-new-years-resolution', 'nail-biting-cost', 'nail-biting-fsa-hsa'],
+      ['best-nail-biting-remedies', 'free-vs-paid-ways-to-stop-nail-biting', 'stop-nail-biting-fast', 'nail-biting-30-day-plan', 'stop-nail-biting-challenge', 'how-long-to-stop-nail-biting', 'nail-biting-cold-turkey-or-gradual', 'how-to-choose-nail-biting-treatment', 'nail-biting-mistakes', 'nail-biting-new-years-resolution', 'nail-biting-cost', 'nail-biting-fsa-hsa'],
       // T9 Staying stopped
       ['nail-biting-cure', 'stopping-nail-biting-for-good', 'nail-biting-relapse', 'nail-biting-reddit', 'nail-biting-support-groups'],
     ],
@@ -42,7 +42,7 @@ const TOPIC_HUBS: { hub: string | null; clusters: string[][] }[] = [
       // B1 Classification
       ['onychophagia', 'nail-biting-mental-disorder', 'nail-biting-ocd-connection', 'is-nail-biting-self-harm', 'nail-biting-vs-tics-tourette', 'nail-biting-quiz', 'nail-biting-statistics'],
       // B2 Sibling BFRBs
-      ['nail-biting-vs-skin-picking', 'nail-and-cuticle-picking', 'nail-biting-dermatophagia', 'nail-biting-vs-hair-pulling', 'nail-biting-vs-cheek-biting', 'nail-biting-toenails'],
+      ['nail-biting-vs-skin-picking', 'nail-and-cuticle-picking', 'onychotillomania', 'nail-biting-dermatophagia', 'nail-biting-vs-hair-pulling', 'nail-biting-vs-cheek-biting', 'nail-biting-toenails', 'toenail-picking'],
       // B3 Habit look-alikes
       ['nail-biting-vs-pen-chewing', 'nail-biting-knuckle-cracking', 'nail-biting-vs-teeth-grinding', 'nail-biting-oral-fixation'],
       // B4 Co-occurring conditions
@@ -57,13 +57,13 @@ const TOPIC_HUBS: { hub: string | null; clusters: string[][] }[] = [
       // H1 Infections
       ['nail-biting-paronychia', 'staph-mrsa-nail-biting', 'nail-biting-herpetic-whitlow', 'nail-biting-warts', 'nail-biting-fungal-infection'],
       // H2 Germs and swallowing
-      ['nail-biting-bacteria-parasites', 'nail-biting-gut-health', 'nail-biting-immune-system', 'nail-biting-colds-flu-norovirus', 'nail-biting-hand-sanitizer', 'swallowing-fingernails', 'swallowing-nail-polish-biting', 'pinworm-nail-biting', 'nail-biting-healthcare-workers', 'nail-biting-chefs-food-service'],
+      ['nail-biting-bacteria-parasites', 'nail-biting-gut-health', 'nail-biting-immune-system', 'nail-biting-colds-flu-norovirus', 'nail-biting-hand-sanitizer', 'swallowing-fingernails', 'swallowing-nail-polish-biting', 'nail-glue-in-mouth', 'pinworm-nail-biting', 'nail-biting-healthcare-workers', 'nail-biting-chefs-food-service'],
       // H3 Mouth and jaw
-      ['nail-biting-teeth-damage', 'nail-biting-gum-disease', 'nail-biting-jaw-pain-tmj'],
+      ['nail-biting-teeth-damage', 'nail-biting-gum-disease', 'scratching-gums-with-fingernails', 'nail-biting-jaw-pain-tmj'],
       // H4 Nail damage signs
-      ['does-nail-biting-cause-permanent-damage', 'nail-biting-cuticle-damage', 'nail-biting-hangnails', 'nail-biting-onycholysis', 'nail-biting-nail-ridges-grooves', 'nail-biting-dark-line-on-nail', 'nail-biting-white-spots', 'nail-biting-cancer', 'nail-biting-fingerprints', 'when-to-see-a-doctor-for-nail-biting'],
+      ['does-nail-biting-cause-permanent-damage', 'nail-biting-cuticle-damage', 'bitten-nail-too-short-hurts', 'nail-biting-hangnails', 'nail-biting-onycholysis', 'nail-biting-nail-ridges-grooves', 'nail-biting-dark-line-on-nail', 'nail-biting-white-spots', 'nail-biting-cancer', 'nail-biting-fingerprints', 'when-to-see-a-doctor-for-nail-biting'],
       // H5 Recovery and nail care
-      ['grow-nails-after-nail-biting', 'nail-care-routine-for-nail-biters', 'nail-biting-hand-cream-moisturiser', 'nail-biting-nail-hardeners', 'biotin-bitten-nails', 'nail-biting-vitamin-deficiency', 'nail-biting-eczema', 'nail-biting-dry-skin-winter'],
+      ['grow-nails-after-nail-biting', 'how-long-do-nails-take-to-grow-back', 'nail-care-routine-for-nail-biters', 'nail-biting-hand-cream-moisturiser', 'nail-biting-nail-hardeners', 'biotin-bitten-nails', 'nail-biting-vitamin-deficiency', 'nail-biting-eczema', 'nail-biting-dry-skin-winter'],
       // H6 Hormones and life stage
       ['nail-biting-pregnancy', 'nail-biting-menopause', 'nail-biting-birth-control', 'nail-biting-before-period', 'nail-biting-seniors-elderly'],
     ],
