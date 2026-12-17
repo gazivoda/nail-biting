@@ -163,12 +163,14 @@ export function createLifetimeCopy({ on, price = LIFETIME_PRICE_USD } = {}) {
     return html;
   }
 
-  /** llms.txt: a Lifetime bullet after Yearly, an honest payment line, and the pricing entry of the key pages list. */
+  /** llms.txt: the summary's price sentence, a Lifetime bullet after Yearly, an honest payment line, and the pricing entry of the key pages list. */
   function llmsTxt(text) {
     if (text.includes('\n- Lifetime:')) return text;
     let out = text.replace(/^- Yearly: \$29\.00\/year.*$/m, line => `${line}\n${lifetimeBullet}`);
     out = replaceAll(out, '- Payment is taken through Paddle, and a plan can be cancelled at any time',
       '- Payment is taken through Paddle, and a monthly or yearly plan can be cancelled at any time; the Lifetime plan is one payment');
+    out = replaceAll(out, 'It costs $2.99/month or $29/year after a free trial, no credit card required.',
+      `It costs $2.99/month, $29/year or ${usd} once (Lifetime) after a free trial, no credit card required.`);
     out = out.replace(/^- \[([^\]\n]*)\]\((https:\/\/stopbiting\.today\/pricing)\): (.*)$/m, (line, title, url, description) => {
       const changed = meta({ title: `${title}${BRAND_SUFFIX}`, description });
       return changed.title === `${title}${BRAND_SUFFIX}` && changed.description === description

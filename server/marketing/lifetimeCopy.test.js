@@ -216,11 +216,18 @@ describe('with the plan for sale: llms.txt and llms-full.txt', () => {
     expect(out).toContain(`- [Pricing: $2.99/month, $29/year or $99 once](https://stopbiting.today/pricing): Stop Biting pricing: ${TRIAL_HYPHEN} free trial, no card required. Then $2.99/month, $29/year (about $2.42/month, save 19%) or $99 once for Lifetime.`);
   });
 
+  it('names all three prices in the summary line, where a reader of the summary alone sees them', () => {
+    const summary = out.split('\n').find(l => l.startsWith('> '));
+    expect(summary).toContain('It costs $2.99/month, $29/year or $99 once (Lifetime) after a free trial, no credit card required.');
+    expect(llms.split('\n').find(l => l.startsWith('> '))).toContain('It costs $2.99/month or $29/year after a free trial');
+  });
+
   it('changes nothing else in the file, and is idempotent', () => {
     const before = llms.split('\n');
     const after = out.split('\n');
     const gone = before.filter(l => !after.includes(l));
     expect(gone).toEqual([
+      before.find(l => l.startsWith('> ')),
       '- Payment is taken through Paddle, and a plan can be cancelled at any time',
       before.find(l => l.startsWith('- [Pricing: $2.99/month or $29/year](https://stopbiting.today/pricing): ')),
     ]);

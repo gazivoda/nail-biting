@@ -671,6 +671,18 @@ function getWindowsContent(): PageContent {
 //       second variant 154.99 / 209.99); the menu reads "Try SC3 for $19/mo".
 //       The page now gives the 4 December sale prices with their date and keeps
 //       the October figures as history. Regular (non-sale) prices: re-check.
+//     CORRECTED 2026-12-17 — detection: the "Quit Nail Biting" link in Pavlok's
+//       menu (shop.pavlok.com/pages/nail-biting) lands on
+//       https://pavlok.com/pages/nail-biting, which says "Pavlok automatically
+//       detects nail-biting in real-time and delivers gentle zaps" and "Pavlok
+//       will detect if your hand is raised and vibrate or zap automatically",
+//       and "We offer a 6-month return policy for purchases made directly from
+//       pavlok.com ... for a full refund". pavlok.com/pages/habit-nail-biting now
+//       holds only an affiliate FAQ, without the "shock yourself" text. The page
+//       no longer says the user triggers the shock. Prices: the sale is over for
+//       the devices; products.json lists shock-clock-3 at 159.99 and pavlok-ring
+//       from 159.99 (compare_at equal; a second ring variant 209.99); the
+//       menu still reads "Try SC3 for $19/mo".
 //
 //   NailKeeper    https://nailkeeper.app and its App Store listing
 //     apps.apple.com/us/app/nailkeeper-stop-biting-nails/id1579004361 (both
@@ -1232,19 +1244,19 @@ function getVsBiteLessContent(): PageContent {
 function getVsPavlokContent(): PageContent {
   return {
     title: 'Stop Biting vs Pavlok: An Alert or a Shock?',
-    subtitle: 'A wearable that, by its own description, uses an electric shock you trigger yourself, versus a webcam app that sounds an alarm: compared honestly',
-    intro: `They are built on opposite ideas. Pavlok describes itself as a habit-breaking wearable that uses aversion technology, with an electric shock, vibration or a chime, and its nail biting page describes you triggering the shock yourself when you catch yourself biting. Stop Biting uses your laptop webcam and on-device AI to sound an alarm the moment your hand reaches your mouth, with no shock, on Mac or Windows in a browser. Pick Pavlok if you want a wearable that works anywhere and are comfortable with aversive feedback; pick Stop Biting if you bite at a computer and want an alert that catches the moment for you. Stop Biting costs $2.99/month or $29/year with a ${TRIAL_HYPHEN} free trial and no card. Disclosure: Stop Biting is our product, and every Pavlok detail here was checked against pavlok.com on 8 October 2026.`,
+    subtitle: 'A wearable that, by its own description, detects a raised hand and answers with a zap or a vibration, versus a webcam app that sounds an alarm: compared honestly',
+    intro: `They answer the same moment in opposite ways. Pavlok describes itself as a habit-breaking wearable that uses aversion technology, with an electric shock, vibration or a chime, and its nail biting page says it “will detect if your hand is raised and vibrate or zap automatically”. Stop Biting uses your laptop webcam and on-device AI to sound an alarm the moment your hand reaches your mouth, with no shock, on Mac or Windows in a browser. Pick Pavlok if you want a wearable that works anywhere and are comfortable with aversive feedback; pick Stop Biting if you bite at a computer and want an alarm instead of a shock, with no device to buy. Stop Biting costs $2.99/month or $29/year with a ${TRIAL_HYPHEN} free trial and no card. Disclosure: Stop Biting is our product. Pavlok’s description of itself was checked against pavlok.com on 8 October 2026, and its nail biting page and prices on 17 December 2026.`,
     sections: [
       {
         heading: 'Stop Biting vs Pavlok: what’s the difference?',
-        body: 'The core difference is the kind of feedback and who triggers it. Pavlok’s site describes a wearable with shock, vibration and chime feedback; its nail biting page describes the user delivering the shock when they notice themselves biting. Stop Biting detects the movement itself and sounds an alarm.\n\nBoth were checked on 8 October 2026. Prices and features change, so confirm on the vendor’s own site before buying.',
+        body: 'The core difference is the kind of feedback and where the detection happens. Pavlok’s site describes a wearable with shock, vibration and chime feedback, and its nail biting page says the device detects a raised hand and vibrates or zaps automatically. Stop Biting watches through your webcam for your hand reaching your mouth and sounds an alarm.\n\nPavlok’s feedback types were checked on 8 October 2026 and its nail biting page on 17 December 2026. Prices and features change, so confirm on the vendor’s own site before buying.',
         html: '<table><thead><tr><th></th><th>Stop Biting</th><th>Pavlok</th></tr></thead><tbody>' +
           '<tr><td>What it is</td><td>Software: a web app (PWA) in a browser on Mac or Windows; needs a webcam</td><td>A wearable device with a companion app</td></tr>' +
           '<tr><td>Feedback</td><td>An alarm (sound, flash or both); no shock</td><td>Electric shock, vibration or a chime, as its site describes</td></tr>' +
-          '<tr><td>Who triggers it</td><td>The app, when it detects your hand nearing your mouth</td><td>On its nail biting page, you: by tapping the wristband or using the app remote when you catch yourself</td></tr>' +
-          '<tr><td>Automatic nail biting detection</td><td>Yes, on-device AI through your webcam</td><td>Not described on the pages we checked</td></tr>' +
+          '<tr><td>Who triggers it</td><td>The app, when it detects your hand nearing your mouth</td><td>The device: its nail biting page says it detects a raised hand and vibrates or zaps automatically</td></tr>' +
+          '<tr><td>Automatic nail biting detection</td><td>Yes, on-device AI through your webcam</td><td>Described on its nail biting page (a raised hand, detected by the wearable); we have not tested it</td></tr>' +
           '<tr><td>Where it works</td><td>Only in front of your computer webcam</td><td>Wherever you wear it</td></tr>' +
-          '<tr><td>Price</td><td>$2.99/month or $29/year</td><td>On 4 Dec 2026, during a sale, its store listed the Shock Clock 3 and the Pavlok Ring from $105.99 (regular $159.99), and its menu offered the Shock Clock 3 for $19/month</td></tr>' +
+          '<tr><td>Price</td><td>$2.99/month or $29/year</td><td>On 17 Dec 2026 its store listed the Shock Clock 3 at $159.99 and the Pavlok Ring from $159.99, and its menu offered the Shock Clock 3 for $19/month</td></tr>' +
           `<tr><td>Free trial</td><td>${TRIAL_DAYS_TEXT}, no credit card</td><td>Not stated on the pages we checked</td></tr>` +
           '</tbody></table>',
       },
@@ -1258,26 +1270,26 @@ function getVsPavlokContent(): PageContent {
       },
       {
         heading: 'What does Stop Biting do better than Pavlok?',
-        body: `It catches the moment for you. On the nail biting page we read, Pavlok needs you to notice the biting and trigger the feedback yourself, which is the part that is hard when biting is automatic. Stop Biting detects the movement and alerts you without you having to catch it first. We found no automatic nail biting detection described on Pavlok’s pages, but we make no claim about every Pavlok model.\n\nIt needs no hardware and no shock. It runs in a browser tab, the ${TRIAL_HYPHEN} trial needs no card, and the alarm is a sound or a flash.\n\nIt costs far less to try: $2.99/month or $29/year, against the device prices in Pavlok’s store.\n\nThe honest limit: it only sees biting that happens in front of your computer webcam.`,
+        body: `It needs no hardware and no shock. It runs in a browser tab, the ${TRIAL_HYPHEN} trial needs no card, and the alarm is a sound or a flash.\n\nIt costs far less to try: $2.99/month or $29/year, against the device prices in Pavlok’s store.\n\nThe honest limit: it only sees biting that happens in front of your computer webcam.`,
       },
       {
         heading: 'How much do Stop Biting and Pavlok cost?',
-        body: `Stop Biting: $2.99/month or $29/year, with a ${TRIAL_HYPHEN} free trial and no credit card required to start.\n\nPavlok: on 4 December 2026, during a Cyber Monday sale, its store listed the Shock Clock 3 and the Pavlok Ring from $105.99 each (regular $159.99), and its menu offered the Shock Clock 3 for $19/month. On 8 October 2026 its home page had shown $134.99 and $99.99. It did not state a price for the Pavlok 3. Its nail-biting page, read on 17 November 2026, offers a 6-month money-back guarantee. Prices change and sales run, so check pavlok.com for current prices.`,
+        body: `Stop Biting: $2.99/month or $29/year, with a ${TRIAL_HYPHEN} free trial and no credit card required to start.\n\nPavlok: on 17 December 2026 its store listed the Shock Clock 3 at $159.99 and the Pavlok Ring from $159.99, and its menu offered the Shock Clock 3 for $19/month. During a 4 December sale both were $105.99, and on 8 October 2026 its home page had shown $134.99 and $99.99. It did not state a price for the Pavlok 3. Its nail-biting page, read on 17 December 2026, offers a 6-month return policy, for a full refund, on purchases made directly from pavlok.com. Prices change and sales run, so check pavlok.com for current prices.`,
       },
       faqSection(
-        'Every answer below uses the 8 October 2026 check of pavlok.com behind the rest of this page; answers about price or the guarantee name their own, later check date.',
+        'Every answer below uses the 8 October 2026 check of pavlok.com behind the rest of this page; answers about detection, price or the guarantee name their own, later check date.',
         [
           ['Does Pavlok use an electric shock?', 'Its home page describes feedback as an electric shock, vibration or a chime. Stop Biting uses none of these: it sounds an alarm, flashes the screen, or both.'],
-          ['Does Pavlok detect nail biting automatically?', 'The nail biting page we read describes the user triggering the shock when they catch themselves biting. We found no automatic nail biting detection described there, and we make no claim about every Pavlok model. Stop Biting’s detection is automatic.'],
+          ['Does Pavlok detect nail biting automatically?', 'Its nail biting page, read on 17 December 2026, says Pavlok “will detect if your hand is raised and vibrate or zap automatically”. We have not tested how well it does. Stop Biting’s detection is automatic too, through your webcam, and only works in front of it.'],
           ['Which works away from a computer?', 'Pavlok, because it is a wearable. Stop Biting only works in front of a webcam.'],
-          ['Which is cheaper to try?', `Stop Biting: a ${TRIAL_HYPHEN} free trial with no card, then $2.99/month or $29/year. On 4 December 2026, during a sale, Pavlok’s store listed the ring and the Shock Clock 3 from $105.99 (regular $159.99).`],
+          ['Which is cheaper to try?', `Stop Biting: a ${TRIAL_HYPHEN} free trial with no card, then $2.99/month or $29/year. On 17 December 2026 Pavlok’s store listed the Shock Clock 3 at $159.99 and the ring from $159.99.`],
         ],
       ),
       {
         heading: 'Which should you pick: Stop Biting or Pavlok?',
-        body: 'Pick Pavlok if you want a wearable that works anywhere, you have several habits to change, and aversive feedback appeals to you.\n\nPick Stop Biting if you bite while you work at a computer, want the alert to come from the app rather than from you, and prefer not to use a shock.\n\nNeither is a medical treatment, and if your biting is severe or distressing, speak to a clinician.',
+        body: 'Pick Pavlok if you want a wearable that works anywhere, you have several habits to change, and aversive feedback appeals to you.\n\nPick Stop Biting if you bite while you work at a computer, want an alarm rather than a shock, and do not want to buy a device.\n\nNeither is a medical treatment, and if your biting is severe or distressing, speak to a clinician.',
       },
-      verificationSection('Every Pavlok detail on this page (what it describes itself as, the feedback types, the nail biting use, the app, and the prices) was checked against pavlok.com and pavlok.com/pages/habit-nail-biting on 8 October 2026, and quoted phrases are Pavlok’s own. We looked for automatic nail biting detection and a Pavlok 3 price, did not find them on those pages, and state none. An earlier version of this page also said Pavlok states no refund or guarantee; that was wrong, because its nail-biting page says “We also offer a 6 month money back guarantee”, which we confirmed on 17 November 2026. The prices were re-read on 4 December 2026 from pavlok.com and its store’s product list, during a sale (the October figures were $134.99 for the Shock Clock 3 and $99.99 for the ring). We did not use claims about studies or success rates found in search results. We re-verify competitor details quarterly and date them here. Prices and features change: confirm on pavlok.com before buying.', ['https://pavlok.com/pages/habit-nail-biting']),
+      verificationSection('What Pavlok describes itself as, its feedback types and its app were checked against pavlok.com on 8 October 2026; its nail biting page and prices were last re-read on 17 December 2026, with the dates below; quoted phrases are Pavlok’s own. In October we found no automatic nail biting detection or Pavlok 3 price on those pages. An earlier version of this page also said Pavlok states no refund or guarantee; that was wrong, because its nail-biting page said “We also offer a 6 month money back guarantee”, which we confirmed on 17 November 2026. The prices were re-read on 4 December 2026 from pavlok.com and its store’s product list, during a sale (the October figures were $134.99 for the Shock Clock 3 and $99.99 for the ring). On 17 December 2026 we re-read pavlok.com/pages/nail-biting, the page Pavlok’s menu now links for nail biting: it says Pavlok “automatically detects nail-biting in real-time” and “will detect if your hand is raised and vibrate or zap automatically”, so this page no longer says you trigger the shock yourself, and it describes a 6-month return policy for a full refund. The October page no longer carries the “shock yourself” text. The same day the store listed the Shock Clock 3 at $159.99 and the ring from $159.99. We did not use claims about studies or success rates found in search results. We re-verify competitor details quarterly and date them here. Prices and features change: confirm on pavlok.com before buying.', ['https://pavlok.com/pages/nail-biting', 'https://pavlok.com/pages/habit-nail-biting']),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [

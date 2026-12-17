@@ -1,5 +1,5 @@
 # Stop Biting
-> An app that uses on-device AI (MediaPipe/WebAssembly) to detect nail biting (onychophagia) in real-time via webcam, then sounds an alarm. No camera data is sent anywhere while it runs. Available as a web app (PWA) that runs in any modern browser on a Mac or Windows computer with a webcam.
+> An app that uses on-device AI (MediaPipe/WebAssembly) to detect nail biting (onychophagia) in real-time via webcam, then sounds an alarm. No camera data is sent anywhere while it runs. Available as a web app (PWA) that runs in any modern browser on a Mac or Windows computer with a webcam. It costs $2.99/month or $29/year after a free trial, no credit card required.
 
 Every link below carries the page's own description, generated from the same source the page renders — see scripts/sync-seo.mjs. Stop Biting is a paid product and this site exists to sell it; the pages that compare it head-to-head with a competing app say so in their own opening paragraph. One person writes the site: Igor Gazivoda, a software developer, not a clinician.
 
@@ -10,6 +10,7 @@ Pricing:
 - Yearly: $29.00/year — about $2.42/month, 19% less than paying monthly
 - Every plan includes unlimited AI detection, streak and habit tracking, full incident history, and all alert types (sound and visual)
 - Payment is taken through Paddle, and a plan can be cancelled at any time
+- Refund policy: https://stopbiting.today/refund-policy; terms of service: https://stopbiting.today/terms-and-conditions
 
 Key facts:
 

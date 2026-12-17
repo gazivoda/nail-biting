@@ -7,7 +7,7 @@ Complements, does not repeat: `outreach-templates.md` (section A covers r/calmha
 ## 0. Fact sheet (the only claims these drafts may make)
 
 - Stop Biting, stopbiting.today. Webcam AI that sounds an alarm when your hand reaches your mouth.
-- Web app / PWA only. Needs a laptop or desktop with a webcam. It does not work away from a computer.
+- Web app / PWA. Detection needs a laptop or desktop with a webcam. A phone can log a bite or an urge by hand and show your streak, but it does not detect.
 - Detection runs on-device; no camera data is sent while it runs.
 - 3-day free trial, no card. Then $2.99/mo, $29/yr or $99 once.
 - Built by Igor Gazivoda, who bit his nails for 20 years.
@@ -79,7 +79,7 @@ Body:
 > I bit my nails for 20 years. The part that always beat me was that I never noticed it happening. By the time I realized, the damage was done. So I built a small web app that watches through a webcam and sounds an alarm when my hand gets to my mouth, so the awareness arrives a second earlier.
 >
 > Things it can NOT do, because I would rather you know before wasting time:
-> - It only works at a computer with a webcam. If you bite on the train, in bed on your phone, or in meetings away from a desk, it does nothing for you there.
+> - It only works at a computer with a webcam. If you bite on the train, in bed on your phone, or in meetings away from a desk, it will not catch you there (a phone can only log a bite by hand).
 > - It is not therapy and not a medical treatment. If biting is hurting you, a professional who knows BFRBs (the TLC Foundation lists some) is the better route; this is at most a prompt, not a fix.
 > - It is paid after a 3-day free trial (no card needed). I know that is a barrier and I would not blame anyone for passing.
 > - Alarms do not suit everyone. Some people find a startle response unhelpful. If shame or anxiety make it worse for you, stop.
@@ -102,7 +102,7 @@ Body:
 
 > Disclosure: I made this. I bit my nails for 20 years.
 >
-> I would like honest criticism more than users. The idea: your webcam notices your hand moving to your mouth and sounds an alarm, processed on-device. Limits I already know about: computer-only (no phone use, no away-from-desk biting), not a medical treatment, and paid after a 3-day free trial.
+> I would like honest criticism more than users. The idea: your webcam notices your hand moving to your mouth and sounds an alarm, processed on-device. Limits I already know about: detection is computer-only (a phone can log bites by hand but does not detect, and it misses away-from-desk biting), not a medical treatment, and paid after a 3-day free trial.
 >
 > My questions for people who live with BFRBs:
 > 1. Is an interrupting alarm helpful, or does it feel punishing?
@@ -124,7 +124,7 @@ Body:
 > What it is technically: detection runs in the browser on-device (MediaPipe running in WebAssembly), and no camera data is sent while it runs.
 >
 > The honest limits:
-> - Needs a laptop/desktop with a webcam. It does nothing on your phone or away from a screen.
+> - Needs a laptop/desktop with a webcam. On a phone it only logs bites you enter by hand; it detects nothing away from a webcam.
 > - Not a medical treatment or therapy.
 > - 3-day free trial with no card, then $2.99/mo, $29/yr or $99 once.
 >

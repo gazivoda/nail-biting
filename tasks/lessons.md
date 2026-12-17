@@ -352,3 +352,9 @@ Commit the page first, then sync, then commit the generated files.
 **Write a product's platform exactly as the site states it in probe briefs.** "Mac, Windows and browser" made four correct "browser app" answers look like wrong claims. The product is a PWA in a browser on Mac or Windows.
 
 **The owner's Chrome is signed in to Perplexity, so the logged-out condition of 11-09 cannot be reproduced there**, and the free limit hit after one query. Record the condition change; do not compare signed-in counts with the logged-out baseline.
+
+## 2026-12-17 — series 9
+
+**A competitor can move the page you quote.** Pavlok's menu stopped linking /pages/habit-nail-biting (now an affiliate FAQ) and links /pages/nail-biting, which claims automatic detection, so our page's main differentiator became false without either URL returning an error. In a facts re-check, follow the vendor's own menu link for the use case, not the URL in our source list.
+
+**Put a price in llms.txt's summary without a trial day count.** A literal "3-day" outside shared/plans.js tokens is a trial-length drift risk; the Pricing block below already states the days.

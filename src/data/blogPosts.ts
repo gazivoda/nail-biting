@@ -1022,7 +1022,7 @@ BLOG_POSTS.push({
   tag: 'Comparison',
   readingMinutes: 12,
   datePublished: '2026-04-19',
-  dateModified: '2026-12-04',
+  dateModified: '2026-12-17',
   ogImage: '/og/best-apps-to-stop-nail-biting.png',
   sections: [
     {
@@ -1099,7 +1099,7 @@ BLOG_POSTS.push({
     <tr><td><strong>Habitica / Streaks</strong> (habit trackers)</td><td>Manual habit entries</td><td>Where you can use the app</td><td>Check the individual app's current listing</td></tr>
     <tr><td><strong>NailKeeper</strong> (photo tracker)</td><td>Photos, a quit timer and reminders; real-time detection not described</td><td>iPhone and Android</td><td>Free; in-app $4.99–$19.99 (US App Store, 6 Oct 2026)</td></tr>
     <tr><td><strong>HabitAware Keen2</strong> (wrist sensor)</td><td>Vibrates when it detects the behaviour, per its site</td><td>Wherever worn</td><td>$169 (regular $179) on its US store, 17 Nov 2026; Keen3 preorder $199; verify with vendor</td></tr>
-    <tr><td><strong>Pavlok</strong> (wearable)</td><td>Its nail-biting page describes triggering the shock yourself</td><td>Wherever worn</td><td>From $105.99 in a sale (regular $159.99), plus a $19/mo option (4 Dec 2026)</td></tr>
+    <tr><td><strong>Pavlok</strong> (wearable)</td><td>Its nail-biting page says it detects a raised hand and zaps or vibrates</td><td>Wherever worn</td><td>$159.99 for the ring or the Shock Clock 3, plus a $19/mo option (17 Dec 2026)</td></tr>
     <tr><td><strong>BiteLess</strong> (Apple Watch)</td><td>Automatic alerts, per its listing</td><td>Apple Watch and iPhone, left wrist in the checked version</td><td>In-app $9.99/mo or $69.99/yr (US App Store, 8 Oct 2026)</td></tr>
     <tr><td><strong>Unbite</strong> (tap-logging tracker)</td><td>Tap logging of urges, episodes and triggers; camera detection not described</td><td>iPhone and iPad (iOS 16.4+)</td><td>Free download; premium subscription after a free trial, in-app purchases listed as Annual Full Access $17.99 and Weekly Full Access $2.99 (US App Store, 17 Nov 2026)</td></tr>
     <tr><td><strong>HabitCam</strong> (webcam app)</td><td>Local webcam detection, per its site</td><td>Windows and Linux computer with webcam</td><td>$19.99 launch lifetime price, regularly $39.99; 7-day trial (13 Oct 2026)</td></tr>
