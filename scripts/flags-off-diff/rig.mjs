@@ -18,7 +18,7 @@ export const FIXED_NOW = Number(process.env.WS13_NOW) || Date.UTC(2026, 9, 23, 2
 
 export async function startRigFrom({ root, port, flags = '', env: extraEnv = {} }) {
   const dir = mkdtempSync(join(tmpdir(), 'ws13-rig-'));
-  for (const f of ['server.js', 'email.js', 'trialFollowup.js', 'package.json']) {
+  for (const f of ['server.js', 'email.js', 'package.json']) {
     if (existsSync(join(root, f))) cpSync(join(root, f), join(dir, f));
   }
   for (const d of ['server', 'shared']) cpSync(join(root, d), join(dir, d), { recursive: true });

@@ -61,7 +61,7 @@ shared/                   WS9: plans.js (TRIAL_DAYS and the other plan numbers),
                           WS11b: flagCopy.js (RULES, markers; sentences that change with a flag);
                           plain JS + .d.ts, imported by src/, server/, scripts/ and vite.config.ts
 email.js                  Resend: welcome, feedback, admin notice, generic sendEmail()
-trialFollowup.js          hourly job: one email 24 h after a trial ends
+(trial emails: server/jobs/trialEmails.js, hourly: a reminder about a day before a trial ends, a follow-up a day after)
 src/
   App.tsx                 path-based routing; AuthProvider > AppRouter (Landing | Paywall | tabbed app)
   main.tsx                React root + service worker registration
@@ -534,11 +534,12 @@ export default {
 Gate order: `requireFeature` first (an off feature is a 404 for everyone, signed in or not), then `authMiddleware`.
 `server/routes/routes.test.js` shows how to boot a registry against an in-memory DB and call it over HTTP.
 
-**Deploy trap.** The Docker runtime image copies files by name (`COPY server.js email.js trialFollowup.js ./`, then
+**Deploy trap.** The Docker runtime image copies files by name (`COPY server.js email.js ./`, then
 `COPY server ./server` and `COPY shared ./shared`; the build stage also copies `shared`). A new top-level file or directory
 imported by `server.js` must be added to the Dockerfile or production crashes at boot (commit 57aa6b0 was exactly this). A
 test checks the `COPY server` line. Checked at WS13 (b6b16f9): every import and every file read at run time resolves inside
-`server.js`, `email.js`, `trialFollowup.js`, `server/`, `shared/` and `dist/`, so nothing is missing.
+`server.js`, `email.js`, `server/`, `shared/` and `dist/`, so nothing is missing. (The root `trialFollowup.js` was
+replaced on 2026-12-22 by `server/jobs/trialEmails.js`; the Dockerfile and the QA rigs were updated with it.)
 
 ### Database
 
@@ -547,8 +548,8 @@ test checks the `COPY server` line. Checked at WS13 (b6b16f9): every import and 
 `id` (Google sub), `email`, `name`, `avatar`, `trial_end_date`, `subscription_status`
 (`trial | active | paused | cancelled | expired`), `subscription_plan` (`monthly | yearly`), `subscription_end_date`,
 `paddle_subscription_id`, `paddle_customer_id`, `created_at`. There is also a legacy
-`ALTER TABLE users DROP COLUMN paypal_subscription_id` in a try/catch, and `trialFollowup.js` adds
-`trial_followup_sent_at` (only when `RESEND_API_KEY` is set). `getUser` lazily flips an expired trial to `expired`.
+`ALTER TABLE users DROP COLUMN paypal_subscription_id` in a try/catch, and `server/jobs/trialEmails.js` adds
+`trial_followup_sent_at` and `trial_reminder_sent_at` through `TRIAL_EMAIL_MIGRATIONS` (only when `RESEND_API_KEY` is set). `getUser` lazily flips an expired trial to `expired`.
 Prepared statements: `stmtGet`, `stmtFindByEmail`, `stmtUpsert`.
 
 **Tables added by later workstreams** (13 migrations, all additive, run at every boot whatever the flags, recorded in
@@ -627,14 +628,14 @@ drop, rename or rewrite, on purpose. Tests use an in-memory database (`test-util
 
 ### Email
 
-`email.js`: `sendWelcomeEmail`, `sendFeedbackEmail` (the trial follow-up), `sendAdminNotification`, and the generic
-`sendEmail({ to, subject, html, text, headers })` added by WS0 for route modules. Sender is `EMAIL_FROM`
+`email.js`: `sendWelcomeEmail`, `sendAdminNotification`, and the generic
+`sendEmail({ to, subject, html, text, headers, replyTo })` added by WS0 for route modules. The two trial emails are built in
+`server/trialEmails/template.js` and sent by `server/jobs/trialEmails.js` (claim, send, release on failure). Sender is `EMAIL_FROM`
 (falls back to a Resend sandbox address that only delivers to the account owner). `FROM` is read at import time.
 **The Resend SDK returns `{ data, error }` and does not throw on an API error**, so `await sendEmail(...)` can "succeed"
 with `error` set (the older emails ignore this). WS5's job treats `result.error` (or no `data`) as a failure
 (`isSendSuccess` in `server/jobs/weeklyEmail.js`); do the same in anything new. WS8's magic-link route and WS9's gift email
-check it too; the welcome, admin and trial follow-up emails still do not, so `trialFollowup.js` can mark someone mailed when
-nothing was sent.
+check it too, and so does the trial emails job; the welcome and admin emails still do not.
 
 ---
 

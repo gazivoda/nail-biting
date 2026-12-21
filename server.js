@@ -11,8 +11,8 @@ import { existsSync, mkdirSync, readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { randomBytes, createHmac } from 'crypto';
-import { sendWelcomeEmail, sendAdminNotification, sendFeedbackEmail } from './email.js';
-import { startTrialFollowupJob } from './trialFollowup.js';
+import { sendWelcomeEmail, sendAdminNotification, sendEmail, ADMIN_EMAIL } from './email.js';
+import { startTrialEmailsJob } from './server/jobs/trialEmails.js';
 import { registerRoutes } from './server/routes/index.js';
 import { createGoogleLinker } from './server/auth/googleLink.js';
 import {
@@ -3171,6 +3171,16 @@ if (!existsSync(distPath)) {
 }
 
 // Web only: the desktop app's embedded server has its own local DB and must not send mail.
-if (!ELECTRON_PROTOCOL) startTrialFollowupJob(db, sendFeedbackEmail);
+// The trial emails name the Lifetime plan on the same condition as the pricing copy (flag on AND its price id set).
+if (!ELECTRON_PROTOCOL) {
+  const lifetimeOnSale = createCopyIsOn(flags)('lifetime_plan');
+  startTrialEmailsJob({
+    db,
+    send: sendEmail,
+    appUrl: APP_URL,
+    replyTo: ADMIN_EMAIL,
+    lifetimeUsd: () => (lifetimeOnSale ? `$${lifetimePriceUsd()}` : null),
+  });
+}
 
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

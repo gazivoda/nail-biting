@@ -25,9 +25,9 @@ ln -s "$ROOT/node_modules" "$S1/node_modules"
 if (cd "$S1" && VITE_BUILD_TARGET=web npx vite build --mode production >"$WORK/stage1.log" 2>&1); then ok "stage 1: VITE_BUILD_TARGET=web npx vite build --mode production from only the Dockerfile's COPY set"; else bad "stage 1 build failed (see $WORK/stage1.log)"; tail -15 "$WORK/stage1.log"; fi
 [ -f "$S1/dist/index.html" ] && ok "stage 1 produced dist/index.html ($(ls "$S1/dist/assets" | wc -l | tr -d ' ') assets)" || bad "no dist/index.html"
 
-# ── Stage 3: the runtime image: server.js email.js trialFollowup.js server shared + dist ──
+# ── Stage 3: the runtime image: server.js email.js server shared + dist ──
 S3="$WORK/stage3"; mkdir -p "$S3/data"
-cp server.js email.js trialFollowup.js "$S3/"
+cp server.js email.js "$S3/"
 cp -R server "$S3/server"; cp -R shared "$S3/shared"; cp -R "$S1/dist" "$S3/dist"
 ln -s "$ROOT/node_modules" "$S3/node_modules"
 FLAGS="${DOCKER_REPRO_FLAGS:-}"

@@ -1,5 +1,5 @@
 // The weekly summary job (WS5). Runs hourly inside the web server (same pattern as
-// trialFollowup.js) and mails each OPTED-IN person one summary of the last
+// trialEmails.js) and mails each OPTED-IN person one summary of the last
 // completed week, built from their SYNCED events only.
 //
 // Who gets an email: opted in (email_preferences.weekly_summary = 1), has an

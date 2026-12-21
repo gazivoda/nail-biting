@@ -32,7 +32,7 @@ describe('server-rendered schema identities', () => {
   beforeAll(async () => {
     fixture = mkdtempSync(join(tmpdir(), 'stop-biting-schema-'));
     mkdirSync(join(fixture, 'dist'));
-    for (const file of ['server.js', 'email.js', 'trialFollowup.js']) {
+    for (const file of ['server.js', 'email.js']) {
       copyFileSync(file, join(fixture, file));
     }
     // Mirror Vite's shell transform without running a full build.

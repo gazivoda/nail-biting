@@ -13,7 +13,7 @@ const SECRET = 'ws13-a11y-secret-ws13-a11y-secret-0123456789';
 
 export async function startRig({ dist, port, flags = '', extraEnv = {} }) {
   const dir = mkdtempSync(join(tmpdir(), 'ws13-a11y-rig-'));
-  for (const f of ['server.js', 'email.js', 'trialFollowup.js', 'package.json']) cpSync(join(ROOT, f), join(dir, f));
+  for (const f of ['server.js', 'email.js', 'package.json']) cpSync(join(ROOT, f), join(dir, f));
   for (const d of ['server', 'shared']) cpSync(join(ROOT, d), join(dir, d), { recursive: true });
   cpSync(dist, join(dir, 'dist'), { recursive: true });
   symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));

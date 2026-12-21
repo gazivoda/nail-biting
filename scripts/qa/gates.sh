@@ -29,8 +29,8 @@ SUMMARY=$(grep -E "problems \(" "$LOG/lint.log" | tail -1)
 if echo "$SUMMARY" | grep -q "(22 errors, 4 warnings)"; then pass "lint scoped: $SUMMARY (baseline)"; else fail "lint scoped: ${SUMMARY:-no summary} (baseline is 22 errors, 4 warnings)"; fi
 
 BAD=0
-for f in server.js email.js trialFollowup.js $(find server shared -name '*.js'); do node --check "$f" 2>>"$LOG/check.log" || BAD=$((BAD + 1)); done
-if [ "$BAD" = 0 ]; then pass "node --check on server.js, email.js, trialFollowup.js, server/**, shared/** ($(find server shared -name '*.js' | wc -l | tr -d ' ') files)"; else fail "node --check: $BAD file(s) (see $LOG/check.log)"; fi
+for f in server.js email.js $(find server shared -name '*.js'); do node --check "$f" 2>>"$LOG/check.log" || BAD=$((BAD + 1)); done
+if [ "$BAD" = 0 ]; then pass "node --check on server.js, email.js, server/**, shared/** ($(find server shared -name '*.js' | wc -l | tr -d ' ') files)"; else fail "node --check: $BAD file(s) (see $LOG/check.log)"; fi
 
 if npm run electron:typecheck >"$LOG/electron.log" 2>&1; then pass "electron:typecheck"; else fail "electron:typecheck (see $LOG/electron.log)"; fi
 if npm run seo:check >"$LOG/seo.log" 2>&1; then pass "seo:check"; else fail "seo:check (see $LOG/seo.log)"; tail -8 "$LOG/seo.log"; fi

@@ -126,7 +126,7 @@ describe('the trial length is spelled in one place', () => {
 
   it('the scan really covers the places the copy lives', () => {
     const list = files();
-    for (const f of ['server.js', 'index.html', 'src/pages/Landing.tsx', 'src/data/comparePages.ts', 'src/data/blogPosts.ts', 'server/auth/accounts.js', 'trialFollowup.js', 'email.js', 'src/utils/trial.ts']) {
+    for (const f of ['server.js', 'index.html', 'src/pages/Landing.tsx', 'src/data/comparePages.ts', 'src/data/blogPosts.ts', 'server/auth/accounts.js', 'server/jobs/trialEmails.js', 'server/trialEmails/template.js', 'email.js', 'src/utils/trial.ts']) {
       expect(list, f).toContain(f);
     }
   });

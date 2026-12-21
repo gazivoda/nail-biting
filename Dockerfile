@@ -75,7 +75,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=frontend /app/dist ./dist
 
 # Express server (server/ holds the route modules and the feature flags)
-COPY server.js email.js trialFollowup.js ./
+COPY server.js email.js ./
 COPY server ./server
 # shared/plans.js (trial length, plan numbers) is imported by server.js and server/**
 COPY shared ./shared

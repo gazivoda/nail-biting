@@ -1,0 +1,50 @@
+import { describe, it, expect } from 'vitest';
+import {
+  ENDING_SUBJECT, buildTrialEndedEmail, buildTrialEndingEmail, firstNameOf, formatTrialEnd, plansSentence,
+} from './template.js';
+
+const APP = 'https://stopbiting.test';
+
+describe('trial email copy', () => {
+  it('first name, or "there"', () => {
+    expect(firstNameOf('Ada Lovelace')).toBe('Ada');
+    expect(firstNameOf('')).toBe('there');
+    expect(firstNameOf(null)).toBe('there');
+  });
+
+  it('dates in UTC, null when unreadable', () => {
+    expect(formatTrialEnd('2026-12-23T23:30:00Z')).toBe('December 23, 2026');
+    expect(formatTrialEnd('nope')).toBeNull();
+  });
+
+  it('list prices; Lifetime only when on sale', () => {
+    expect(plansSentence(null)).toBe('The plans are $2.99 a month or $29 a year, and you can cancel anytime from the app settings.');
+    expect(plansSentence('$99')).toContain('or $99 once for Lifetime');
+  });
+
+  it('the reminder gives the end date, the plans and a link to the app', () => {
+    const m = buildTrialEndingEmail({ name: 'Ada L', trialEndDate: '2026-12-23T10:00:00Z', appUrl: APP });
+    expect(m.subject).toBe(ENDING_SUBJECT);
+    expect(m.text).toContain('ends on December 23, 2026');
+    expect(m.text).toContain('Open Stop Biting: https://stopbiting.test');
+    expect(m.html).toContain(`href="${APP}"`);
+  });
+
+  it('the follow-up leads with the plans, then asks for feedback', () => {
+    const m = buildTrialEndedEmail({ name: 'Ada', appUrl: APP, lifetimeUsd: '$99' });
+    expect(m.subject).toBe('How did your Stop Biting trial go, Ada?');
+    expect(m.text.indexOf('choose a plan')).toBeLessThan(m.text.indexOf('reply to this email'));
+  });
+
+  it('escapes the name in the HTML', () => {
+    const m = buildTrialEndedEmail({ name: '<b>x</b>', appUrl: APP });
+    expect(m.html).not.toContain('<b>x</b>');
+    expect(m.html).toContain('&lt;b&gt;x&lt;/b&gt;');
+  });
+
+  it('no claims beyond the approved facts', () => {
+    const all = [buildTrialEndingEmail({ name: 'A', trialEndDate: null, appUrl: APP, lifetimeUsd: '$99' }), buildTrialEndedEmail({ name: 'A', appUrl: APP, lifetimeUsd: '$99' })]
+      .map(m => m.text).join('\n');
+    for (const banned of ['100%', 'private', 'guarantee', 'save', 'best', '—']) expect(all).not.toContain(banned);
+  });
+});

@@ -14,7 +14,7 @@ cd "$(dirname "$0")/../.."
 REPO=$(pwd)
 DEST="${1:?usage: probe-root.sh <empty scratch dir>}"
 rm -rf "$DEST"; mkdir -p "$DEST"
-cp package.json package-lock.json index.html tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts tailwind.config.js postcss.config.js server.js email.js trialFollowup.js "$DEST/"
+cp package.json package-lock.json index.html tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts tailwind.config.js postcss.config.js server.js email.js "$DEST/"
 for d in src public scripts shared server; do cp -R "$d" "$DEST/$d"; done
 ln -s "$REPO/node_modules" "$DEST/node_modules"
 (cd "$DEST" && VITE_WS7A_PROBE=1 VITE_BUILD_TARGET=web npx vite build --mode production >"$DEST/probe-build.log" 2>&1) || { tail -20 "$DEST/probe-build.log"; exit 1; }
