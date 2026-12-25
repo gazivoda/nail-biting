@@ -17,6 +17,7 @@ export function PrivacyPage() {
             'Your webcam feed is processed entirely on your device using MediaPipe running in WebAssembly.',
             'No video frames, images, or camera data are ever transmitted to any server.',
             'You can verify this yourself: disconnect from the internet and the detection continues to work exactly the same.',
+            'The photo diary asks for the camera separately, only while you are taking a photo.',
             'Camera access can be revoked at any time from your browser or system settings.',
           ],
         },
@@ -25,6 +26,7 @@ export function PrivacyPage() {
           content: [
             'Account information: if you sign in with Google, your name, email address and profile picture, provided by Google. If you sign in with a link we email you, only the email address you enter.',
             'Habit data: your alarm and bite log, trigger tags, streaks, custom bite reasons and app settings. These are stored only in your browser (local storage) on the device you use. They are not sent to our server and do not follow you to another computer.',
+            'Photo diary (optional): if you use it, the photos you take are saved only in this browser on this device. They are not uploaded, synced or emailed, and we cannot see them.',
             'Subscription data: your trial end date, subscription plan and status, renewal date, and Paddle subscription and customer IDs, used to manage your access.',
             'Website analytics: Google Analytics records page visits (pages viewed, approximate location, device and browser type) so we can see how people find and use the site. It never receives anything from your camera or your habit log.',
             'Messages you send us through the contact form: your name, email address and message.',
@@ -66,7 +68,7 @@ export function PrivacyPage() {
         {
           heading: '8. Data Storage',
           content:
-            'Your account and subscription data (name, email, profile picture, trial and subscription details, and which sign-in methods you have used) are stored on our server. When you ask for a sign-in link, we also store the email address you entered, the IP address the request came from, and a one-way hash of the link, not the link itself. We take reasonable technical and organisational measures to protect them. Your habit data is stored only in your browser: clearing this site\'s data in your browser, or using "Clear all data" in Settings, deletes it permanently, and we cannot recover it.',
+            'Your account and subscription data (name, email, profile picture, trial and subscription details, and which sign-in methods you have used) are stored on our server. When you ask for a sign-in link, we also store the email address you entered, the IP address the request came from, and a one-way hash of the link, not the link itself. We take reasonable technical and organisational measures to protect them. Your habit data and photo diary are stored only in your browser. Clearing this site\'s data in your browser deletes all of it permanently, and we cannot recover it. "Clear all data" in Settings deletes your history and settings, but not your photos: you can delete those one by one or all together in the app.',
         },
         {
           heading: '9. Data Retention',
