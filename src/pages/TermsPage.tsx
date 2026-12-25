@@ -4,7 +4,7 @@ export function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      lastUpdated="October 24, 2026"
+      lastUpdated="December 26, 2026"
       sections={[
         {
           heading: '1. Acceptance of Terms',
@@ -19,7 +19,7 @@ export function TermsPage() {
         {
           heading: '3. Free Trial',
           content:
-            'New users receive a 3-day free trial with full access to all features. No credit card is required to start the trial. At the end of the trial period, continued access requires a paid plan: a subscription or the Lifetime plan.',
+            'New users receive a free trial with full access to all features. The length of the trial is stated on our Pricing page. No credit card is required to start the trial. At the end of the trial period, continued access requires a paid plan: a subscription or the Lifetime plan.',
         },
         {
           heading: '4. Subscriptions and Billing',

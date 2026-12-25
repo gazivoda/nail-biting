@@ -76,23 +76,23 @@ Each is 4 sentences, under 90 words, disclosed as the owner's own paid product, 
 
 **1. SkinAware** (to `[address on SkinAware's Support page]`; subject: "Browser-based webcam tool for your nail biting comparison")
 
-Hello, I make Stop Biting (stopbiting.today), a paid browser app, so I am biased. Your nail biting comparison says camera detectors only protect you where the camera points, and ours is in that group: webcam detection on Mac or Windows, no camera data sent while it runs, 3-day free trial, then $2.99/month. It does nothing away from a computer, is not a medical treatment, and has no published trial. A trial code is possible [owner: confirm]. Igor Gazivoda
+Hello, I make Stop Biting (stopbiting.today), a paid browser app, so I am biased. Your nail biting comparison says camera detectors only protect you where the camera points, and ours is in that group: webcam detection on Mac or Windows, no camera data sent while it runs, 7-day free trial, then $2.99/month. It does nothing away from a computer, is not a medical treatment, and has no published trial. A trial code is possible [owner: confirm]. Igor Gazivoda
 
 **2. Calm Nails** (to `[the author's address on the page]`; subject: "A webcam tool, in case it fits your 'bite without noticing' section")
 
-Hello Phil, I make Stop Biting (stopbiting.today), a paid app, so I am biased. Your Nov 8 roundup draws on store results and mine is in no store, so it falls outside your method. In case a camera tool is ever worth a line: browser-based, Mac or Windows webcam, sounds an alarm when a hand reaches the mouth, does nothing away from a computer, is not a medical treatment, $2.99/month after a 3-day trial. A trial code is possible [owner: confirm]. Igor Gazivoda
+Hello Phil, I make Stop Biting (stopbiting.today), a paid app, so I am biased. Your Nov 8 roundup draws on store results and mine is in no store, so it falls outside your method. In case a camera tool is ever worth a line: browser-based, Mac or Windows webcam, sounds an alarm when a hand reaches the mouth, does nothing away from a computer, is not a medical treatment, $2.99/month after a 7-day trial. A trial code is possible [owner: confirm]. Igor Gazivoda
 
 **3. Scoutforge** (form at /app-register, or `info@scoutforge.net`; subject: "Submission: Stop Biting, a web app")
 
-Hello, I develop Stop Biting (stopbiting.today), a paid web app and installable PWA, and would like to submit it. It watches through a laptop or desktop webcam and sounds an alarm when a hand reaches the mouth, with no camera data sent while it runs. It does nothing away from a computer, is not a medical treatment, and has no published trial results. Pricing is a 3-day free trial, then $2.99/month, $29/year or $99 once; a reviewer code is possible [owner: confirm]. Igor Gazivoda
+Hello, I develop Stop Biting (stopbiting.today), a paid web app and installable PWA, and would like to submit it. It watches through a laptop or desktop webcam and sounds an alarm when a hand reaches the mouth, with no camera data sent while it runs. It does nothing away from a computer, is not a medical treatment, and has no published trial results. Pricing is a 7-day free trial, then $2.99/month, $29/year or $99 once; a reviewer code is possible [owner: confirm]. Igor Gazivoda
 
 **4. Luke R. Allen, PhD** (to `[address on his contact page]`; subject: "Information for your self-help apps list")
 
-Hello Dr. Allen, I make Stop Biting (stopbiting.today), a paid browser app, so please treat this as vendor information. Your page lists apps such as Face Touch Aware; mine is a Mac or Windows webcam tool that sounds an alarm when a hand reaches the mouth, and it does nothing away from a desk. It is not a medical treatment, has no published trial, and costs $2.99/month after a 3-day trial. I am not asking for an endorsement, only whether it could sit on your list. Igor Gazivoda
+Hello Dr. Allen, I make Stop Biting (stopbiting.today), a paid browser app, so please treat this as vendor information. Your page lists apps such as Face Touch Aware; mine is a Mac or Windows webcam tool that sounds an alarm when a hand reaches the mouth, and it does nothing away from a desk. It is not a medical treatment, has no published trial, and costs $2.99/month after a 7-day trial. I am not asking for an endorsement, only whether it could sit on your list. Igor Gazivoda
 
 **5. PWAStore** (the form has only a URL field; use this text only if a description box appears after the installability check)
 
-Stop Biting is a paid installable web app for Mac or Windows computers with a webcam. It sounds an alarm when a hand reaches the mouth, and no camera data is sent while it runs. It does nothing away from a computer and is not a medical treatment. There is a 3-day free trial, then $2.99/month, $29/year or $99 once.
+Stop Biting is a paid installable web app for Mac or Windows computers with a webcam. It sounds an alarm when a hand reaches the mouth, and no camera data is sent while it runs. It does nothing away from a computer and is not a medical treatment. There is a 7-day free trial, then $2.99/month, $29/year or $99 once.
 
 ## Facts on our own comparison pages worth re-checking (found while reading)
 

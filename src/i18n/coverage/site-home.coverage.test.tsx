@@ -53,7 +53,7 @@ describe('home page, pseudo-locale', () => {
     expectAllTranslated(html, { allow: ALLOW });
     expectNoMissingParams(html);
     expect(html).toContain('Hör auf, an deinen Nägeln zu');
-    expect(html).toMatch(/3 Tage gratis, ohne Karte, danach 2,99[\s\u00a0]\$\/Monat/);
+    expect(html).toMatch(/7 Tage gratis, ohne Karte, danach 2,99[\s\u00a0]\$\/Monat/);
     expect(html).toContain('Fragen, die Menschen zu Nägelkauen stellen');
   });
 

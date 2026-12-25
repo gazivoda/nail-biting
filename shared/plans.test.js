@@ -16,19 +16,19 @@ function inChild(env, code) {
 }
 
 describe('trial length', () => {
-  it('defaults to 3 days: the owner has not decided on 7', () => {
-    expect(plans.DEFAULT_TRIAL_DAYS).toBe(3);
+  it('defaults to 7 days', () => {
+    expect(plans.DEFAULT_TRIAL_DAYS).toBe(7);
     const out = inChild({}, `import * as p from './shared/plans.js'; console.log(JSON.stringify([p.TRIAL_DAYS, p.TRIAL_MS]))`);
-    expect(out).toEqual([3, 3 * 86_400_000]);
+    expect(out).toEqual([7, 7 * 86_400_000]);
   });
 
   it('is overridden by the environment variable TRIAL_DAYS', () => {
-    const out = inChild({ TRIAL_DAYS: '7' }, `import * as p from './shared/plans.js'; console.log(JSON.stringify([p.TRIAL_DAYS, p.TRIAL_MS, p.TRIAL_HYPHEN, p.TRIAL_DAYS_TEXT]))`);
-    expect(out).toEqual([7, 7 * 86_400_000, '7-day', '7 days']);
+    const out = inChild({ TRIAL_DAYS: '14' }, `import * as p from './shared/plans.js'; console.log(JSON.stringify([p.TRIAL_DAYS, p.TRIAL_MS, p.TRIAL_HYPHEN, p.TRIAL_DAYS_TEXT]))`);
+    expect(out).toEqual([14, 14 * 86_400_000, '14-day', '14 days']);
   });
 
   it.each(['', '0', '-3', '3.5', 'three', '91', '1e3', ' '])('ignores the unusable value %j and keeps the default', raw => {
-    expect(plans.parseTrialDays(raw)).toBe(3);
+    expect(plans.parseTrialDays(raw)).toBe(7);
   });
 
   it('accepts whole numbers from 1 to the maximum', () => {
@@ -41,7 +41,7 @@ describe('trial length', () => {
     expect(plans.trialDaysProblem(undefined)).toBeNull();
     expect(plans.trialDaysProblem('')).toBeNull();
     expect(plans.trialDaysProblem('7')).toBeNull();
-    expect(plans.trialDaysProblem('seven')).toMatch(/not a whole number from 1 to 90; using 3/);
+    expect(plans.trialDaysProblem('seven')).toMatch(/not a whole number from 1 to 90; using 7/);
   });
 });
 

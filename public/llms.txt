@@ -27,9 +27,9 @@ Key facts:
 
 ## Key pages
 
-- [Nail Biting App: Stop Biting with AI](https://stopbiting.today/): Stop nail biting with your webcam: on-device AI sounds an alarm the moment a finger reaches your mouth. No camera data is sent while it runs. 3-day free trial.
+- [Nail Biting App: Stop Biting with AI](https://stopbiting.today/): Stop nail biting with your webcam: on-device AI sounds an alarm the moment a finger reaches your mouth. No camera data is sent while it runs. 7-day free trial.
 - [How AI Nail Biting Detection Works](https://stopbiting.today/how-it-works): Stop Biting uses MediaPipe and WebAssembly to detect nail biting in real time, on your device. No camera data is sent while it runs.
-- [Pricing: $2.99/month or $29/year](https://stopbiting.today/pricing): Stop Biting pricing: 3-day free trial, no card required. Then $2.99/month or $29/year (about $2.42/month, save 19%). Cancel anytime.
+- [Pricing: $2.99/month or $29/year](https://stopbiting.today/pricing): Stop Biting pricing: 7-day free trial, no card required. Then $2.99/month or $29/year (about $2.42/month, save 19%). Cancel anytime.
 - [Nail Biting Cost Calculator: What It Costs You a Year](https://stopbiting.today/tools/nail-biting-cost-calculator): Free calculator: add up what nail biting costs you each year in manicures and repairs, using your own numbers, and compare it with the $29 yearly plan.
 - [Nail Growth Timeline Calculator: How Long to Regrow Nails](https://stopbiting.today/tools/nail-growth-timeline-calculator): Free calculator: how long to grow nails back, from the average rates in a 22-person study: 3.47 mm a month for fingernails, 1.62 for toenails.
 - [Free Printable Nail Biting Tracker (30-Day PDF)](https://stopbiting.today/tools/nail-biting-tracker-printable): A free one-page printable 30-day nail biting tracker (PDF): tally each catch, note what was going on, and see your patterns. No sign-up.
@@ -38,7 +38,7 @@ Key facts:
 - [Editorial Policy and Corrections](https://stopbiting.today/editorial-policy): Who writes Stop Biting’s articles, why he is not a clinician, how claims and competitor comparisons are sourced and verified, and how to report a mistake.
 - [Stop Biting vs Bitter Nail Polish: Which Actually Works?](https://stopbiting.today/compare/bitter-polish-alternative): AI detection catches what polish can't: unconscious biting. Polish has two small trials that disagree; habit reversal has 18 studies across habit disorders.
 - [Why Habit Tracking Apps Don't Work for Nail Biting](https://stopbiting.today/compare/habit-tracking-apps): A manual log only records the episodes you notice. Stop Biting logs what the camera sees: after 7 days, your real frequency.
-- [Stop Biting vs Hands Off: Which Should You Pick?](https://stopbiting.today/compare/stop-biting-vs-hands-off): Stop Biting ($2.99/mo, $29/yr) vs Hands Off (€2.99/mo, five BFRBs): two on-device AI webcam apps compared on platforms, price, privacy, 3-day trials.
+- [Stop Biting vs Hands Off: Which Should You Pick?](https://stopbiting.today/compare/stop-biting-vs-hands-off): Stop Biting ($2.99/mo, $29/yr) vs Hands Off (€2.99/mo, five BFRBs): two on-device AI webcam apps compared on platforms, price, privacy, free trials.
 - [Stop Biting vs Nailed: Subscription vs Mac Menu Bar App](https://stopbiting.today/compare/stop-biting-vs-nailed): Nailed is free on its site and the Mac App Store, so price is its win. Stop Biting adds Windows, the browser, deeper tracking. An honest comparison.
 - [Stop Biting vs SmartBehavior: Which Fits Where You Bite?](https://stopbiting.today/compare/stop-biting-vs-smartbehavior): SmartBehavior has native iPhone, Android and Windows apps and showed $4.99 on the US App Store; Stop Biting is $2.99/mo or $29/yr on Mac, Windows and browser.
 - [Stop Biting vs HabitAware (Keen): Wrist Sensor or Webcam?](https://stopbiting.today/compare/stop-biting-vs-habitaware): HabitAware's Keen bracelet works anywhere you wear it and covers more behaviors; Stop Biting needs no hardware, $2.99/mo or $29/yr. An honest comparison.
@@ -53,8 +53,8 @@ Key facts:
 - [Stop Nail Biting While Gaming](https://stopbiting.today/solutions/for-gamers): Gaming flow state makes nail biting invisible. Stop Biting runs in the background and sounds an alarm without interrupting your session.
 - [Stop Nail Biting as a Student: Exams, Laptops and Late Nights](https://stopbiting.today/solutions/for-students): Students bite most alone, at a laptop and on hard problems. Stop Biting uses your webcam and on-device AI to sound an alarm as your hand reaches your mouth.
 - [Stop Nail Biting Working From Home: Laptops, Calls and Home Offices](https://stopbiting.today/solutions/for-remote-workers): Remote work means long focused stretches, idle hands and nobody watching. Stop Biting sounds an alarm the moment your hand reaches your mouth.
-- [Stop Nail Biting on a Mac: Webcam Detection in Your Browser](https://stopbiting.today/solutions/for-mac): Stop Biting runs on a Mac in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. 3-day free trial.
-- [Stop Nail Biting on Windows: Webcam Detection in Your Browser](https://stopbiting.today/solutions/for-windows): Stop Biting runs on Windows in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. 3-day free trial.
+- [Stop Nail Biting on a Mac: Webcam Detection in Your Browser](https://stopbiting.today/solutions/for-mac): Stop Biting runs on a Mac in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. 7-day free trial.
+- [Stop Nail Biting on Windows: Webcam Detection in Your Browser](https://stopbiting.today/solutions/for-windows): Stop Biting runs on Windows in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. 7-day free trial.
 - [Privacy Policy](https://stopbiting.today/privacy): Stop Biting processes your webcam feed on-device. No camera data is sent while it runs. Read our full privacy policy.
 - [Full content](https://stopbiting.today/llms-full.txt): Complete article text of every guide and comparison page, generated from the same source the site renders
 

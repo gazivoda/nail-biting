@@ -1,19 +1,19 @@
 {
   "/": {
-    "lastmod": "2026-10-23",
-    "fingerprint": "30e4f89aff31ccac"
+    "lastmod": "2026-10-27",
+    "fingerprint": "1a8cd214fc3ec2b5"
   },
   "/blog": {
     "lastmod": "2026-12-17",
     "source": "newest article dateModified"
   },
   "/how-it-works": {
-    "lastmod": "2026-10-23",
-    "fingerprint": "fa960d8ae8ba762f"
+    "lastmod": "2026-10-27",
+    "fingerprint": "a0bb8f3b41e08552"
   },
   "/pricing": {
-    "lastmod": "2026-10-23",
-    "fingerprint": "640a61d7f7c6513e"
+    "lastmod": "2026-10-27",
+    "fingerprint": "82dfc3a7808ac2f6"
   },
   "/tools/nail-biting-cost-calculator": {
     "lastmod": "2026-10-05",
@@ -41,43 +41,43 @@
   },
   "/compare/ai-detection-apps": {
     "lastmod": "2026-12-04",
-    "fingerprint": "eed109af0f63f349"
+    "fingerprint": "c84203d523c281ad"
   },
   "/compare/stop-biting-vs-hands-off": {
-    "lastmod": "2026-10-23",
-    "fingerprint": "ba26e566f681f965"
+    "lastmod": "2026-12-25",
+    "fingerprint": "68a263c432afc949"
   },
   "/compare/stop-biting-vs-nailed": {
     "lastmod": "2026-11-11",
-    "fingerprint": "c37a491a4f3eecc3"
+    "fingerprint": "258b164dfbc4a536"
   },
   "/compare/stop-biting-vs-smartbehavior": {
     "lastmod": "2026-12-04",
-    "fingerprint": "29479fa37f47cda9"
+    "fingerprint": "cccc414f0e337895"
   },
   "/compare/stop-biting-vs-habitaware": {
     "lastmod": "2026-12-04",
-    "fingerprint": "1acc5e0f017ddd55"
+    "fingerprint": "7761c94d97eb864e"
   },
   "/compare/stop-biting-vs-nailkeeper": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "27817668f9980711"
+    "lastmod": "2026-10-27",
+    "fingerprint": "001cec16d34255b0"
   },
   "/compare/stop-biting-vs-pavlok": {
     "lastmod": "2026-12-17",
-    "fingerprint": "faefe837b3a5d6fb"
+    "fingerprint": "599ad23b9350ed55"
   },
   "/compare/stop-biting-vs-biteless": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "b8d4a278cd5311bb"
+    "lastmod": "2026-10-27",
+    "fingerprint": "469b195d7df0ef83"
   },
   "/compare/stop-biting-vs-habitcam": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "f9341213acc9de34"
+    "lastmod": "2026-10-27",
+    "fingerprint": "c9ca87f78a69ae8a"
   },
   "/compare/stop-biting-vs-nailbitemenu": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "1904bb1fa6a808a8"
+    "lastmod": "2026-10-27",
+    "fingerprint": "a910a4241b2ff59f"
   },
   "/solutions/for-desk-workers": {
     "lastmod": "2026-10-23",
@@ -92,20 +92,20 @@
     "fingerprint": "ef96ea3f56419784"
   },
   "/solutions/for-students": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "ceea4560f719290c"
+    "lastmod": "2026-10-27",
+    "fingerprint": "183e46cc969533fd"
   },
   "/solutions/for-remote-workers": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "e94f9f51bc1a84bd"
+    "lastmod": "2026-10-27",
+    "fingerprint": "0c126f181e6f1aa1"
   },
   "/solutions/for-mac": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "255364ab6954f34c"
+    "lastmod": "2026-10-27",
+    "fingerprint": "78e6a6a807dc7bbb"
   },
   "/solutions/for-windows": {
-    "lastmod": "2026-10-20",
-    "fingerprint": "c8a3ebe65c34bb26"
+    "lastmod": "2026-10-27",
+    "fingerprint": "cbc510de9ad5fcee"
   },
   "/editorial-policy": {
     "lastmod": "2026-09-27",
@@ -116,28 +116,28 @@
     "fingerprint": "67afffd0b4b0371e"
   },
   "/terms-and-conditions": {
-    "lastmod": "2026-10-24",
-    "fingerprint": "9b37fda5229c6794"
+    "lastmod": "2026-12-25",
+    "fingerprint": "95ceab4d180bb573"
   },
   "/refund-policy": {
-    "lastmod": "2026-10-24",
-    "fingerprint": "b4b95204d2e82d7b"
+    "lastmod": "2026-12-25",
+    "fingerprint": "6973fa4b15994c77"
   },
   "/compare/hands-off": {
-    "lastmod": "2026-10-23",
-    "fingerprint": "5818649140c4eed7"
+    "lastmod": "2026-10-27",
+    "fingerprint": "ab6c5de6a52c1867"
   },
   "/compare/habitaware-keen": {
-    "lastmod": "2026-10-23",
-    "fingerprint": "760801a8dca25cfa"
+    "lastmod": "2026-10-27",
+    "fingerprint": "10b0c8a61837c3a9"
   },
   "/features/habit-reversal-coaching": {
     "lastmod": "2026-10-23",
     "fingerprint": "eb39c1cdba3137db"
   },
   "/features/phone-companion": {
-    "lastmod": "2026-10-23",
-    "fingerprint": "f5bcdb8ee4ff7caa"
+    "lastmod": "2026-10-27",
+    "fingerprint": "e8ae0d67d751ea9b"
   },
   "/features/share-with-therapist": {
     "lastmod": "2026-10-23",

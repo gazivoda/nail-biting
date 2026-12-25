@@ -9,7 +9,7 @@ Complements, does not repeat: `outreach-templates.md` (section A covers r/calmha
 - Stop Biting, stopbiting.today. Webcam AI that sounds an alarm when your hand reaches your mouth.
 - Web app / PWA. Detection needs a laptop or desktop with a webcam. A phone can log a bite or an urge by hand and show your streak, but it does not detect.
 - Detection runs on-device; no camera data is sent while it runs.
-- 3-day free trial, no card. Then $2.99/mo, $29/yr or $99 once.
+- 7-day free trial, no card. Then $2.99/mo, $29/yr or $99 once.
 - Built by Igor Gazivoda, who bit his nails for 20 years.
 - Not a medical treatment, not therapy, not a diagnosis.
 - Not to be claimed: user counts, reviews, success rates, "cures", clinical results. None exist in the source material. If asked, say there are no published results.
@@ -60,7 +60,7 @@ r/ADHD: comments only, no product mentions, no posts, unless the mods explicitly
 
 Subject: Question before I share something - is it welcome here?
 
-> Hi mods, I bit my nails for about 20 years and built a small web tool (Stop Biting) that uses a laptop webcam to play an alarm when a hand reaches the mouth. Before posting anything I wanted to ask whether a maker post like this is welcome here at all, and if so what format you would want (flair, a megathread, no links, etc.). It only works at a computer, it is paid after a 3-day free trial, and it is not a medical treatment. I will fully respect a no. I have been commenting here for a while and am happy to keep just doing that. Thanks for the work you do.
+> Hi mods, I bit my nails for about 20 years and built a small web tool (Stop Biting) that uses a laptop webcam to play an alarm when a hand reaches the mouth. Before posting anything I wanted to ask whether a maker post like this is welcome here at all, and if so what format you would want (flair, a megathread, no links, etc.). It only works at a computer, it is paid after a 7-day free trial, and it is not a medical treatment. I will fully respect a no. I have been commenting here for a while and am happy to keep just doing that. Thanks for the work you do.
 
 Send this only after real comment history exists. Do not lie about "a while".
 
@@ -81,7 +81,7 @@ Body:
 > Things it can NOT do, because I would rather you know before wasting time:
 > - It only works at a computer with a webcam. If you bite on the train, in bed on your phone, or in meetings away from a desk, it will not catch you there (a phone can only log a bite by hand).
 > - It is not therapy and not a medical treatment. If biting is hurting you, a professional who knows BFRBs (the TLC Foundation lists some) is the better route; this is at most a prompt, not a fix.
-> - It is paid after a 3-day free trial (no card needed). I know that is a barrier and I would not blame anyone for passing.
+> - It is paid after a 7-day free trial (no card needed). I know that is a barrier and I would not blame anyone for passing.
 > - Alarms do not suit everyone. Some people find a startle response unhelpful. If shame or anxiety make it worse for you, stop.
 >
 > What it does: detection runs on your own device, and no camera data is sent anywhere while it runs.
@@ -90,7 +90,7 @@ Body:
 >
 > Happy to answer anything about how it works. Link is in the first comment if you want it, nowhere else.
 
-First comment (only if allowed): "Disclosure again, I'm the maker. It's stopbiting.today. 3-day free trial, no card, then paid. Only works at a computer."
+First comment (only if allowed): "Disclosure again, I'm the maker. It's stopbiting.today. 7-day free trial, no card, then paid. Only works at a computer."
 
 Optional visual: a screenshot of the real app status screen. No hand-to-mouth imagery.
 
@@ -102,7 +102,7 @@ Body:
 
 > Disclosure: I made this. I bit my nails for 20 years.
 >
-> I would like honest criticism more than users. The idea: your webcam notices your hand moving to your mouth and sounds an alarm, processed on-device. Limits I already know about: detection is computer-only (a phone can log bites by hand but does not detect, and it misses away-from-desk biting), not a medical treatment, and paid after a 3-day free trial.
+> I would like honest criticism more than users. The idea: your webcam notices your hand moving to your mouth and sounds an alarm, processed on-device. Limits I already know about: detection is computer-only (a phone can log bites by hand but does not detect, and it misses away-from-desk biting), not a medical treatment, and paid after a 7-day free trial.
 >
 > My questions for people who live with BFRBs:
 > 1. Is an interrupting alarm helpful, or does it feel punishing?
@@ -126,7 +126,7 @@ Body:
 > The honest limits:
 > - Needs a laptop/desktop with a webcam. On a phone it only logs bites you enter by hand; it detects nothing away from a webcam.
 > - Not a medical treatment or therapy.
-> - 3-day free trial with no card, then $2.99/mo, $29/yr or $99 once.
+> - 7-day free trial with no card, then $2.99/mo, $29/yr or $99 once.
 >
 > What I would like feedback on: onboarding in the first minute, whether the trial length is long enough to feel a difference, and how to explain "your camera never leaves your device" so that people actually believe it.
 >
@@ -154,7 +154,7 @@ Rewrite each in your own words per thread. Never paste identically twice; identi
 
 Use only when the thread asks for tools. Disclose if you mention your own.
 
-> Different people use different things: habit-tracking and manual logging apps, wearable bracelets that vibrate when your hand rises, bitter polish, and fidget toys. Wearables and logging apps have different tradeoffs (cost, needing to remember to log, wearing hardware). Disclosure since you asked about tools: I made one called Stop Biting that uses a laptop webcam to sound an alarm, but it only works at a computer and it's paid after a 3-day trial, so it won't suit everyone. Happy to say more or just leave it at that.
+> Different people use different things: habit-tracking and manual logging apps, wearable bracelets that vibrate when your hand rises, bitter polish, and fidget toys. Wearables and logging apps have different tradeoffs (cost, needing to remember to log, wearing hardware). Disclosure since you asked about tools: I made one called Stop Biting that uses a laptop webcam to sound an alarm, but it only works at a computer and it's paid after a 7-day trial, so it won't suit everyone. Happy to say more or just leave it at that.
 
 Replace the disclosure sentence with nothing if the thread is not asking for tools. Do not name or disparage specific competitors beyond neutral description; if naming any, use only facts verifiable on their own sites.
 
@@ -168,7 +168,7 @@ Include the parenthetical only if the question was about your product; otherwise
 
 ## 4. Show HN draft
 
-Verify the live guidelines at news.ycombinator.com/showhn.html before posting. A search returned this summary of them (secondary quoting, not read directly): Show HN is for "something you've made that other people can play with"; things people can run; sign-up pages and reading material are off-topic; you must have personally worked on it and be around to discuss it; make it easy to try, "ideally without barriers such as signups or emails". Stop Biting's 3-day free trial with no card is the closest fit; say clearly what the trial requires. Do not ask for upvotes.
+Verify the live guidelines at news.ycombinator.com/showhn.html before posting. A search returned this summary of them (secondary quoting, not read directly): Show HN is for "something you've made that other people can play with"; things people can run; sign-up pages and reading material are off-topic; you must have personally worked on it and be around to discuss it; make it easy to try, "ideally without barriers such as signups or emails". Stop Biting's 7-day free trial with no card is the closest fit; say clearly what the trial requires. Do not ask for upvotes.
 
 Title (no hype, no emoji):
 
@@ -184,7 +184,7 @@ First comment (post it immediately as the author):
 >
 > Technical notes: hand and face landmarks are computed in the browser with MediaPipe running in WebAssembly, on-device. No camera data is sent while it runs; you can verify in the network tab. It is a web app/PWA.
 >
-> Limits, stated plainly: it needs a laptop or desktop with a webcam, so it does nothing away from a computer. It is not a medical treatment. After a 3-day free trial (no card) it is $2.99/mo, $29/yr or $99 once.
+> Limits, stated plainly: it needs a laptop or desktop with a webcam, so it does nothing away from a computer. It is not a medical treatment. After a 7-day free trial (no card) it is $2.99/mo, $29/yr or $99 once.
 >
 > Things I would like HN's view on: false-positive handling (scratching your chin, glasses, a mug), latency vs. accuracy tradeoffs in the browser, and how to make a privacy claim verifiable to skeptical users. I'm here to answer questions.
 
@@ -198,9 +198,9 @@ Body:
 
 > I'm Igor, solo maker of Stop Biting (stopbiting.today). It uses a laptop webcam and on-device detection to play an alarm when your hand reaches your mouth. I built it for myself after about 20 years of biting my nails without noticing.
 >
-> Where it stands, honestly: it is a web app/PWA, so it only works at a computer with a webcam, which is a real ceiling on who it can help. It is not a medical treatment. Pricing is a 3-day free trial with no card, then $2.99/mo, $29/yr or $99 once. I'm not going to quote user or revenue numbers here because I'm not going to make any up; I'll post real ones once they exist.
+> Where it stands, honestly: it is a web app/PWA, so it only works at a computer with a webcam, which is a real ceiling on who it can help. It is not a medical treatment. Pricing is a 7-day free trial with no card, then $2.99/mo, $29/yr or $99 once. I'm not going to quote user or revenue numbers here because I'm not going to make any up; I'll post real ones once they exist.
 >
-> Questions for other makers: how do you think about selling a health-adjacent habit tool without implying medical claims? Is a 3-day trial the right length for a behaviour that takes time to change? And where did you find the first honest users for a niche, sensitive problem?
+> Questions for other makers: how do you think about selling a health-adjacent habit tool without implying medical claims? Is a 7-day trial the right length for a behaviour that takes time to change? And where did you find the first honest users for a niche, sensitive problem?
 >
 > Happy to share what I learn.
 

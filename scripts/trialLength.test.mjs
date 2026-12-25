@@ -1,10 +1,9 @@
-// WS9: the trial length lives in ONE place (shared/plans.js, TRIAL_DAYS, default 3, overridable by the
+// WS9: the trial length lives in ONE place (shared/plans.js, TRIAL_DAYS, default 7, overridable by the
 // environment). This file keeps it there.
 //
 //   1. GUARD: no source file may spell the trial length as a literal ("3-day", "3 days", "three days") unless
-//      the occurrence is in ALLOWED below (a competitor's own trial, a sentence about both products, legal text
-//      nobody may edit here, or an unrelated duration). A stale allowlist entry fails too, so the list cannot rot.
-//   2. CONSISTENCY: the page content built with TRIAL_DAYS=7 differs from the default build ONLY in trial-length
+//      the occurrence is in ALLOWED below (a competitor's own trial, or an unrelated duration). A stale allowlist entry fails too, so the list cannot rot.
+//   2. CONSISTENCY: the page content built with TRIAL_DAYS=7 differs from a TRIAL_DAYS=3 build ONLY in trial-length
 //      words (3 -> 7, three -> seven), and in plenty of places.
 //   3. THE SHELL: index.html spells it with {{TRIAL_*}} placeholders and still parses as JSON-LD at any length.
 
@@ -13,38 +12,25 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_TRIAL_DAYS, fillTrialTokens, trialCopy } from '../shared/plans.js';
+import { fillTrialTokens, trialCopy } from '../shared/plans.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // ─── 1. The guard ────────────────────────────────────────────────────────────
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-const DEFAULT_FORMS = [String(DEFAULT_TRIAL_DAYS), WORDS[DEFAULT_TRIAL_DAYS] ?? String(DEFAULT_TRIAL_DAYS)].join('|');
-// "3-day", "3 days", "three days" (the shipped length), and any "N-day trial" / "N-day free trial".
-const DEFAULT_LITERAL = `\\b(?:${DEFAULT_FORMS})[- ]days?\\b`;
-const LITERAL = new RegExp(`${DEFAULT_LITERAL}|\\b\\d+-day (?:free )?trial\\b`, 'gi');
+// "3-day", "3 days", "three days": the length the site promised until December 2026, so a stale copy of it is
+// always wrong. "7 days" and "a 7-day chart" are ordinary phrases, so the shipped length is only caught as
+// "N-day (free) trial", "N days free" or "N free days".
+const RETIRED_LITERAL = '\\b(?:3|three)[- ]days?\\b';
+const LITERAL = new RegExp(`${RETIRED_LITERAL}|\\b(?:\\d+|${WORDS.slice(1).join('|')})-day (?:free )?trial\\b|\\b\\d+ (?:days free|free days)\\b`, 'gi');
 
 /**
  * Each entry allows ONE kind of occurrence: the line must contain `text`, and the match must sit inside it.
  * kind: competitor = a rival's own trial or a quotation of it
- *       shared     = a sentence about both products ("each with", "Both offer"): true only while ours is also
- *                    this long, NEEDS REWRITE IF TRIAL_DAYS CHANGES (listed in docs/agents/ws9-notes.md)
- *       legal      = legal text this workstream may not edit; the owner updates it with the constant
  *       generic    = not about our trial at all
  */
 const ALLOWED = [
-  // The legal pages and their server-rendered mirror. NEEDS HUMAN REVIEW when TRIAL_DAYS changes.
-  { file: 'src/pages/TermsPage.tsx', text: 'receive a 3-day free trial', kind: 'legal' },
-  { file: 'src/pages/RefundPage.tsx', text: 'receive a 3-day free trial', kind: 'legal' },
-  { file: 'server.js', text: 'All new users get a 3-day free trial with no credit card required.', kind: 'legal' },
-
-  // Sentences about both products.
-  { file: 'server.js', text: 'privacy, 3-day trials.', kind: 'shared' },
-  { file: 'src/data/comparePages.ts', text: 'each with a 3-day free trial', kind: 'shared' },
-  { file: 'src/data/comparePages.ts', text: 'with a 3-day free trial. Neither records', kind: 'shared' },
-  { file: 'src/data/comparePages.ts', text: 'Both offer a 3-day free trial', kind: 'shared' },
-
   // Hands Off's own trial (source: https://handsoffapp.com/, see the NEEDS HUMAN VERIFICATION table in ws11a-notes.md).
   { file: 'server.js', text: 'after 3 days free.', kind: 'competitor' },
   { file: 'src/data/comparePages.ts', text: '"3 days free,', kind: 'competitor' },
@@ -65,6 +51,7 @@ const ALLOWED = [
 
   // Not about our trial.
   { file: 'src/data/blogPosts.ts', text: 'bit more than three days a week', kind: 'generic' },
+  { file: 'server/jobs/trialEmails.test.js', text: 'even with a one-day trial', kind: 'generic' },
   { file: 'src/utils/trial.test.ts', text: "'3 days left'", kind: 'generic' },
   { file: 'scripts/sync-seo.mjs', text: '"3-day trial" carry its unit', kind: 'generic' },
   { file: 'scripts/sync-seo.mjs', text: 'the way "3 days" does', kind: 'generic' },
@@ -143,7 +130,7 @@ function dump(trialDays) {
 }
 
 describe('TRIAL_DAYS=7', () => {
-  const three = dump();
+  const three = dump(3);
   const seven = dump(7);
 
   it('builds the same set of strings', () => {
@@ -168,10 +155,10 @@ describe('TRIAL_DAYS=7', () => {
     expect(changed).toBeGreaterThanOrEqual(50);
   });
 
-  it('every leftover "3-day"/"3 days" at 7 is an allowlisted rival fact or shared sentence', () => {
+  it('every leftover "3-day"/"3 days" at 7 is an allowlisted rival fact', () => {
     // Text the allowlist covers can keep saying 3; nothing else may.
     for (const [path, b] of Object.entries(seven)) {
-      for (const m of b.matchAll(new RegExp(DEFAULT_LITERAL, 'gi'))) {
+      for (const m of b.matchAll(new RegExp(RETIRED_LITERAL, 'gi'))) {
         expect(insideAllowed(b, m.index, m[0].length, ALLOWED), `${path}: …${b.slice(Math.max(0, m.index - 80), m.index + 80)}…`).toBe(true);
       }
     }

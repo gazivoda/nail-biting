@@ -8,10 +8,9 @@
 //   * the build scripts (scripts/*.mjs) and vite.config.ts, through Node.
 // It must stay free of DOM, React and Node-only imports.
 //
-// TRIAL LENGTH. DEFAULT_TRIAL_DAYS is 3, the length the site has always
-// promised. OWNER DECISION PENDING: the plan proposes 7. Do not change the
-// default here; set the environment variable TRIAL_DAYS instead (section
-// "Trial length" in docs/agents/ws9-notes.md). The value is read from
+// TRIAL LENGTH. DEFAULT_TRIAL_DAYS is 7 (it was 3 until December 2026).
+// The environment variable TRIAL_DAYS overrides it without a code change
+// (section "Trial length" in docs/agents/ws9-notes.md). The value is read from
 // process.env at import time:
 //   * on the server it is the length new accounts get (server.js,
 //     server/auth/accounts.js) and the length every server-rendered page says;
@@ -27,8 +26,8 @@
 // trialCopy() below, never with a number. scripts/trialLength.test.mjs fails
 // when a literal length reappears outside the allowlist in that test.
 
-/** The shipped trial length, in days. OWNER DECISION PENDING (the plan proposes 7). */
-export const DEFAULT_TRIAL_DAYS = 3;
+/** The shipped trial length, in days. */
+export const DEFAULT_TRIAL_DAYS = 7;
 /** Anything above this is read as a typo and ignored. */
 export const MAX_TRIAL_DAYS = 90;
 
@@ -79,12 +78,12 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
  * the tokens: write `${TRIAL_HYPHEN} free trial` in a template literal (or
  * `{{TRIAL_HYPHEN}}` in index.html) and the build fills it in.
  *
- *   TRIAL_DAYS        3
- *   TRIAL_HYPHEN      3-day
- *   TRIAL_DAYS_TEXT   3 days     (1 day when the trial is one day)
- *   TRIAL_WORD_HYPHEN three-day
- *   TRIAL_WORDS       three days
- *   TRIAL_WORDS_CAP   Three days
+ *   TRIAL_DAYS        7
+ *   TRIAL_HYPHEN      7-day
+ *   TRIAL_DAYS_TEXT   7 days     (1 day when the trial is one day)
+ *   TRIAL_WORD_HYPHEN seven-day
+ *   TRIAL_WORDS       seven days
+ *   TRIAL_WORDS_CAP   Seven days
  */
 export function trialCopy(days = TRIAL_DAYS) {
   const n = parseTrialDays(days);

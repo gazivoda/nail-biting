@@ -201,8 +201,8 @@ describe('boot warnings the owner should see', () => {
     const shellPath = join(dir, 'index.html');
     writeFileSync(shellPath, '<script type="application/ld+json">{"eligibleDuration": {"@type": "QuantitativeValue", "value": 9, "unitCode": "DAY"}}</script>');
     const out = bootChecks({ env: {}, flags: flagsOf(''), shellPath, ...quiet });
-    expect(out[0]).toMatch(/built with TRIAL_DAYS=9 but this server runs with TRIAL_DAYS=3/);
-    writeFileSync(shellPath, '<script type="application/ld+json">{"eligibleDuration": {"@type": "QuantitativeValue", "value": 3, "unitCode": "DAY"}}</script>');
+    expect(out[0]).toMatch(/built with TRIAL_DAYS=9 but this server runs with TRIAL_DAYS=7/);
+    writeFileSync(shellPath, '<script type="application/ld+json">{"eligibleDuration": {"@type": "QuantitativeValue", "value": 7, "unitCode": "DAY"}}</script>');
     expect(bootChecks({ env: {}, flags: flagsOf(''), shellPath, ...quiet })).toEqual([]);
   });
 

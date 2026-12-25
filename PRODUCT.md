@@ -43,7 +43,7 @@ The user opens the app, enables their webcam, and the AI starts watching. When i
 
 | Tier | Price |
 |---|---|
-| Free trial | 3 days, no card required (server.js grants 3 days at first sign-in) |
+| Free trial | 7 days, no card required (granted at first sign-in; `shared/plans.js`) |
 | Monthly | $2.99 / month |
 | Yearly | $29.00 / year (~$2.42/mo, saves 19%) |
 

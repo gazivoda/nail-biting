@@ -78,7 +78,7 @@ watches - disconnect your internet and it keeps working. The incident log stays 
 your browser. The live demo on the homepage needs no account.
 
 Works in the browser (PWA, no install) on a Mac or Windows computer with a
-webcam. 3-day free trial, no credit card.
+webcam. 7-day free trial, no credit card.
 Then $2.99/month, $29/year or $99 once.
 ```
 
@@ -127,7 +127,7 @@ your network traffic while it runs if you want proof. The incident log stays in
 your browser, and the live demo on the homepage needs no account.
 
 It runs in the browser as a PWA (nothing to install) on a Mac or Windows
-computer with a webcam. 3-day free trial, no credit card
+computer with a webcam. 7-day free trial, no credit card
 — then $2.99/month, $29/year or $99 once.
 
 Ask me anything — especially the skeptical questions about webcam privacy.

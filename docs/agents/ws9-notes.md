@@ -9,7 +9,7 @@ Every user-facing part is behind a flag (all off). **Nothing was run against a r
 
 | Decision | Default now | Where to set it |
 |---|---|---|
-| Trial length (the plan proposes 7) | **3 days** | `TRIAL_DAYS` (build AND runtime), see "Trial length" |
+| Trial length | **7 days** (3 until December 2026) | `TRIAL_DAYS` (build AND runtime), see "Trial length" |
 | Free-tier limits | 30 minutes of detection a day, last 7 days of history (placeholders) | `FREE_TIER_DETECTION_MINUTES`, `FREE_TIER_HISTORY_DAYS` (runtime) |
 | Referral reward | 30 days for each side | `REFERRAL_CREDIT_DAYS` (runtime) |
 | Gift length | 365 days (the Paddle gift price must match) | `GIFT_PLAN_DAYS` (runtime) |
@@ -48,7 +48,7 @@ Two things on `app.locals` are read by the existing handlers in `server.js`: `bi
 
 ## Trial length: one constant
 
-`TRIAL_DAYS` in `shared/plans.js`. Default **3**; **OWNER DECISION PENDING** (the plan proposes 7).
+`TRIAL_DAYS` in `shared/plans.js`. Default **7** (it was 3 until December 2026).
 
 * Read from `process.env.TRIAL_DAYS` when the module is first imported: whole number 1 to 90, anything else is ignored
   (and the server logs it at boot). It is used by: new accounts (`server.js` Google callback, `server/auth/accounts.js`
@@ -65,24 +65,20 @@ Two things on `app.locals` are read by the existing handlers in `server.js`: `bi
   record of what was left alone on purpose:
   * competitor facts: Hands Off's "3 days free" (several places in `competitorPages.ts`, `comparePages.ts`, `blogPosts.ts`,
     `server.js` COMPARE_META) and HabitCam's 7-day trial;
-  * **sentences about both products** ("each with a 3-day free trial", "identically ... with a 3-day free trial",
-    "Both offer a 3-day free trial", and `server.js` "price, privacy, 3-day trials" in the Hands Off meta description).
-    They are true only while our trial equals Hands Off's. **If you change `TRIAL_DAYS`, rewrite these four by hand
-    (WS11b).** The 7-day build shows the rest of the site moving and these staying at 3, on purpose;
-  * the legal pages: `TermsPage.tsx` section 3, `RefundPage.tsx` section 2 and the matching `/refund-policy` article summary
-    in `server.js`. Edit by hand with the legal review (`ws9-terms.md` section 0 has wording that needs no number).
+  * sentences about both products and the legal pages (`TermsPage.tsx` section 3, `RefundPage.tsx` section 2, the
+    `/refund-policy` summary in `server.js`) no longer name a number, so they need no edit when the length changes.
 
 ### How to change the trial length
 
-1. Coolify: add `TRIAL_DAYS=7` as a **build** variable (Docker build arg; the Dockerfile has `ARG TRIAL_DAYS`) AND as a
+1. Either change `DEFAULT_TRIAL_DAYS` in `shared/plans.js`, or in Coolify add `TRIAL_DAYS=14` (for example) as a **build** variable (Docker build arg; the Dockerfile has `ARG TRIAL_DAYS`) AND as a
    **runtime** variable. A line in `.env` is not enough.
-2. Locally: `TRIAL_DAYS=7 npm run seo:sync`, review and commit `public/llms.txt`, `public/sitemap.xml`,
+2. Locally: `npm run seo:sync` (with the same `TRIAL_DAYS=` in front if you used the variable), review and commit `public/llms.txt`, `public/sitemap.xml`,
    `src/data/pageUpdates.json` (the pages whose visible text changed get a new `lastmod`. Plainly: because `sync-seo` fills the tokens with the CURRENT
    `TRIAL_DAYS` in every commit it looks at, it finds the same text back to the commit that introduced the tokens, so that
    `lastmod` is the date of that commit, not the date of the deploy. It is an older-than-true date, not a freshness claim
    that is false; edit `src/data/pageUpdates.json` by hand if you want today's date on them). `seo:check`
    reports exactly these as stale until you do; the Docker build does not run it.
-3. Hand-edit the four shared sentences and the three legal sentences above, deploy.
+3. Deploy.
 4. At boot the server warns when `dist` was built with a different `TRIAL_DAYS` than it runs with.
 
 ## Access: how every state is decided

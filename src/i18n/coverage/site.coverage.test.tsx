@@ -84,7 +84,7 @@ describe('site chrome and pricing, pseudo-locale', () => {
     const html = renderToStaticMarkup(<div><ClosingCta /><TrialButton /></div>);
     expectAllTranslated(html, { allow: ALLOW });
     expectNoMissingParams(html);
-    expect(html).toMatch(/3 Tage gratis, ohne Karte, danach 2,99[\s\u00a0]\$\/Monat/);
+    expect(html).toMatch(/7 Tage gratis, ohne Karte, danach 2,99[\s\u00a0]\$\/Monat/);
   });
 
   it('the pricing cards show the list prices the way German writes money, in both branches', () => {

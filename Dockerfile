@@ -45,7 +45,7 @@ ARG VITE_PADDLE_PRICE_ID_GIFT
 ENV VITE_PADDLE_PRICE_ID_GIFT=$VITE_PADDLE_PRICE_ID_GIFT
 
 # Trial length the site copy and generated pages say (WS9). Empty means the default
-# (3 days). Set the SAME value as the runtime variable TRIAL_DAYS: see docs/agents/ws9-notes.md.
+# (7 days). Set the SAME value as the runtime variable TRIAL_DAYS: see docs/agents/ws9-notes.md.
 ARG TRIAL_DAYS
 ENV TRIAL_DAYS=$TRIAL_DAYS
 

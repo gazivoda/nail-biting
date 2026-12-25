@@ -55,7 +55,7 @@ then sounds an alarm. All processing happens on your device: no camera data is
 sent anywhere while it runs, and none is uploaded or stored outside your device. It automates the awareness step of Habit Reversal Training, logs each
 incident with a timestamp and trigger tags (stress, focus, boredom), and tracks
 streaks with a 7-day frequency chart. Runs in the browser as an installable PWA
-(no download needed) on a Mac or Windows computer with a webcam. 3-day free trial with no credit card; then
+(no download needed) on a Mac or Windows computer with a webcam. 7-day free trial with no credit card; then
 $2.99/month, $29/year or $99 once.
 ```
 
@@ -63,7 +63,7 @@ $2.99/month, $29/year or $99 once.
 
 - License: Proprietary
 - Pricing: Subscription (Free Trial available)
-- Price note: `3-day free trial (no credit card) · $2.99/month · $29/year · $99 once`
+- Price note: `7-day free trial (no credit card) · $2.99/month · $29/year · $99 once`
 
 **Platforms**
 
