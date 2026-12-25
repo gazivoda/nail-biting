@@ -5,6 +5,12 @@ All three are behind flags (off), and each is also offered only when its keys ar
 **None of the real provider flows has been run** (no Apple or Microsoft registration, no real email): see
 "What is and is not verified" at the end.
 
+## Status, 2026-12-26
+
+The Privacy Policy and Terms now cover the emailed link (`signin_magic_link`), so that flag may be turned on. They do
+**not** cover Apple or Microsoft: apply the rest of the legal drafts before turning those on. Records of expired links are
+purged hourly. The pricing and demo buttons follow `useSignInHref()` too.
+
 ## What exists
 
 | | |

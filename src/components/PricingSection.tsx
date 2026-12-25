@@ -5,6 +5,7 @@ import { PRICE_IDS } from '../billing/env';
 import { hasAll, useLocalizedPrices } from '../billing/prices';
 import { LifetimeCard } from './billing/LifetimeCard';
 import { useLifetimeOn } from '../billing/useLifetimeOn';
+import { useSignInHref } from '../auth/useSignInProviders';
 import { useLocale } from '../i18n/hooks';
 import { useT as useChromeT } from '../i18n/scopes/marketing-chrome';
 import { useSiteBag, useSiteT } from '../i18n/marketing/useSite';
@@ -24,7 +25,7 @@ import { lifetimeHeadline } from '../../shared/flagCopy.js';
 // No `.reveal` classes: the homepage no longer runs the scroll-reveal hook, and
 // a `.reveal` element nobody reveals stays at opacity 0.
 //
-// Both plan links are `/api/auth/google` in a new tab, spelled out one by one
+// Both plan links go to sign-in in a new tab (Google, or /signin once another method is on), spelled out one by one
 // rather than mapped over an array: these two anchors are the whole checkout
 // entry surface, and writing them as real attributes keeps them greppable.
 
@@ -47,6 +48,7 @@ function FeatureList({ features }: { features: string[] }) {
 
 export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
   const t = useSiteT(useChromeT);
+  const signInHref = useSignInHref();
   const bag = useSiteBag();   // the list prices written for the language ($29.00 in English)
   const features = FEATURE_KEYS.map(key => t(key));
   // One aggregate event the first time the plans scroll into view, with the
@@ -108,7 +110,7 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
             <FeatureList features={[...features, t('plan.extra')]} />
           </div>
           <a
-            href="/api/auth/google"
+            href={signInHref}
             target="_blank"
             rel="nofollow noopener noreferrer"
             onClick={() => track('trial_click', 'pricing_yearly')}
@@ -135,7 +137,7 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
             <FeatureList features={features} />
           </div>
           <a
-            href="/api/auth/google"
+            href={signInHref}
             target="_blank"
             rel="nofollow noopener noreferrer"
             onClick={() => track('trial_click', 'pricing_monthly')}

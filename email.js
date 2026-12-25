@@ -30,13 +30,13 @@ export async function sendEmail({ to, subject, html, text, headers, replyTo }) {
 }
 
 export async function sendWelcomeEmail({ name, email, trial_end_date }) {
-  const firstName = name ? name.split(' ')[0] : 'there';
+  const firstName = name ? name.split(' ')[0] : ''; // no name for someone who signed up with an emailed link
   const trialEnd = formatDate(trial_end_date);
 
   await getResend().emails.send({
     from: FROM,
     to: email,
-    subject: `Welcome to Stop Biting Nails, ${firstName}!`,
+    subject: `Welcome to Stop Biting Nails${firstName ? `, ${firstName}` : ''}!`,
     html: `<!DOCTYPE html>
 <html>
 <head>
@@ -59,7 +59,7 @@ export async function sendWelcomeEmail({ name, email, trial_end_date }) {
           <tr>
             <td style="background:#ffffff;border-radius:28px;border:1px solid #e5e1db;padding:40px 40px 32px;">
               <h1 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#0B2A1E;letter-spacing:-0.5px;">
-                Welcome, ${firstName}!
+                Welcome${firstName ? `, ${firstName}` : ''}!
               </h1>
               <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#3F5249;">
                 Your free trial has started. Here's what you get access to:

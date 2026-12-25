@@ -35,6 +35,7 @@ export function createMagicLinkStore(db, { now = Date.now, ttlMs = MAGIC_LINK_TT
   const recent = db.prepare(
     'SELECT COUNT(*) AS n, MAX(created_at) AS last FROM magic_link_tokens WHERE email = ? AND created_at > ?');
   const purgeOld = db.prepare('DELETE FROM magic_link_tokens WHERE expires_at < ? AND created_at < ?');
+  const purge = t => purgeOld.run(t - RETENTION_MS, t - RETENTION_MS).changes;
 
   return {
     /**
@@ -54,11 +55,14 @@ export function createMagicLinkStore(db, { now = Date.now, ttlMs = MAGIC_LINK_TT
     /** Creates a link token. The raw token is returned once, for the email, and never stored. */
     issue({ email, ip = null }) {
       const t = now();
-      purgeOld.run(t - RETENTION_MS, t - RETENTION_MS);
+      purge(t);
       const token = randomBytes(32).toString('base64url');
       insert.run(hashToken(token), email, t, t + ttlMs, ip);
       return { token, expiresAt: t + ttlMs };
     },
+
+    /** Deletes records whose link expired over 24 hours ago (the Privacy Policy promises this). Returns how many. */
+    purge: () => purge(now()),
 
     /**
      * Spends a token. Everything that is not a live token reports a reason, and

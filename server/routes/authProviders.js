@@ -87,6 +87,11 @@ export function registerAuthProviders(ctx, deps = {}) {
   const accounts = createAccounts({ db, getUser: ctx.getUser, saveUser: ctx.saveUser, now });
   const magic = createMagicLinkStore(db, { now });
   const states = createOAuthStateStore(db, { now });
+  // Issuing a link also purges, but on a quiet site the next one may be weeks away. Runs with the flag off too,
+  // so records left by an earlier trial of the feature still go.
+  const purgeLinks = () => { try { magic.purge(); } catch (err) { log('[auth] sign-in link purge failed:', err?.message); } };
+  purgeLinks();
+  (deps.setInterval ?? setInterval)(purgeLinks, 60 * 60 * 1000)?.unref?.();
 
   const appleCfg = appleConfigFromEnv(env);
   const appleClient = appleCfg ? (deps.appleClient ?? createAppleClient({ cfg: appleCfg, fetchImpl, now })) : null;

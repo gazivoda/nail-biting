@@ -60,7 +60,7 @@ export function TermsPage() {
         {
           heading: '8. User Accounts',
           content:
-            'You must sign in with a Google account to use the Service. You are responsible for maintaining the security of your account. We reserve the right to terminate accounts that violate these Terms.',
+            'To use the Service you sign in with a Google account or, when the sign-in page offers it, with a link sent to your email address. You are responsible for maintaining the security of your account and of the Google account or email inbox you use to sign in: anyone who can open a sign-in link sent to your address can use your Stop Biting account. We reserve the right to terminate accounts that violate these Terms.',
         },
         {
           heading: '9. Acceptable Use',

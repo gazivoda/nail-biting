@@ -10,6 +10,7 @@ describe('trial email copy', () => {
     expect(firstNameOf('Ada Lovelace')).toBe('Ada');
     expect(firstNameOf('')).toBe('there');
     expect(firstNameOf(null)).toBe('there');
+    expect(buildTrialEndedEmail({ name: null, appUrl: 'https://x.test' }).subject).toBe('How did your Stop Biting trial go?');
   });
 
   it('dates in UTC, null when unreadable', () => {

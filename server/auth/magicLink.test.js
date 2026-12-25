@@ -91,6 +91,18 @@ describe('magic link tokens', () => {
     expect(store.consume(token)).toEqual({ ok: false, reason: 'used' });
   });
 
+  it('purge() deletes a record 24 hours after its link expired, without a new link being issued', () => {
+    const { db, clock, store } = setup();
+    store.issue({ email: 'a@x.com' });
+    const left = () => db.prepare('SELECT COUNT(*) AS n FROM magic_link_tokens').get().n;
+    clock.t += MAGIC_LINK_TTL_MS + 24 * 60 * 60 * 1000;
+    expect(store.purge()).toBe(0);
+    expect(left()).toBe(1);
+    clock.t += 1;
+    expect(store.purge()).toBe(1);
+    expect(left()).toBe(0);
+  });
+
   it('old rows are purged on the next issue', () => {
     const { db, store, clock } = setup();
     store.issue({ email: 'a@x.com' });

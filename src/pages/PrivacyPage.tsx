@@ -4,7 +4,7 @@ export function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      lastUpdated="September 26, 2026"
+      lastUpdated="December 26, 2026"
       sections={[
         {
           heading: '1. Overview',
@@ -23,7 +23,7 @@ export function PrivacyPage() {
         {
           heading: '3. Data We Collect',
           content: [
-            'Account information: your name, email address, and profile picture — provided by Google when you sign in.',
+            'Account information: if you sign in with Google, your name, email address and profile picture, provided by Google. If you sign in with a link we email you, only the email address you enter.',
             'Habit data: your alarm and bite log, trigger tags, streaks, custom bite reasons and app settings. These are stored only in your browser (local storage) on the device you use. They are not sent to our server and do not follow you to another computer.',
             'Subscription data: your trial end date, subscription plan and status, renewal date, and Paddle subscription and customer IDs, used to manage your access.',
             'Website analytics: Google Analytics records page visits (pages viewed, approximate location, device and browser type) so we can see how people find and use the site. It never receives anything from your camera or your habit log.',
@@ -39,13 +39,14 @@ export function PrivacyPage() {
             'To manage your subscription and payment status via Paddle.',
             'To understand, in aggregate, which pages people visit (Google Analytics).',
             'To answer messages you send us.',
+            'To send you account emails: sign-in links you ask for, a welcome message, and messages about your free trial.',
             'We do not sell, rent, or share your personal data with third parties for marketing purposes.',
           ],
         },
         {
           heading: '5. Authentication',
           content:
-            'We use Google OAuth 2.0 for authentication. We receive your name, email address, and profile picture from Google. We do not receive or store your Google password. Your session is maintained via a secure, HttpOnly cookie that expires after 14 days.',
+            'You can sign in with Google or, when the sign-in page offers it, with a link we email you. If you use Google (OAuth 2.0), we receive your name, email address, and profile picture, and never your Google password. If you use an emailed link, we receive only the email address you enter. If both methods confirm the same email address, they open the same account. Your session is maintained via a secure, HttpOnly cookie that expires after 14 days.',
         },
         {
           heading: '6. Payment Processing',
@@ -57,6 +58,7 @@ export function PrivacyPage() {
           content: [
             'Google: sign-in (Google OAuth) and website analytics (Google Analytics).',
             'Paddle: payments, as merchant of record.',
+            'Resend: delivers the emails we send you, including sign-in links. It receives your email address and the content of those emails.',
             'Formspree: delivers messages sent through the contact form to our inbox.',
             'None of them receive camera data or your habit log.',
           ],
@@ -64,12 +66,12 @@ export function PrivacyPage() {
         {
           heading: '8. Data Storage',
           content:
-            'Your account and subscription data (name, email, profile picture, trial and subscription details) are stored on our server. We take reasonable technical and organisational measures to protect them. Your habit data is stored only in your browser: clearing this site\'s data in your browser, or using "Clear all data" in Settings, deletes it permanently, and we cannot recover it.',
+            'Your account and subscription data (name, email, profile picture, trial and subscription details, and which sign-in methods you have used) are stored on our server. When you ask for a sign-in link, we also store the email address you entered, the IP address the request came from, and a one-way hash of the link, not the link itself. We take reasonable technical and organisational measures to protect them. Your habit data is stored only in your browser: clearing this site\'s data in your browser, or using "Clear all data" in Settings, deletes it permanently, and we cannot recover it.',
         },
         {
           heading: '9. Data Retention',
           content:
-            'We retain your account data for as long as your account is active. If you wish to delete your account and all associated data, contact us at hello@stopbiting.today and we will process the deletion within 30 days. Your habit data is on your device, so you can delete it yourself at any time.',
+            'We retain your account data for as long as your account is active. If you wish to delete your account and all associated data, contact us at hello@stopbiting.today and we will process the deletion within 30 days. Sign-in link records are deleted about 24 hours after the link expires. Your habit data is on your device, so you can delete it yourself at any time.',
         },
         {
           heading: '10. Cookies',

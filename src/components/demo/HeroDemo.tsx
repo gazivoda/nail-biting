@@ -5,6 +5,7 @@ import { useCamera } from '../../hooks/useCamera';
 import { CAMERA_ERROR_MESSAGE, modelErrorMessage } from '../detection/cameraErrorCopy';
 import { useDetection } from '../../hooks/useDetection';
 import { initialSession, remainingMs, sessionReducer } from './demoSession';
+import { useSignInHref } from '../../auth/useSignInProviders';
 import { track } from '../../utils/track';
 import { useT as useChromeT } from '../../i18n/scopes/marketing-chrome';
 import { useT as useDemoT } from '../../i18n/scopes/marketing-demo';
@@ -40,8 +41,9 @@ const SECONDARY_BTN =
 /** The trial link. A new tab on purpose (see 92360d2): the demo tab keeps running. */
 function TrialLink() {
   const c = useChromeT();
+  const signInHref = useSignInHref();
   return (
-    <a href="/api/auth/google" target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('trial_click', 'demo_catch')} className={PRIMARY_BTN}>
+    <a href={signInHref} target="_blank" rel="nofollow noopener noreferrer" onClick={() => track('trial_click', 'demo_catch')} className={PRIMARY_BTN}>
       <Zap size={15} aria-hidden="true" />
       {c('trial.start')}
     </a>
@@ -81,6 +83,7 @@ interface Props {
 export function HeroDemo({ autoStart = false }: Props) {
   const t = useSiteT(useDemoT);
   const paths = useSitePaths();
+  const signInHref = useSignInHref();
   const [state, dispatch] = useReducer(sessionReducer, initialSession, init =>
     autoStart ? sessionReducer(init, { type: 'start', now: Date.now() }) : init,
   );
@@ -307,7 +310,7 @@ export function HeroDemo({ autoStart = false }: Props) {
           {t.rich('failure', { offer: t('offer') }, {
             trial: chunks => (
               <a
-                href="/api/auth/google"
+                href={signInHref}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
                 onClick={() => track('trial_click', 'demo_failure')}

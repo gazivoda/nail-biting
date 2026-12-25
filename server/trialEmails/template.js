@@ -14,7 +14,7 @@ const MUTED_INK = '#5F6F67';
 const SECONDARY_INK = '#3F5249';
 
 export const ENDING_SUBJECT = 'Your Stop Biting trial ends in 24 hours';
-export const endedSubject = firstName => `How did your Stop Biting trial go, ${firstName}?`;
+export const endedSubject = firstName => `How did your Stop Biting trial go${firstName === 'there' ? '' : `, ${firstName}`}?`;
 
 export function firstNameOf(name) {
   const first = typeof name === 'string' ? name.trim().split(/\s+/)[0] : '';

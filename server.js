@@ -2083,7 +2083,7 @@ if (!existsSync(distPath)) {
     injected = injected.replace('</head>', legalPageSchemas('/privacy', 'Privacy Policy', description));
     injected = injectSsrArticle(injected,
       '<h1>Privacy Policy</h1>' +
-      '<p class="article-summary">Last updated September 26, 2026. Stop Biting is designed so that your camera feed never leaves your device, and your habit log stays in your own browser. This policy explains exactly what data exists, where it is kept, which third parties see any of it, and why.</p>' +
+      '<p class="article-summary">Last updated December 26, 2026. Stop Biting is designed so that your camera feed never leaves your device, and your habit log stays in your own browser. This policy explains exactly what data exists, where it is kept, which third parties see any of it, and why.</p>' +
       '<h2>In this policy</h2>' +
       '<ul><li>Overview</li><li>Camera and Video Data</li><li>Data We Collect</li><li>How We Use Your Data</li><li>Authentication</li><li>Payment Processing</li><li>Third Parties</li><li>Data Storage</li><li>Data Retention</li><li>Cookies</li><li>Your Rights</li><li>Children&#39;s Privacy</li><li>Changes to This Policy</li><li>Contact</li></ul>');
     sendHtml(res, injectNoscriptNav(injected), 200, pageLastmod('/privacy'));

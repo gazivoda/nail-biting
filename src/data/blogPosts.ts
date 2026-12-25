@@ -776,7 +776,7 @@ const ADDITIONAL_POSTS: BlogPost[] = [
       },
       {
         heading: 'What data is and is not stored',
-        body: `Stop Biting stores the following data locally on your device: bite count statistics (number of detections per session), streak data (consecutive days without biting), and session logs used to generate the 7-day frequency chart. None of this data includes video, images, or biometric data. It is equivalent to a manual tally in a notebook — counts and timestamps, not recordings.\n\nThis data is stored in a local SQLite database. It is not synced to any cloud service, not accessible to the app's servers, and is deleted permanently when the app is uninstalled. There is no user account linked to biometric data; your Google account is used only for authentication (to verify your subscription status) and does not store any habit data.`,
+        body: `Stop Biting stores the following data locally on your device: bite count statistics (number of detections per session), streak data (consecutive days without biting), and session logs used to generate the 7-day frequency chart. None of this data includes video, images, or biometric data. It is equivalent to a manual tally in a notebook — counts and timestamps, not recordings.\n\nThis data is stored in a local SQLite database. It is not synced to any cloud service, not accessible to the app's servers, and is deleted permanently when the app is uninstalled. There is no user account linked to biometric data; your sign-in is used only for authentication (to verify your subscription status) and does not store any habit data.`,
       },
       {
         heading: 'The camera permission question',
@@ -2119,7 +2119,7 @@ BLOG_POSTS.push({
     },
     {
       heading: 'Privacy: the question everyone asks first',
-      body: `The app uses your webcam, which creates an understandable privacy concern. The answer is simple: no camera data is sent while detection runs. The video feed is processed locally by MediaPipe, a framework that runs in WebAssembly — a sandboxed execution environment in your browser. The AI models are downloaded once, when you first start detection.\n\nThe alarm and bite log is stored in your browser, with no cloud sync. You sign in with Google so your trial and subscription work, and the site counts page visits with Google Analytics; neither ever sees your camera. You can disconnect from the internet after the initial load and the app functions identically. This isn't a privacy policy claim that requires trust — it's verifiable by monitoring your network traffic while the app runs.`,
+      body: `The app uses your webcam, which creates an understandable privacy concern. The answer is simple: no camera data is sent while detection runs. The video feed is processed locally by MediaPipe, a framework that runs in WebAssembly — a sandboxed execution environment in your browser. The AI models are downloaded once, when you first start detection.\n\nThe alarm and bite log is stored in your browser, with no cloud sync. You sign in so your trial and subscription work, and the site counts page visits with Google Analytics; neither ever sees your camera. You can disconnect from the internet after the initial load and the app functions identically. This isn't a privacy policy claim that requires trust — it's verifiable by monitoring your network traffic while the app runs.`,
       html: `<p>The detection stack behind this is explained in <a href="/blog/mediapipe-ai-detection-explained">the MediaPipe explainer</a>.</p>`,
     },
     {

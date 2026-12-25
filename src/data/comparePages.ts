@@ -403,7 +403,7 @@ function getMacContent(): PageContent {
     sections: [
       {
         heading: 'Can I use Stop Biting on a Mac?',
-        body: 'Yes. Open stopbiting.today in a modern browser on your Mac, sign in with Google, allow camera access and start detection. It works as a web app (PWA), so there is nothing to download or install, and you can add it to your Dock or home screen from the browser if you want it one click away.\n\nKeep the tab open while you work. Detection only runs while the page is open and the camera is on.',
+        body: 'Yes. Open stopbiting.today in a modern browser on your Mac, sign in, allow camera access and start detection. It works as a web app (PWA), so there is nothing to download or install, and you can add it to your Dock or home screen from the browser if you want it one click away.\n\nKeep the tab open while you work. Detection only runs while the page is open and the camera is on.',
       },
       {
         heading: 'What does a Mac need to run it?',
@@ -449,7 +449,7 @@ function getWindowsContent(): PageContent {
     sections: [
       {
         heading: 'Can I use Stop Biting on Windows?',
-        body: 'Yes. Open stopbiting.today in a modern browser on your Windows PC, sign in with Google, allow camera access and start detection. It works as a web app (PWA), so there is nothing to download or install, and you can pin it from the browser if you want it one click away.\n\nKeep the tab open while you work. Detection only runs while the page is open and the camera is on.',
+        body: 'Yes. Open stopbiting.today in a modern browser on your Windows PC, sign in, allow camera access and start detection. It works as a web app (PWA), so there is nothing to download or install, and you can pin it from the browser if you want it one click away.\n\nKeep the tab open while you work. Detection only runs while the page is open and the camera is on.',
       },
       {
         heading: 'What does a Windows PC need to run it?',
