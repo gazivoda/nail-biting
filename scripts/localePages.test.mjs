@@ -48,14 +48,14 @@ const freePort = () => new Promise((resolve, reject) => {
 /** A folder of copies of dist/i18n/*.json with the review marker set as asked (the committed marker is not touched). */
 function reviewedDir(reviewed) {
   const dir = mkdtempSync(join(tmpdir(), 'sb-i18n-'));
-  for (const l of LOCALES) writeFileSync(join(dir, `${l}.json`), JSON.stringify({ ...FILES[l], reviewed: reviewed.includes(l) }));
+  for (const l of LOCALES) writeFileSync(join(dir, `${l}.json`), JSON.stringify({ ...FILES[l], reviewed: reviewed.includes(l), publishedUnreviewed: false }));
   return dir;
 }
 
-async function startServer({ flags = [], reviewed = null }) {
+async function startServer({ flags = [], reviewed = [] }) {
   const port = await freePort();
   const dataDir = mkdtempSync(join(tmpdir(), 'sb-locale-'));
-  const i18nDir = reviewed ? reviewedDir(reviewed) : null;
+  const i18nDir = reviewedDir(reviewed);
   const child = spawn(process.execPath, ['server.js'], {
     cwd: ROOT,
     env: {

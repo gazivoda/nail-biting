@@ -42,6 +42,11 @@ describe('the three states of a language', () => {
   it('flag on and reviewed is live', () => {
     expect(localeState(flagsOf('locale_es'), file('es', { reviewed: true }))).toBe('live');
   });
+  it('flag on and published by the owner without a review is live, and the flag still turns it off', () => {
+    expect(localeState(flagsOf('locale_es'), file('es', { publishedUnreviewed: true }))).toBe('live');
+    expect(localeState(flagsOf(), file('es', { publishedUnreviewed: true }))).toBe('off');
+    expect(localeState(flagsOf('locale_es'), file('es', { publishedUnreviewed: 'true' }))).toBe('draft');
+  });
   it('reviewed must be the boolean true (a string or a 1 is not a review)', () => {
     expect(localeState(flagsOf('locale_es'), file('es', { reviewed: 'true' }))).toBe('draft');
     expect(localeState(flagsOf('locale_es'), file('es', { reviewed: 1 }))).toBe('draft');

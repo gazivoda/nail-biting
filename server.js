@@ -81,7 +81,7 @@ const APP_URL = process.env.APP_URL || `http://localhost:${PORT}`;
 // Features that are on for the live site without being listed in FEATURE_FLAGS there. `FEATURE_FLAGS=...,-name` turns
 // one off again (server/features.js). The emailed sign-in link also needs RESEND_API_KEY; without it Google is offered alone.
 if (APP_URL.replace(/\/+$/, '') === 'https://stopbiting.today' && !process.env.ELECTRON_PROTOCOL) {
-  process.env.DEFAULT_FEATURE_FLAGS ??= 'signin_magic_link';
+  process.env.DEFAULT_FEATURE_FLAGS ??= 'signin_magic_link,locale_es,locale_de,locale_pt_br';
 }
 
 if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !JWT_SECRET) {

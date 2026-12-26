@@ -32,6 +32,8 @@ export interface LocaleFile {
   flag: string;
   /** The review marker (src/i18n/locales/<x>/reviewed.ts): false until a native speaker has read the translation. */
   reviewed: boolean;
+  /** The owner published this language without a native reader (same file). Indexable, but not reviewed. */
+  publishedUnreviewed: boolean;
   /** The pages that exist in this language, with their addresses. */
   paths: Partial<Record<SitePage, string>>;
   pages: Partial<Record<SitePage, PageFile>>;
@@ -76,11 +78,13 @@ export interface BuildInput {
   meta: CatalogLike;
   /** locales/<x>/reviewed.ts `reviewed` */
   reviewed: boolean;
+  /** locales/<x>/reviewed.ts `publishedUnreviewed` */
+  publishedUnreviewed?: boolean;
   /** Trial length in days; defaults to this process's TRIAL_DAYS. */
   trialDays?: number;
 }
 
-export function buildLocaleFile({ locale, ledger = {}, site, meta, reviewed, trialDays }: BuildInput): LocaleFile {
+export function buildLocaleFile({ locale, ledger = {}, site, meta, reviewed, publishedUnreviewed = false, trialDays }: BuildInput): LocaleFile {
   const tr = createTranslator({
     locale,
     catalog: mergeCatalogs(site, meta),
@@ -129,6 +133,7 @@ export function buildLocaleFile({ locale, ledger = {}, site, meta, reviewed, tri
     prefix: URL_PREFIX[locale],
     flag: SITE_FLAG[locale],
     reviewed,
+    publishedUnreviewed,
     paths,
     pages,
     lastmod: Object.fromEntries(

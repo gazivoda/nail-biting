@@ -12,7 +12,7 @@
 //          nobody has had a native speaker read the machine translation. The pages answer 200 so the owner and the
 //          translator can QA them, with <meta name="robots" content="noindex,follow"> and X-Robots-Tag, NOT in the
 //          sitemap, NOT in any hreflang. The English pages gain only the language switcher.
-//   live   flag on AND reviewed: fully indexable. Self canonical, hreflang for every live language plus x-default
+//   live   flag on AND (reviewed, or `publishedUnreviewed`: the owner chose to publish without a native reader): fully indexable. Self canonical, hreflang for every live language plus x-default
 //          (the same set on the English page and on every localized page, so it is reciprocal), sitemap entries with
 //          xhtml:link alternates, localized structured data.
 //
@@ -63,7 +63,7 @@ export function loadLocaleFiles(dir, { warn = console.error } = {}) {
 /** 'off' | 'draft' | 'live' for one language. The only place the rule is written down. */
 export function localeState(flags, data) {
   if (!data || !flags.isOn(data.flag)) return 'off';
-  return data.reviewed === true ? 'live' : 'draft';
+  return data.reviewed === true || data.publishedUnreviewed === true ? 'live' : 'draft';
 }
 
 export function localeStates(flags, files) {

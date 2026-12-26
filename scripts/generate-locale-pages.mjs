@@ -43,8 +43,8 @@ mkdirSync(OUT, { recursive: true });
 for (const { locale, dir } of LOCALES) {
   const { catalog: site } = await import(`../src/i18n/locales/${dir}/site.ts`);
   const { catalog: meta } = await import(`../src/i18n/locales/${dir}/meta.ts`);
-  const { reviewed } = await import(`../src/i18n/locales/${dir}/reviewed.ts`);
-  const file = buildLocaleFile({ locale, ledger, site, meta, reviewed });
+  const { reviewed, publishedUnreviewed } = await import(`../src/i18n/locales/${dir}/reviewed.ts`);
+  const file = buildLocaleFile({ locale, ledger, site, meta, reviewed, publishedUnreviewed });
   writeFileSync(join(OUT, `${locale}.json`), JSON.stringify(file));
-  console.log(`generate-locale-pages: i18n/${locale}.json - ${Object.keys(file.pages).join(', ')} (reviewed: ${reviewed})`);
+  console.log(`generate-locale-pages: i18n/${locale}.json - ${Object.keys(file.pages).join(', ')} (reviewed: ${reviewed}, published unreviewed: ${publishedUnreviewed})`);
 }

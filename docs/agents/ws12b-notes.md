@@ -5,6 +5,10 @@ Branch `worktree-agent-a4f495929d6e6be67`. Flags: none new. It uses the three WS
 **Every translation here is a machine draft marked NEEDS NATIVE REVIEW. Nothing is indexable until a person has read it and flipped the language's
 `reviewed` marker.** With the flags off (production today) the site is what it was: see "Flags off" below for how that was checked.
 
+**2026-12-26: Igor chose to publish all three without a native reader.** `publishedUnreviewed = true` in each `reviewed.ts` makes a language live while its
+flag is on; `reviewed` stays `false`. The flags are on by default for the live site (`DEFAULT_FEATURE_FLAGS` in `server.js`). To switch one off:
+add `-locale_de` to `FEATURE_FLAGS`, or take it out of that default.
+
 ## What exists
 
 The home page, `/how-it-works`, `/pricing` and `/about`, plus the shared pieces (header, footer, closing call to action, trial button, pricing
