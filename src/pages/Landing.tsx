@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, Camera, ChevronDown, Loader2,
   ShieldCheck,
@@ -11,6 +11,7 @@ import { Rings } from '../components/site/Rings';
 import { Testimonials } from '../components/site/Testimonials';
 import { PricingSection } from '../components/PricingSection';
 import { BLOG_INDEX } from '../data/blogIndex';
+import { useIsPhone } from '../hooks/useIsPhone';
 import { useFlagCopy, useFlagIsOn } from '../features/useFlagCopy';
 import { ensureLocaleLoaded } from '../i18n/core';
 import { useLocale } from '../i18n/hooks';
@@ -88,6 +89,8 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
   // Stays false until the visitor asks for the demo: the lazy import is only
   // ever triggered by this flag, which is what keeps MediaPipe off a page view.
   const [demoStarted, setDemoStarted] = useState(false);
+  const demoColumnRef = useRef<HTMLDivElement>(null);
+  const phone = useIsPhone();
   // Sentences that stop being true when a feature flag is on (sync, other sign-in methods, a phone
   // screen) go through `copy` for English. With every flag off it returns the text it was given, unchanged.
   // The other languages word those sentences themselves (a {sync, select, ...} in the message, or the sign-in answer
@@ -126,6 +129,12 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
     setDemoStarted(true);
   };
 
+  // From the button beside the trial button: on a narrow window the demo runs below the fold, so bring it into view.
+  const startDemoFromHero = () => {
+    startDemo();
+    demoColumnRef.current?.scrollIntoView({ block: 'nearest' });
+  };
+
   return (
     <div className="sg-page min-h-dvh bg-[color:var(--sg-ground)]">
 
@@ -154,7 +163,17 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
 
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <TrialButton source="landing_hero" />
-                <a href="#how" className="sg-link inline-flex min-h-11 items-center">{t('hero.howLink')}</a>
+                {/* The demo is the one thing a visitor can try without an account, and its own button sits below the
+                    screenshot, where 6 people pressed it in the 90 days to 25 December 2026. On a phone the alarm is
+                    not for this screen, so the link to the steps stays. */}
+                {phone || demoStarted ? (
+                  <a href="#how" className="sg-link inline-flex min-h-11 items-center">{t('hero.howLink')}</a>
+                ) : (
+                  <button type="button" onClick={startDemoFromHero} className="sg-btn sg-btn-ink">
+                    <Camera size={18} aria-hidden="true" />
+                    {t('hero.demoButton')}
+                  </button>
+                )}
               </div>
               <p className="sg-note mt-4">{c('offer.line')}</p>
               {/* Said before the button is pressed: the trial clock starts at
@@ -173,7 +192,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 then the real detector runs in its place. The heading and
                 paragraph render on page view: they are the crawler-visible
                 copy mirrored in server.js and must not hide behind the click. */}
-            <div className="relative flex flex-col items-start lg:col-span-6">
+            <div ref={demoColumnRef} className="relative flex flex-col items-start lg:col-span-6">
               {demoStarted ? (
                 <div className="w-full">
                   <Suspense

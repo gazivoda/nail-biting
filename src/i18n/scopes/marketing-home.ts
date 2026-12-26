@@ -26,6 +26,7 @@ export const messages = {
   'hero.title': 'Stop <hl>biting</hl> your nails.',
   'hero.lede': 'Your webcam watches your hands while you work. The moment a fingertip reaches your lips, an alarm sounds, so you catch the bites you would otherwise never notice.',
   'hero.howLink': 'How to start',
+  'hero.demoButton': 'Try the 60-second demo',
   'hero.note1': 'Made for a laptop or desktop with a webcam.',
   'hero.note2': 'Detection runs on your device and sends no camera data while it runs. Sign in with Google (it opens in a new tab). Cancel anytime.',
   'hero.sticker.trial': '{trialDaysText} free, no card',

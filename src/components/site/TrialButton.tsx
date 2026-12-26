@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { track } from '../../utils/track';
 import { useIsPhone } from '../../hooks/useIsPhone';
-import { canShare, shareToComputer } from '../../utils/phoneLink';
+import { canShare, PHONE_LINK_QUERY, shareToComputer } from '../../utils/phoneLink';
 import { useSignInHref } from '../../auth/useSignInProviders';
 import { useCopyFlag } from '../../features/useFlagCopy';
 import { useT as useChromeT } from '../../i18n/scopes/marketing-chrome';
@@ -36,25 +36,24 @@ export function TrialButton({ tone = 'solid', size = 'md', source = 'cta_button'
     </a>
   );
 
-  if (phone && size !== 'sm') return <PhoneTrialButton className={className} source={source} startTrial={startTrial} />;
+  if (phone && size !== 'sm') return <PhoneTrialButton className={className} source={source} signInHref={signInHref} />;
   return startTrial;
 }
 
-// A phone visitor. Until the phone companion (flag phone_companion, WS6) is on, signing up on a phone
-// would spend the trial on a screen that cannot detect anything, so the button sends the link to a
-// computer instead. With the companion on, a phone has a screen of its own (log a bite or an urge in
-// two taps), so the button is the ordinary one. The flag comes from the marker the server wrote into the
-// page (src/features/copyFlags.ts), never from a request.
-function PhoneTrialButton({ className, source, startTrial }: { className: string; source: string; startTrial: React.ReactElement }) {
+// A phone visitor. The alarm runs only on a computer, so the main button sends the link there. From 27 September to
+// 25 December 2026, 9 phone visitors pressed "Start free trial" and 2 finished signing in (11 and 6 on a computer), and
+// those who did spent trial days on a screen that detects nothing. With the phone companion (flag phone_companion, WS6)
+// a phone can log bites, so signing in here stays possible as a second, quieter link. The flag comes from the marker the
+// server wrote into the page (src/features/copyFlags.ts), never from a request.
+function PhoneTrialButton({ className, source, signInHref }: { className: string; source: string; signInHref: string }) {
   const companion = useCopyFlag('phone_companion');
   const t = useSiteT(useChromeT);
-  if (companion) return startTrial;
 
   // With the share sheet the link goes wherever the visitor picks; the href
   // stays a mailto for browsers without it and for when sharing fails.
   const mailto =
     'mailto:?subject=' + encodeURIComponent(t('trial.mailSubject')) +
-    '&body=' + encodeURIComponent(t('trial.mailBody'));
+    '&body=' + encodeURIComponent(t('trial.mailBody') + PHONE_LINK_QUERY);
   const share = canShare(navigator);
   const onPhoneClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     track('phone_link_click', source);
@@ -65,10 +64,27 @@ function PhoneTrialButton({ className, source, startTrial }: { className: string
       () => { window.location.href = mailto; },
     );
   };
-  return (
-    <a href={mailto} onClick={onPhoneClick} className={className}>
+  const sendLink = (
+    // The label may wrap: on one line "Email me the link for my computer" is wider than a phone's column and pushed the
+    // whole hero past the screen edge.
+    <a href={mailto} onClick={onPhoneClick} className={`${className} max-w-full !shrink !whitespace-normal py-2 text-left`}>
       {share ? t('trial.send') : t('trial.email')}
-      <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
+      <ArrowRight size={18} aria-hidden="true" className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
     </a>
+  );
+  if (!companion) return sendLink;
+  return (
+    <span className="inline-flex max-w-full flex-col items-start gap-1">
+      {sendLink}
+      <a
+        href={signInHref}
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        onClick={() => track('trial_click', `${source}_phone`)}
+        className="sg-link inline-flex min-h-11 items-center"
+      >
+        {t('trial.startHere')}
+      </a>
+    </span>
   );
 }

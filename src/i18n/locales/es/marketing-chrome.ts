@@ -22,6 +22,7 @@ export const messages: Record<keyof typeof en, string> = {
   'trial.mailSubject': 'Stop Biting, para mi computadora',
   'trial.mailBody': 'Abre esto en mi laptop o computadora de escritorio: {homeUrl}',
   'trial.shareText': 'Abre esto en mi laptop o computadora de escritorio:',
+  'trial.startHere': 'O empieza en este teléfono y registra a mano',
 
   'offer.line': '{trialDays, plural, one {# día} other {# días}} gratis, sin tarjeta, luego {pMonthly}/mes',
 

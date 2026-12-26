@@ -10,6 +10,7 @@ export const messages: Record<keyof typeof en, string> = {
   'hero.title': 'Hör auf, an deinen Nägeln zu <hl>kauen</hl>.',
   'hero.lede': 'Deine Webcam beobachtet deine Hände, während du arbeitest. In dem Moment, in dem eine Fingerspitze deine Lippen erreicht, ertönt ein Alarm, sodass du die Bisse erwischst, die dir sonst nie auffallen würden.',
   'hero.howLink': 'So startest du',
+  'hero.demoButton': '60-Sekunden-Demo testen',
   'hero.note1': 'Gemacht für Laptop oder Desktop-Rechner mit Webcam.',
   'hero.note2': 'Die Erkennung läuft auf deinem Gerät und sendet keine Kameradaten, solange sie läuft. Melde dich mit {methods} an (öffnet sich in einem neuen Tab). Jederzeit kündbar.',
   'hero.sticker.trial': '{trialDays, plural, one {# Tag} other {# Tage}} gratis, ohne Karte',

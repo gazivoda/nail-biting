@@ -13,7 +13,7 @@ describe('phoneLink', () => {
     const fallback = vi.fn();
     await shareToComputer(share, fallback);
     expect(share).toHaveBeenCalledWith({ ...PHONE_SHARE });
-    expect(PHONE_SHARE.url).toBe('https://stopbiting.today');
+    expect(PHONE_SHARE.url).toBe('https://stopbiting.today/?utm_source=phone_link&utm_medium=share');
     expect(fallback).not.toHaveBeenCalled();
   });
 

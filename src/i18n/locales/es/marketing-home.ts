@@ -10,6 +10,7 @@ export const messages: Record<keyof typeof en, string> = {
   'hero.title': 'Deja de <hl>morderte</hl> las uñas.',
   'hero.lede': 'Tu cámara web vigila tus manos mientras trabajas. En el momento en que la yema de un dedo llega a tus labios, suena una alarma, para que detectes los mordiscos que de otro modo nunca notarías.',
   'hero.howLink': 'Cómo empezar',
+  'hero.demoButton': 'Probar la demo de 60 segundos',
   'hero.note1': 'Pensada para una laptop o computadora de escritorio con cámara web.',
   'hero.note2': 'La detección se ejecuta en tu dispositivo y no envía datos de la cámara mientras funciona. Inicia sesión con {methods} (se abre en una pestaña nueva). Cancela cuando quieras.',
   'hero.sticker.trial': '{trialDays, plural, one {# día} other {# días}} gratis, sin tarjeta',

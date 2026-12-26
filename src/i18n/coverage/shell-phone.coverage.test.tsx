@@ -563,7 +563,7 @@ describe('phone view parts, pseudo-locale', () => {
   it('the share text carries the language showing, read when the sheet opens', async () => {
     let shared: { title: string; text: string; url: string } | null = null;
     await shareToComputer(async data => { shared = data; }, () => {});
-    expect(shared).toEqual({ title: '⟦Stop Biting, für meinen Computer⟧', text: '⟦Öffne das auf meinem Laptop oder Desktop-Rechner:⟧', url: 'https://stopbiting.today' });
+    expect(shared).toEqual({ title: '⟦Stop Biting, für meinen Computer⟧', text: '⟦Öffne das auf meinem Laptop oder Desktop-Rechner:⟧', url: PHONE_SHARE.url });
     check(renderToStaticMarkup(<p>{PHONE_SHARE.title} {PHONE_SHARE.text}</p>));
   });
 });
@@ -640,7 +640,7 @@ describe('English (no language picked): the text and markup of today', () => {
     // the six newest entries are listed; the older kinds of entry read as before
     expect(incidents.slice(6).map(i => describeEntry(i, custom).label)).toEqual(['Bite', 'Bite, Deep focus', 'Bite']);
     // the mail draft is exactly the English one
-    expect(html).toContain(`mailto:?subject=${encodeURIComponent('Stop Biting, for my computer')}&amp;body=${encodeURIComponent('Open this on my laptop or desktop: https://stopbiting.today')}`);
+    expect(html).toContain(`mailto:?subject=${encodeURIComponent('Stop Biting, for my computer')}&amp;body=${encodeURIComponent(`Open this on my laptop or desktop: ${PHONE_SHARE.url}`)}`);
     // the sentences of the English scopes read as before
     expect(PHONE_ONLY).toBe('Stored on this phone only.');
     expect(PHONE_ONLY_CAN_SYNC).toBe('Stored on this phone only. Turn on sync in Settings to see it on your computer.');

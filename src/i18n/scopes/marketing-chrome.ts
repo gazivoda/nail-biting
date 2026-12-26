@@ -31,6 +31,7 @@ export const messages = {
   'trial.mailSubject': 'Stop Biting, for my computer',
   'trial.mailBody': 'Open this on my laptop or desktop: https://stopbiting.today',
   'trial.shareText': 'Open this on my laptop or desktop:',
+  'trial.startHere': 'Or start on this phone, to log by hand',
 
   // ── The offer, beside every trial button ──
   'offer.line': '{trialDaysText} free, no card, then $2.99/month',

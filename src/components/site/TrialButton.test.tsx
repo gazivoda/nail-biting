@@ -12,10 +12,16 @@ vi.mock('../../auth/useSignInProviders', () => ({
   useSignInHref: () => '/api/auth/google',
 }));
 
+const flags = vi.hoisted(() => ({ companion: false }));
+vi.mock('../../features/useFlagCopy', async original => ({
+  ...(await original<typeof import('../../features/useFlagCopy')>()),
+  useCopyFlag: () => flags.companion,
+}));
+
 import { TrialButton } from './TrialButton';
 
 describe('TrialButton, first render', () => {
-  afterEach(() => { vi.unstubAllGlobals(); });
+  afterEach(() => { vi.unstubAllGlobals(); flags.companion = false; });
 
   it('is already the phone button on a phone (coarse pointer, narrow screen), with no network involved', () => {
     vi.stubGlobal('window', { matchMedia: (q: string) => ({ matches: q === PHONE_QUERY }) });
@@ -24,6 +30,17 @@ describe('TrialButton, first render', () => {
     expect(html).toContain('href="mailto:');
     expect(html).toContain('Email me the link for my computer');
     expect(html).not.toContain('Start free trial');
+  });
+
+  it('still leads with the link to a computer when the phone can log, and offers signing in as the second choice', () => {
+    flags.companion = true;
+    vi.stubGlobal('window', { matchMedia: (q: string) => ({ matches: q === PHONE_QUERY }) });
+    vi.stubGlobal('navigator', { share: () => Promise.resolve() });
+    const html = renderToStaticMarkup(<TrialButton source="landing_hero" />);
+    expect(html).toContain('Send the link to my computer');
+    expect(html).toContain('Or start on this phone, to log by hand');
+    expect(html.indexOf('mailto:')).toBeLessThan(html.indexOf('/api/auth/google'));
+    expect(html).toContain('utm_source%3Dphone_link');
   });
 
   it('is the standard button on a desktop, and for the small header button even on a phone', () => {
