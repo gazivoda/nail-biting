@@ -130,10 +130,12 @@ export default defineConfig({
         theme_color: '#F7F7F1',
         background_color: '#F7F7F1',
         display: 'standalone',
-        orientation: 'portrait-primary',
+        // The app is used on a computer: no orientation is asked for. `id` is what the start_url already implied.
+        id: '/',
         scope: '/',
         start_url: '/',
         categories: ['health', 'lifestyle', 'utilities'],
+        lang: 'en',
         icons: [
           {
             src: '/icons/icon-192x192.png',
@@ -156,7 +158,11 @@ export default defineConfig({
             purpose: 'maskable',
           },
         ],
-        screenshots: [],
+        // Shown by the browser's install dialog and read by PWABuilder for the Microsoft Store package.
+        screenshots: [
+          { src: '/shots/store-watch-1280.webp', sizes: '1280x720', type: 'image/webp', form_factor: 'wide', label: 'The Watch screen while detection runs, with example data' },
+          { src: '/shots/store-history-1280.webp', sizes: '1280x720', type: 'image/webp', form_factor: 'wide', label: 'History: alarms and bites by day, with example data' },
+        ],
       },
       workbox: {
         // Keep the offline app shell at the root. Public pages must reach
