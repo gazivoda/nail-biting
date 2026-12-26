@@ -178,15 +178,9 @@ Show HN: Stop Biting - a webcam app that alarms when your hand reaches your mout
 
 URL: https://stopbiting.today
 
-First comment (post it immediately as the author):
+First comment: Igor writes it, and the replies, personally. The Hacker News guidelines (read 2026-12-26) say "Don't post generated text or AI-edited text", so there is no text to paste here. Facts to cover: why it exists; MediaPipe in the browser, about five checks a second, about 0.6 s near the mouth before the alarm; no camera data is sent while it runs, though Google Analytics requests are visible in the network tab; the 60-second homepage demo needs no account, the full app needs a Google sign-in; 7-day trial with no card, then $2.99/mo, $29/yr or $99 once; needs a computer with a webcam, raises some false alarms, not a medical treatment.
 
-> I bit my nails for about 20 years, mostly without noticing. I built this to put an interrupt in that gap: it watches through the webcam and plays an alarm when a hand moves toward the mouth.
->
-> Technical notes: hand and face landmarks are computed in the browser with MediaPipe running in WebAssembly, on-device. No camera data is sent while it runs; you can check that in the network tab. You will see Google Analytics there, because the site uses it for page and button counts. There is a 60-second demo on the homepage that needs no account; the full app needs a Google sign-in. It is a web app/PWA.
->
-> Limits, stated plainly: it needs a laptop or desktop with a webcam, so it does nothing away from a computer. It is not a medical treatment. After a 7-day free trial (no card) it is $2.99/mo, $29/yr or $99 once.
->
-> Things I would like HN's view on: false-positive handling (scratching your chin, glasses, a mug), latency vs. accuracy tradeoffs in the browser, and how to make a privacy claim verifiable to skeptical users. I'm here to answer questions.
+Newer accounts have been refused a Show HN in 2026 ("temporarily restricting Show HNs"), so sign in and comment on other posts before the day.
 
 Note: do not state accuracy figures, FPS or latency numbers unless Igor measures them first; none are documented in the source material. If asked, say they are not published.
 

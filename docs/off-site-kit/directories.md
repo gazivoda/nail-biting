@@ -16,6 +16,10 @@ Browser PWA on Mac or Windows with a webcam. 7-day free trial, then $2.99/mo, $2
 
 ---
 
+**Update 2026-12-26:** skip Uneed and MicroLaunch for now. A price check from August 2026 (orangebot.ai/blog/betalist-alternatives-2026) found Uneed's free line closed to new products and only paid plans described for MicroLaunch.
+
+---
+
 ## Priority table
 
 | # | Directory | URL | What to submit | Effort | Priority | Why it matters for AI visibility |
