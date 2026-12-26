@@ -63,8 +63,8 @@ export const messages: Record<keyof typeof en, string> = {
 
   'pricing.heading': '{pMonthly} al mes, o <mark>{pYearlyShort} al año.</mark>',
   'pricing.lede': '{trialDays, plural, one {# día} other {# días}} gratis para empezar, sin tarjeta. Eliges un plan cuando termine la prueba.',
-  'pricing.badge.save': 'Mejor valor: ahorra un {pSave}',
-  'pricing.badge.localized': 'Mejor valor',
+  'pricing.badge.save': 'Mejor precio: ahorra un {pSave}',
+  'pricing.badge.localized': 'Mejor precio',
   'pricing.yearly': 'Anual',
   'pricing.perYear': '/ año',
   'pricing.yearly.eq': '{pMonthlyEq}/mes, facturado anualmente',

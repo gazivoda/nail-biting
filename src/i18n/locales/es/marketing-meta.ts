@@ -2,7 +2,7 @@
 import type { messages as en } from '../../scopes/marketing-meta';
 
 export const messages: Record<keyof typeof en, string> = {
-  'home.title': 'App para no morderse las uñas: Stop Biting con IA | Stop Biting',
+  'home.title': 'App para dejar de morderse las uñas | Stop Biting',
   'home.description': 'Deja de morderte las uñas con tu cámara web: una IA en tu dispositivo hace sonar una alarma en cuanto un dedo llega a tu boca. No se envían datos de la cámara mientras funciona. Prueba gratuita de {trialDays, plural, one {# día} other {# días}}.',
 
   'pricing.title': 'Precios: {pMonthly}/mes o {pYearlyShort}/año | Stop Biting',
@@ -16,11 +16,11 @@ export const messages: Record<keyof typeof en, string> = {
   'about.name': 'Acerca de Stop Biting',
   'about.personDescription': 'Igor Gazivoda es el fundador de Stop Biting, una app con IA en el dispositivo para detectar cuándo te muerdes las uñas, creada con MediaPipe y WebAssembly.',
 
-  'how.title': 'Cómo funciona la detección con IA de morderse las uñas | Stop Biting',
+  'how.title': 'Cómo detecta la IA que te muerdes las uñas | Stop Biting',
   'how.description': 'Stop Biting usa MediaPipe y WebAssembly para detectar en tiempo real cuándo te muerdes las uñas, en tu dispositivo. No se envían datos de la cámara mientras funciona.',
-  'how.name': 'Cómo funciona la detección con IA de morderse las uñas',
+  'how.name': 'Cómo detecta la IA que te muerdes las uñas',
   'how.howtoName': 'Cómo usar Stop Biting para detectar cuándo te muerdes las uñas',
-  'how.howtoDescription': 'Configura la detección con IA de morderse las uñas en tiempo real en menos de 2 minutos con tu cámara web.',
+  'how.howtoDescription': 'Configura en menos de 2 minutos, con tu cámara web, la IA que detecta en tiempo real cuándo te muerdes las uñas.',
 
   'app.description': 'App web que usa tu cámara web y una IA que se ejecuta en tu dispositivo (MediaPipe) para detectar en tiempo real cuándo te muerdes las uñas (onicofagia). Hace sonar una alarma en el momento en que tu mano se acerca a la boca. Incluye seguimiento de rachas, registro de incidentes, orientación de entrenamiento de reversión de hábito (HRT) e historial de mordiscos de 7 días. No se envían datos de la cámara mientras funciona.',
   'app.os': 'Navegador web (Mac o Windows)',
@@ -30,7 +30,7 @@ export const messages: Record<keyof typeof en, string> = {
   'app.offer.monthly.description': 'Detección con IA sin límites, seguimiento de rachas, historial completo de incidentes y todos los tipos de alerta',
   'app.offer.yearly.name': 'Anual',
   'app.offer.yearly.description': 'Todo lo del plan mensual más soporte prioritario: ahorras un {pSave} frente al pago mensual',
-  'app.feature.1': 'Detección en tiempo real de morderse las uñas con IA y la cámara web',
+  'app.feature.1': 'Detecta en tiempo real cuándo te muerdes las uñas, con IA y tu cámara web',
   'app.feature.2': 'Detección en tu dispositivo: no se envían datos de la cámara mientras funciona',
   'app.feature.3': 'Alertas sonoras y visuales cuando se detecta que te muerdes las uñas',
   'app.feature.4': 'Seguimiento de rachas y tu mejor marca de siempre',
@@ -41,8 +41,8 @@ export const messages: Record<keyof typeof en, string> = {
   'app.feature.9': 'Demo en vivo gratuita de 60 segundos: prueba la detección en el navegador, sin registrarte',
   'image.caption': 'La pantalla Vigilar de Stop Biting, con datos de ejemplo.',
 
-  'nav.home': 'Stop Biting: detección con IA de morderse las uñas',
-  'nav.how': 'Cómo funciona la detección con IA de morderse las uñas',
+  'nav.home': 'Stop Biting: la IA que detecta cuándo te muerdes las uñas',
+  'nav.how': 'Cómo detecta la IA que te muerdes las uñas',
   'nav.pricing': 'Precios: prueba gratuita, {pMonthly}/mes o {pYearlyShort}/año',
   'nav.about': 'Acerca de Stop Biting',
 

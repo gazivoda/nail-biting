@@ -54,7 +54,7 @@ describe('home page, pseudo-locale', () => {
     expectNoMissingParams(html);
     expect(html).toContain('Hör auf, an deinen Nägeln zu');
     expect(html).toMatch(/7 Tage gratis, ohne Karte, danach 2,99[\s\u00a0]\$\/Monat/);
-    expect(html).toContain('Fragen, die Menschen zu Nägelkauen stellen');
+    expect(html).toContain('Häufige Fragen zum Nägelkauen');
   });
 
   it('links stay within the language where a page exists, and the guides are marked as English', () => {

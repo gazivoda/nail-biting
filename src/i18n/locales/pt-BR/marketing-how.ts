@@ -3,7 +3,7 @@ import type { messages as en } from '../../scopes/marketing-how';
 
 export const messages: Record<keyof typeof en, string> = {
   'bc.how': 'Como funciona',
-  'hero.title': 'Como funciona a <hl>detecção</hl> de roer unhas com IA',
+  'hero.title': 'Como a IA <hl>detecta</hl> quando você rói as unhas',
   'hero.lede': 'O Stop Biting usa MediaPipe e WebAssembly para detectar em tempo real quando você rói as unhas, tudo no seu dispositivo. O Hand Landmarker do MediaPipe acompanha 21 pontos da mão, e o alarme toca cerca de 0,6 segundo depois que ele vê sua mão se aproximar da boca. A configuração leva menos de dois minutos.',
   'figure.alt': 'Tela Monitorar do Stop Biting com um contador grande de sequência, os alarmes e as mordidas de hoje e a detecção em execução.',
   'figure.caption': 'A tela Monitorar (a captura está em inglês), com dados de exemplo.',

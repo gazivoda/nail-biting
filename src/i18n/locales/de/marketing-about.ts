@@ -18,7 +18,7 @@ export const messages: Record<keyof typeof en, string> = {
   'does.p3': 'Die App protokolliert außerdem jede Erkennung mit Zeitstempel, damit du deine tatsächliche Bisshäufigkeit siehst und nicht die geschätzte. Eine echte Zahl statt einer Vermutung macht die Gewohnheit zu etwas, woran du arbeiten kannst.',
 
   'privacy.heading': 'Datenschutz: das Unverhandelbare',
-  'privacy.p1': 'Die App nutzt deine Webcam. Das erfordert Vertrauen. Ich habe sie so gebaut, dass sich dieses Vertrauen überprüfen lässt, statt nur versprochen zu werden.',
+  'privacy.p1': 'Die App nutzt deine Webcam. Das erfordert Vertrauen. Ich habe sie so gebaut, dass du sie überprüfen kannst und dich nicht auf ein Versprechen verlassen musst.',
   'privacy.p2': 'Die gesamte Videoverarbeitung läuft in WebAssembly auf deinem Gerät. Es werden weder Video noch Einzelbilder noch Erkennungen übertragen. Du kannst deine Internetverbindung trennen, nachdem die App geladen ist, und sie funktioniert genauso. Du kannst das prüfen, indem du den Netzwerkverkehr beobachtest, während die App läuft.',
   'privacy.p3': '{sync, select, on {Dein Alarm- und Bissprotokoll wird in deinem Browser gespeichert und nur in dein Konto kopiert, wenn du die Synchronisierung einschaltest.} other {Dein Alarm- und Bissprotokoll wird in deinem Browser gespeichert.}} Die Seite zählt Seitenaufrufe mit Google Analytics; dabei wird nie etwas von deiner Kamera erfasst.',
 
@@ -27,5 +27,5 @@ export const messages: Record<keyof typeof en, string> = {
   'tech.p2': 'Die Erkennung der Mundnähe vergleicht in jedem Bild die Koordinaten der Handpunkte mit denen der Gesichtspunkte. Liegt ein Handpunkt über einen längeren Zeitraum innerhalb des Schwellenwerts zum Mundbereich, löst der Alarm aus.',
 
   'site.heading': 'Wie diese Seite entsteht',
-  'site.p1': 'Jeder Artikel, jeder Ratgeber und jeder Vergleich hier stammt von mir. Ich bin Entwickler, kein Kliniker, und die <link>Seite zu redaktionellen Richtlinien und Korrekturen</link> sagt genau, was das für das Gelesene bedeutet: wie Aussagen belegt werden, wie alles geprüft wird, was ich über ein Konkurrenzprodukt sage, und wie du mir mitteilst, wenn etwas auf dieser Seite falsch ist.',
+  'site.p1': 'Jeder Artikel, jeder Ratgeber und jeder Vergleich hier stammt von mir. Ich bin Entwickler, kein Kliniker, und die <link>Seite zu redaktionellen Richtlinien und Korrekturen</link> sagt genau, was das für die Inhalte hier bedeutet: wie Aussagen belegt werden, wie alles geprüft wird, was ich über ein Konkurrenzprodukt sage, und wie du mir mitteilst, wenn etwas auf dieser Seite falsch ist.',
 };

@@ -3,7 +3,7 @@ import type { messages as en } from '../../scopes/marketing-how';
 
 export const messages: Record<keyof typeof en, string> = {
   'bc.how': 'Cómo funciona',
-  'hero.title': 'Cómo funciona la <hl>detección</hl> con IA de morderse las uñas',
+  'hero.title': 'Cómo <hl>detecta</hl> la IA que te muerdes las uñas',
   'hero.lede': 'Stop Biting usa MediaPipe y WebAssembly para detectar en tiempo real cuándo te muerdes las uñas, por completo en tu dispositivo. El Hand Landmarker de MediaPipe sigue 21 puntos de la mano, y la alarma suena unos 0,6 segundos después de que ve tu mano acercarse a la boca. La configuración lleva menos de dos minutos.',
   'figure.alt': 'Pantalla Vigilar de Stop Biting con un contador grande de racha, las alarmas y los mordiscos de hoy, y la detección en marcha.',
   'figure.caption': 'La pantalla Vigilar (la captura está en inglés), con datos de ejemplo.',
@@ -39,7 +39,7 @@ export const messages: Record<keyof typeof en, string> = {
   'faq.2.q': '¿Funciona en Mac, Windows y Linux?',
   'faq.2.a': 'La app web funciona en cualquier dispositivo con un navegador moderno y una cámara web: Mac, Windows, Linux y Chromebook.',
   'faq.3.q': '¿Dará falsas alarmas cuando como o me toco la cara?',
-  'faq.3.a': 'El modelo de detección distingue la proximidad sostenida de la mano a la boca de los roces breves, y la sensibilidad se puede ajustar en los ajustes.',
+  'faq.3.a': 'El modelo de detección distingue la proximidad sostenida de la mano a la boca de los roces breves, y puedes cambiar la sensibilidad en los ajustes.',
   'faq.4.q': '¿Funciona si no estoy frente a la cámara?',
   'faq.4.a': 'La detección necesita que tu cara y tus manos estén en el encuadre. En un escritorio, normalmente ya lo estás.',
   'faq.5.q': '¿Funciona en la oscuridad?',

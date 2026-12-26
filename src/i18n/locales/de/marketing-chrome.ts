@@ -45,7 +45,7 @@ export const messages: Record<keyof typeof en, string> = {
   'footer.refund': 'Erstattungsrichtlinie',
   'footer.tagline': 'Hör auf zu beißen.',
   'footer.copy': '© {year} Stop Biting.',
-  'footer.englishOnly': 'Der Blog und die rechtlichen Seiten gibt es nur auf Englisch.',
+  'footer.englishOnly': 'Den Blog und die rechtlichen Seiten gibt es nur auf Englisch.',
 
   'lang.label': 'Sprache',
 
@@ -62,7 +62,7 @@ export const messages: Record<keyof typeof en, string> = {
   'plan.privacy': 'Die Erkennung läuft auf deinem Gerät; keine Kameradaten verlassen es',
 
   'pricing.heading': '{pMonthly} im Monat oder <mark>{pYearlyShort} im Jahr.</mark>',
-  'pricing.lede': '{trialDays, plural, one {# Tag} other {# Tage}} zuerst gratis, ohne Karte zum Start. Den Tarif wählst du, wenn die Testphase endet.',
+  'pricing.lede': '{trialDays, plural, one {# Tag} other {# Tage}} gratis testen, ohne Karte zum Start. Den Tarif wählst du, wenn die Testphase endet.',
   'pricing.badge.save': 'Bester Preis: {pSave} sparen',
   'pricing.badge.localized': 'Bester Preis',
   'pricing.yearly': 'Jährlich',

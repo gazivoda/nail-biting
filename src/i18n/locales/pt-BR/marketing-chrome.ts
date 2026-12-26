@@ -27,10 +27,10 @@ export const messages: Record<keyof typeof en, string> = {
   'offer.line': '{trialDays, plural, one {# dia} other {# dias}} grátis, sem cartão, depois {pMonthly}/mês',
 
   'cta.aria': 'Chamada para ação',
-  'cta.heading': 'Pegue sua próxima <hl>mordida.</hl>',
+  'cta.heading': 'Flagre sua próxima <hl>mordida.</hl>',
   'cta.body': 'Deixe rodando durante o seu próximo dia de trabalho e depois abra o Histórico para ver quando você rói as unhas.',
 
-  'footer.about': 'Um alarme de consciência para roer as unhas (onicofagia), criado por <link>Igor Gazivoda</link>. A detecção roda no seu navegador. Nenhum dado da câmera é enviado enquanto ela funciona.',
+  'footer.about': 'Um alarme que avisa quando você rói as unhas (onicofagia), criado por <link>Igor Gazivoda</link>. A detecção roda no seu navegador. Nenhum dado da câmera é enviado enquanto ela funciona.',
   'bottom.heading': 'Experimente grátis por {trialDays, plural, one {# dia} other {# dias}}.',
   'bottom.note': 'Sem cartão para começar. Depois, {pMonthly} por mês ou {pYearlyShort} por ano, cancele quando quiser.',
 
