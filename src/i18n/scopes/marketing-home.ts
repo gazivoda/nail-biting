@@ -124,7 +124,7 @@ export const messages = {
   'faq.10.alt.magic': 'The emailed link needs only your email address.',
   'faq.10.alt.demo': 'The live demo on the homepage needs no account at all.',
   'faq.11.q': 'Is there an app that detects nail biting with a webcam?',
-  'faq.11.a': "Yes. Several apps now watch for hand-to-mouth movement through a camera and interrupt the habit as it happens: Stop Biting, Hands Off (Mac and Windows), Nailed (a Mac menu bar app) and SmartBehavior (iPhone, Android and Windows). They differ in platform, price and which behaviours they cover. Stop Biting is our own product: it runs in a browser on a laptop or desktop with a webcam and detects nail biting only. Our comparison pages say where each of the others is the better fit, with details checked against each vendor's own site.",
+  'faq.11.a': "Yes. Several apps now watch for hand-to-mouth movement through a camera and interrupt the habit as it happens: Stop Biting, Hands Off (Mac and Windows), Nailed (browser and Mac) and SmartBehavior (iPhone, Android and Windows). They differ in platform, price and which behaviours they cover. Stop Biting is our own product: it runs in a browser on a laptop or desktop with a webcam and detects nail biting only. Our comparison pages say where each of the others is the better fit, with details checked against each vendor's own site.",
 
   // ── Guides (English articles) ──
   'guides.heading': 'Featured guides',

@@ -2715,16 +2715,9 @@ if (!existsSync(distPath)) {
       date: '2026-08-11',
     },
     '/compare/stop-biting-vs-nailed': {
-      // Two claims the body had already retracted survived here. The price:
-      // nailedapp.io advertised "$4.99 · macOS only" on 2026-09-10 while the Mac
-      // App Store listing that is its only download button showed Free
-      // (offers.price 0, hasInAppPurchases false); on 2026-11-11 the site reads
-      // "Free · macOS only" too, so the description says Free and the title's
-      // "One-Time" stays out. And tracking: that same listing is
-      // subtitled "Offline nail-biting tracking", so "Stop Biting adds
-      // tracking" understated a competitor that ships it.
-      title: 'Stop Biting vs Nailed: Subscription vs Mac Menu Bar App',
-      description: 'Nailed is free on its site and the Mac App Store, so price is its win. Stop Biting adds Windows, the browser, deeper tracking. An honest comparison.',
+      // 2026-12-26: Nailed is no longer free or Mac-only (see getVsNailedContent). Re-check its prices before editing.
+      title: 'Stop Biting vs Nailed: Price, Tracking and Setup Compared',
+      description: 'Nailed gives 30 free minutes a day, then costs $2.99/month. Stop Biting costs the same and adds streaks and a bite history. An honest comparison.',
       date: '2026-08-11',
     },
     '/compare/stop-biting-vs-smartbehavior': {

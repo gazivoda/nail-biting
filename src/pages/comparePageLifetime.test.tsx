@@ -57,14 +57,14 @@ describe('compare and solutions pages, the Lifetime plan on or off', () => {
   it('stop calling Stop Biting a subscription on its own once the plan is for sale, and keep what they said about the others', () => {
     const off = words(render('/compare/stop-biting-vs-nailed'));
     const on = words(render('/compare/stop-biting-vs-nailed', 'lifetime_plan'));
-    expect(off).toContain('Stop Biting is a subscription that adds Windows');
+    expect(off).toContain('Stop Biting is a subscription that adds streak tracking');
     expect(off).toContain('Stop Biting\'s subscription buys you things you may not need'.replace('\'', '’'));
-    expect(on).toContain('Stop Biting is a subscription, or a one-time Lifetime plan, that adds Windows');
+    expect(on).toContain('Stop Biting is a subscription, or a one-time Lifetime plan, that adds streak tracking');
     expect(on).toContain('Stop Biting’s paid plans buy you things you may not need');
     expect(on).toContain('What a Stop Biting plan pays for is the rest of the system');
     expect(on).toContain('Should I buy Nailed or pay for Stop Biting?');
     // Nailed's own facts and prices, and the conclusion, are as they were
-    for (const kept of ['nailedapp.io and its Mac App Store listing both show the app as free', 'Nailed asks for nothing recurring', 'on price Nailed wins outright for Mac users on Apple Silicon']) {
+    for (const kept of ['$24.99/year or $49.99 one-time', 'By the year, or for one payment, Nailed is cheaper.']) {
       expect(on, kept).toContain(kept);
     }
 

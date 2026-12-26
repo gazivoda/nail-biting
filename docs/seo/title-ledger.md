@@ -257,3 +257,5 @@ Read through the owner's Chrome, read-only; numbers and date ranges in `docs/seo
 - This lifts the 2026-12-04 hold: the owner's goal is traffic now, so a readable before/after of the 11-06 body edit is given up. Title and description changed together, so the effect cannot be split between them.
 
 **2026-12-26, correctness edit.** `/compare/ai-detection-apps`: description (`COMPARE_META`, mirrored in `public/llms.txt`) and h1 changed because "every" app and the four-app count were no longer true (Awaira, BiteBye and NoFingo exist). Meta title unchanged. Body-only: three table rows on `/blog/best-apps-to-stop-nail-biting`.
+
+**2026-12-26, correctness edit.** `/compare/stop-biting-vs-nailed`: title, h1 and description changed because Nailed is no longer free or Mac-only (web app free 30 min a day, then $2.99/mo, $24.99/yr, $49.99 one-time; Mac app $2.99). Not a CTR experiment.

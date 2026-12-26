@@ -100,7 +100,7 @@ export const messages: Record<keyof typeof en, string> = {
   'faq.10.alt.magic': 'O link por e-mail precisa apenas do seu endereço de e-mail.',
   'faq.10.alt.demo': 'A demonstração ao vivo da página inicial não precisa de conta alguma.',
   'faq.11.q': 'Existe algum app que usa a webcam para detectar quando você rói as unhas?',
-  'faq.11.a': 'Sim. Vários apps agora observam, por meio de uma câmera, o movimento da mão em direção à boca e interrompem o hábito enquanto ele acontece: Stop Biting, Hands Off (Mac e Windows), Nailed (um app de barra de menus do Mac) e SmartBehavior (iPhone, Android e Windows). Eles diferem em plataforma, preço e nos comportamentos que cobrem. O Stop Biting é um produto nosso: roda em um navegador, em um notebook ou desktop com webcam, e detecta apenas quando você rói as unhas. Nossas páginas de comparação (em inglês) dizem em que casos cada um dos outros é a melhor escolha, com detalhes conferidos no site de cada fornecedor.',
+  'faq.11.a': 'Sim. Vários apps agora observam, por meio de uma câmera, o movimento da mão em direção à boca e interrompem o hábito enquanto ele acontece: Stop Biting, Hands Off (Mac e Windows), Nailed (navegador e Mac) e SmartBehavior (iPhone, Android e Windows). Eles diferem em plataforma, preço e nos comportamentos que cobrem. O Stop Biting é um produto nosso: roda em um navegador, em um notebook ou desktop com webcam, e detecta apenas quando você rói as unhas. Nossas páginas de comparação (em inglês) dizem em que casos cada um dos outros é a melhor escolha, com detalhes conferidos no site de cada fornecedor.',
 
   'guides.heading': 'Guias em destaque',
   'guides.all': 'Todos os {count} artigos',

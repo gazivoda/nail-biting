@@ -100,7 +100,7 @@ export const messages: Record<keyof typeof en, string> = {
   'faq.10.alt.magic': 'Für den Link per E-Mail brauchen wir nur deine E-Mail-Adresse.',
   'faq.10.alt.demo': 'Die Live-Demo auf der Startseite braucht überhaupt kein Konto.',
   'faq.11.q': 'Gibt es eine App, die Nägelkauen per Webcam erkennt?',
-  'faq.11.a': 'Ja. Mehrere Apps beobachten inzwischen per Kamera die Handbewegung zum Mund und unterbrechen die Gewohnheit, während sie passiert: Stop Biting, Hands Off (Mac und Windows), Nailed (eine Mac-Menüleisten-App) und SmartBehavior (iPhone, Android und Windows). Sie unterscheiden sich in Plattform, Preis und den abgedeckten Verhaltensweisen. Stop Biting ist unser eigenes Produkt: Es läuft im Browser auf einem Laptop oder Desktop-Rechner mit Webcam und erkennt nur Nägelkauen. Unsere Vergleichsseiten (auf Englisch) sagen, wo die anderen jeweils die bessere Wahl sind, mit Angaben, die auf der Website des jeweiligen Anbieters geprüft wurden.',
+  'faq.11.a': 'Ja. Mehrere Apps beobachten inzwischen per Kamera die Handbewegung zum Mund und unterbrechen die Gewohnheit, während sie passiert: Stop Biting, Hands Off (Mac und Windows), Nailed (Browser und Mac) und SmartBehavior (iPhone, Android und Windows). Sie unterscheiden sich in Plattform, Preis und den abgedeckten Verhaltensweisen. Stop Biting ist unser eigenes Produkt: Es läuft im Browser auf einem Laptop oder Desktop-Rechner mit Webcam und erkennt nur Nägelkauen. Unsere Vergleichsseiten (auf Englisch) sagen, wo die anderen jeweils die bessere Wahl sind, mit Angaben, die auf der Website des jeweiligen Anbieters geprüft wurden.',
 
   'guides.heading': 'Ausgewählte Ratgeber',
   'guides.all': 'Alle {count} Artikel',

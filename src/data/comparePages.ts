@@ -412,7 +412,7 @@ function getMacContent(): PageContent {
       {
         heading: 'How is a webcam app different from a Mac menu bar app?',
         body: 'Both watch for the same moment. The difference is where they live and what else they do. A menu bar app sits in the system bar; Stop Biting is a web app that also runs on Windows and in any browser, keeps bite-free streaks and a timestamped incident history, and pairs the alarm with habit reversal guides.\n\nWe compare the Mac-specific options honestly on their own pages, with every competitor detail checked against the vendor’s site.',
-        html: '<p>See <a href="/compare/stop-biting-vs-nailed">Stop Biting vs Nailed</a> (a Mac menu bar app) and <a href="/compare/stop-biting-vs-hands-off">Stop Biting vs Hands Off</a>.</p>',
+        html: '<p>See <a href="/compare/stop-biting-vs-nailed">Stop Biting vs Nailed</a> and <a href="/compare/stop-biting-vs-hands-off">Stop Biting vs Hands Off</a>.</p>',
       },
       {
         heading: 'Where does webcam detection stop working?',
@@ -433,7 +433,7 @@ function getMacContent(): PageContent {
     relatedPosts: [
       { href: '/compare/stop-biting-vs-nailbitemenu', label: 'Stop Biting vs NailBiteMenu: browser app or open-source Mac menu bar app?' },
       { href: '/solutions/for-windows', label: 'Stop nail biting on Windows' },
-      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: subscription vs a Mac menu bar app' },
+      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: price, tracking and setup' },
       { href: '/compare/ai-detection-apps', label: 'All AI nail biting detection apps compared (2026)' },
       { href: '/solutions/for-remote-workers', label: 'Stop nail biting working from home' },
       { href: '/how-it-works', label: 'How Stop Biting’s detection works' },
@@ -857,7 +857,7 @@ function getVsHandsOffContent(): PageContent {
       { href: '/compare/stop-biting-vs-habitcam', label: 'Stop Biting vs HabitCam: browser subscription or installed lifetime license?' },
       { href: '/solutions/for-windows', label: 'Stop nail biting on Windows: webcam detection in your browser' },
       { href: '/compare/ai-detection-apps', label: 'All AI nail biting detection apps compared (2026)' },
-      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: subscription vs a Mac menu bar app' },
+      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: price, tracking and setup' },
       { href: '/compare/stop-biting-vs-smartbehavior', label: 'Stop Biting vs SmartBehavior: which fits where you bite' },
       { href: '/blog/best-apps-to-stop-nail-biting', label: 'Best tools to stop nail biting, ranked by evidence' },
       { href: '/how-it-works', label: 'How Stop Biting’s AI detection works' },
@@ -867,55 +867,56 @@ function getVsHandsOffContent(): PageContent {
 
 function getVsNailedContent(): PageContent {
   return {
-    // Not "One-Time Mac App": Nailed is free (nailedapp.io and its Mac App Store
-    // listing agreed on 2026-11-11; the site advertised $4.99 on 2026-09-10), so a
-    // heading that says "One-Time" would assert a price nobody pays.
-    title: 'Stop Biting vs Nailed: Subscription vs Mac Menu Bar App',
-    subtitle: 'Two apps built on the same detection engine, with very different scopes: a minimal Mac menu bar utility vs a cross-platform habit system',
-    intro: 'Choose Nailed if you’re on an Apple Silicon Mac — its store listing requires macOS 13 or later and an Apple M1 chip or later — and want nothing recurring; choose Stop Biting, at $2.99/month or $29/year, if you need Windows, an Intel Mac or a browser version, or you want streaks, incident history and habit-reversal content around the detector. Nailed and Stop Biting share more DNA than any other two apps in this category: both use Google’s MediaPipe machine learning models running via WebAssembly, entirely on-device. The difference is scope. Nailed is a deliberately minimal macOS menu bar app; Stop Biting is a subscription that adds Windows, a browser version, streak tracking, incident history, and a habit-reversal content library. On price Nailed wins outright: nailedapp.io and its Mac App Store listing both show it as free, and the listing shows no in-app purchases. Disclosure: Stop Biting is our product — we re-verified every Nailed claim here against nailedapp.io and its App Store listing on 11 November 2026 and tried to represent it fairly.',
+    // Rewritten 2026-12-26: Nailed stopped being free and stopped being Mac-only. nailedapp.io (copy of 2026-12-25) sells a
+    // web app with 30 free minutes a day, then $2.99/mo, $24.99/yr or $49.99 one-time; the Mac app is $2.99 on the US Mac
+    // App Store. Write its lifetime price as "one-time": "$N once" is how our own Lifetime plan is written (lifetimePages.test).
+    title: 'Stop Biting vs Nailed: Price, Tracking and Setup Compared',
+    subtitle: 'Two browser apps built on the same detection engine: a minimal alert with a free half hour a day, or an alarm with streaks and a history',
+    intro: 'Choose Nailed if you want the lower price, no account, or a small Mac menu bar app; choose Stop Biting, at $2.99/month or $29/year, if you want streaks, a history of when you bite and habit-reversal content around the alarm. Both use Google’s MediaPipe models running via WebAssembly on your own device, and both now run in a browser on Mac or Windows. Nailed’s web app is free for 30 minutes a day, then $2.99/month, $24.99/year or $49.99 one-time for all-day use. Its Mac app is a separate purchase, $2.99 on the US Mac App Store. Stop Biting is a subscription that adds streak tracking, incident history and a habit-reversal content library. Disclosure: Stop Biting is our product. We checked every Nailed claim here against nailedapp.io and its App Store listing on 26 December 2026 and tried to represent it fairly.',
     sections: [
       {
         heading: 'Stop Biting vs Nailed: what’s the difference?',
-        body: 'Same detection engine, different scope: Nailed is a macOS-only menu bar app; Stop Biting adds Windows and the browser, streak tracking, incident history and a habit-reversal content library.\n\nDetails re-verified against nailedapp.io and Nailed’s Mac App Store listing on 11 November 2026. Pricing and features change — confirm on the vendor’s site before buying.',
+        body: 'Same detection engine, different scope: Nailed is a deliberately minimal alert; Stop Biting puts streak tracking, incident history and a habit-reversal content library around it.\n\nChecked against nailedapp.io and Nailed’s US Mac App Store listing on 26 December 2026. Pricing and features change, so confirm on the vendor’s site before buying.',
         html: '<table><thead><tr><th></th><th>Stop Biting</th><th>Nailed</th></tr></thead><tbody>' +
-          '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>macOS only (menu bar app); its store listing requires macOS 13 or later and an Apple M1 chip or later</td></tr>' +
-          '<tr><td>Price</td><td>$2.99/month or $29/year</td><td>Free on nailedapp.io and on its Mac App Store listing, which shows no in-app purchases</td></tr>' +
-          `<tr><td>Free trial</td><td>${TRIAL_DAYS_TEXT}, no credit card</td><td>None listed</td></tr>` +
+          '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>Web app in Chrome, Edge or Firefox on Windows, Mac or Linux; separate Mac menu bar app for macOS 13 or later on an Apple M1 chip or later</td></tr>' +
+          '<tr><td>Price</td><td>$2.99/month or $29/year</td><td>Web app: $2.99/month, $24.99/year or $49.99 one-time. Mac app: $2.99 on the US Mac App Store, not included in the web plans</td></tr>' +
+          `<tr><td>Free use</td><td>${TRIAL_DAYS_TEXT} with no daily limit, no credit card</td><td>30 minutes a day in the web app</td></tr>` +
+          '<tr><td>Account</td><td>Google sign-in required</td><td>None needed for the web app</td></tr>' +
           '<tr><td>Detection engine</td><td>MediaPipe models via WebAssembly, on-device</td><td>MediaPipe models via WebAssembly, on-device</td></tr>' +
           '<tr><td>Alerts</td><td>Audible alarm, multiple alert types</td><td>Red screen flash, optional beep</td></tr>' +
-          '<tr><td>Tracking</td><td>Bite-free streaks and a timestamped incident history</td><td>Its App Store listing is subtitled “Offline nail-biting tracking” and says it helps you track the habit; no streaks or incident history are described</td></tr>' +
+          '<tr><td>Tracking</td><td>Bite-free streaks and a timestamped incident history</td><td>The Mac listing is subtitled “Offline nail-biting tracking”; we found no streaks or incident history described on its site</td></tr>' +
           '</tbody></table>',
       },
       {
         heading: 'Do Stop Biting and Nailed use the same detection technology?',
-        body: 'Yes — both run MediaPipe’s hand and face models, compiled to WebAssembly, locally on your own machine.\n\nUnder the hood, the two apps make the same technical bet: MediaPipe’s hand and face models, compiled to WebAssembly, running locally. Nailed’s site describes it plainly — machine learning detects when your hand approaches your mouth, everything runs on your Mac, the camera feed is processed in memory and immediately discarded, no servers, no analytics.\n\nStop Biting’s detection works the same way, and we publish the same commitment: detection runs on your device and no camera data is sent while it runs.\n\nSo the honest framing isn’t "which detector is real" — both are. It’s "how much system do you want around the detector."',
+        body: 'Yes. Both run MediaPipe models, compiled to WebAssembly, locally on your own machine.\n\nNailed’s site says camera frames are processed on the device, held in memory and discarded, with no analytics or tracking in either app. Stop Biting’s detection works the same way: it runs on your device and no camera data is sent while it runs. Our website does count page visits with Google Analytics.\n\nSo the honest question isn’t which detector is real. Both are. It’s how much you want around the detector.',
       },
       {
         heading: 'Why choose Nailed over Stop Biting?',
-        body: 'Nailed asks for nothing recurring, and nothing up front either: nailedapp.io and its Mac App Store listing both show the app as free, and the listing shows no in-app purchases (both checked on 11 November 2026). That makes Nailed the cheapest credible detector in this category, which is worth saying plainly on a page published by one of its competitors.\n\nIt’s also admirably unobtrusive: it lives in the menu bar, flashes the screen red and optionally beeps when it catches you, and its site emphasizes minimal CPU and battery usage. For a conscious minimalist who just wants the awareness signal and nothing else, Nailed is a well-made tool.',
+        body: 'It costs less. The monthly price is the same, but its yearly plan is $24.99 against our $29, and its one-time price is $49.99. If half an hour a day is enough, the web app costs nothing.\n\nIt asks for less. The web app needs no account, and its site says neither app has analytics or tracking.\n\nIt has a native Mac app. That one lives in the menu bar and works offline, for $2.99 on the US Mac App Store. If you just want the awareness signal and nothing else, Nailed is a well-made tool.',
       },
       {
         heading: 'Why choose Stop Biting over Nailed?',
-        body: `Platforms: Nailed is macOS-only, and its store listing requires macOS 13 or later on a Mac with an Apple M1 chip or later — so an older Intel Mac rules it out entirely. Stop Biting runs as a no-install web app in any modern browser on Mac or Windows, including on machines where you can’t install software.\n\nTrying before buying: Nailed lists no free trial, and it does not need one, because the app is free. Stop Biting’s ${TRIAL_HYPHEN} trial requires no credit card, so you can test detection accuracy on your actual desk before paying. That is a smaller advantage than it looks, since trying Nailed costs nothing either.\n\nThe system around the alarm: Stop Biting tracks bite-free streaks and keeps a timestamped incident history, and ships with over 100 science-backed guides on habit reversal training, so the alarm feeds a method rather than standing alone. Nailed does track: its App Store listing is subtitled “Offline nail-biting tracking” and says the app helps you track the habit. What it doesn’t describe is streaks, an incident history you can review, or any treatment content — so the difference is depth of measurement, not its absence.\n\nThe honest counterpoint: if the awareness signal alone fixes your habit, Stop Biting’s subscription buys you things you may not need — and on price Nailed wins outright for Mac users on Apple Silicon.`,
+        body: `The record. Stop Biting keeps bite-free streaks and a timestamped history, and you can tag each bite with what set it off. After a week you can see when and why you bite. We found no streaks or history described on Nailed’s site.\n\nThe method. It comes with over 100 guides on habit reversal training and a suggested hand exercise after each alarm, so the alert leads somewhere.\n\nA trial that covers a full workday. Stop Biting’s ${TRIAL_HYPHEN} trial has no daily time limit and needs no credit card, so you can test it for as long as you sit at your desk. Nailed’s free use stops at 30 minutes a day, but it never expires.\n\nThe honest counterpoint: if the awareness signal alone fixes your habit, Stop Biting’s subscription buys you things you may not need, and Nailed is cheaper.`,
       },
       {
         heading: 'Which is cheaper, Stop Biting or Nailed?',
-        body: 'Nailed: free, on nailedapp.io and on its Mac App Store listing (both checked on 11 November 2026). Stop Biting: $2.99/month, or $29/year (~$2.42/month).\n\nThere’s no way to spin that: on price alone Nailed wins. If price is your deciding factor and you’re on an Apple Silicon Mac, get Nailed.\n\nWhat the subscription pays for is the rest of the system — Windows and browser support, streaks and a reviewable incident history, alert options, ongoing model and feature updates, and the content library. Whether that’s worth ~$29/year depends on how established your habit is: casual biters often need only the nudge; chronic biters typically need the tracking and the method. Prices re-verified on 11 November 2026 against both nailedapp.io and its App Store listing, which now agree. Nailed’s own site advertised $4.99 when we first checked on 10 September 2026, so confirm on the store page before downloading.',
+        body: 'Nailed web app: free for 30 minutes a day, then $2.99/month, $24.99/year or $49.99 one-time. Nailed Mac app: $2.99 on the US Mac App Store. Stop Biting: $2.99/month, or $29/year (~$2.42/month).\n\nBy the month they cost the same. By the year, or for one payment, Nailed is cheaper.\n\nWhat the subscription pays for is the rest of the system: streaks, a history you can review, trigger tags, alert options and the content library. Whether that is worth it depends on how established your habit is. If a nudge is enough, take the cheaper app. If the habit has survived earlier attempts, the record of when and why you bite is the part worth paying for.',
       },
       {
         heading: 'Should I buy Nailed or subscribe to Stop Biting?',
-        body: 'Choose Nailed if: you’re on an Apple Silicon Mac, you want nothing recurring, you’re confident the red-flash awareness cue alone will do it, and you don’t need streaks or a reviewable incident history.\n\nChoose Stop Biting if: you’re on Windows, an Intel Mac, or need a browser version; you want streaks and incident data to measure progress; or your habit has survived previous attempts and you want the full habit-reversal toolkit around the detector.',
+        body: 'Choose Nailed if: price decides it, you don’t want an account, you want a Mac menu bar app, or you’re confident a red flash and a beep will do it.\n\nChoose Stop Biting if: you want streaks and a history to measure progress, you want to know what sets the habit off, or your habit has survived previous attempts and you want habit-reversal guides beside the detector.\n\nBoth can be tried in a browser without paying, so the quickest way to choose is to use each one at your own desk.',
       },
       faqSection(
-        'Every answer below rests on the same 11 November 2026 check of nailedapp.io and the Mac App Store listing that site links to.',
+        'Every answer below rests on the same 26 December 2026 check of nailedapp.io and its US Mac App Store listing.',
         [
-          ['Does Nailed work on Windows?', 'No — it’s a macOS menu bar app, and its store listing requires macOS 13 or later on a Mac with an Apple M1 chip or later. Stop Biting runs as a web app in any modern browser on Mac or Windows.'],
-          ['How much does Nailed cost?', 'Nothing. nailedapp.io and the Mac App Store listing it links to both show the app as free, and the listing shows no in-app purchases. Prices can change, so check the store page before downloading.'],
-          ['Does Nailed track your progress?', 'Yes. Its App Store listing is subtitled “Offline nail-biting tracking” and says the app helps you track the habit. What it doesn’t describe is streaks or a reviewable incident history.'],
-          ['Does Nailed have a free trial?', `No free trial is listed, and it does not need one: the app is free. Stop Biting’s ${TRIAL_HYPHEN} trial needs no credit card.`],
+          ['Does Nailed work on Windows?', 'Yes, in the browser. Its web app runs in Chrome, Edge or Firefox on Windows, Mac or Linux. Its installed app is for Mac only. Stop Biting also runs in a browser on Mac or Windows.'],
+          ['Is Nailed free?', 'Partly. Its web app is free for 30 minutes a day; all-day use is $2.99/month, $24.99/year or $49.99 one-time. The Mac app was listed at $2.99 on the US Mac App Store. It was free when we checked in November 2026, so older reviews may still say so.'],
+          ['Does Nailed track your progress?', 'Its Mac App Store listing is subtitled “Offline nail-biting tracking”. We found no streaks or reviewable incident history described on its site.'],
+          ['Does Nailed have a free trial?', `It offers 30 free minutes a day in the web app rather than a trial. Stop Biting has a ${TRIAL_HYPHEN} trial with no daily limit and no credit card.`],
         ],
       ),
-      verificationSection('Every Nailed detail on this page was re-verified on 11 November 2026 against nailedapp.io and the Mac App Store listing that site links to as its only download button. Three things have changed in Nailed’s favour since this page was first written, and all three are corrected above: its store listing shows the app as a free download with no in-app purchases, its own site now says “Free” where it advertised $4.99 when we checked on 10 September, and the listing describes nail-biting tracking, which an earlier version of this page said was absent. One correction went the other way: the listing now requires macOS 13 rather than 12. Where a vendor’s own two sources disagree we show both and name each rather than picking the one that flatters us; today they agree. Confirm on the App Store page before downloading.', ['https://nailedapp.io']),
+      verificationSection('Every Nailed detail on this page was checked on 26 December 2026 against nailedapp.io and its US Mac App Store listing. The page was rewritten that day because Nailed had changed: in November it was a free, Mac-only app, and it now sells a web app with a free daily allowance and charges for the Mac app. Prices and features change, so confirm on its own site before buying.', ['https://nailedapp.io']),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
@@ -997,17 +998,17 @@ function getAiDetectionAppsContent(): PageContent {
   return {
     title: 'AI Apps That Detect Nail Biting, Compared',
     subtitle: 'Four apps compared in detail and five more in brief. All use on-device AI to catch nail biting in real time. Here’s the honest head-to-head, including where ours loses.',
-    intro: 'Real-time AI nail biting detection went from one app to a real category. This page compares four products in detail that watch for hand-to-mouth movement through a camera and interrupt the habit as it happens — Stop Biting ($2.99/month or $29/year), Hands Off (€2.99/month), Nailed (free, on its own site and on its Mac App Store listing) and SmartBehavior (no price on its website; $4.99 on its US App Store listing). All four process video on-device. Five more webcam apps, including Awaira, BiteBye and NoFingo, are in a shorter table below. Our per-app pages go deeper on each match-up. Disclosure: Stop Biting is our product. Every claim about the three main competitors was re-verified against the vendors’ own websites and app store listings on 10 September 2026 (Nailed again on 11 November 2026 and SmartBehavior’s price on 17 November 2026), and we’ve noted honestly where each alternative beats us.',
+    intro: 'Real-time AI nail biting detection went from one app to a real category. This page compares four products in detail that watch for hand-to-mouth movement through a camera and interrupt the habit as it happens — Stop Biting ($2.99/month or $29/year), Hands Off (€2.99/month), Nailed (web app free for 30 minutes a day, then $2.99/month) and SmartBehavior (no price on its website; $4.99 on its US App Store listing). All four process video on-device. Five more webcam apps, including Awaira, BiteBye and NoFingo, are in a shorter table below. Our per-app pages go deeper on each match-up. Disclosure: Stop Biting is our product. Every claim about the three main competitors was re-verified against the vendors’ own websites and app store listings on 10 September 2026 (Nailed again on 26 December 2026 and SmartBehavior’s price on 17 November 2026), and we’ve noted honestly where each alternative beats us.',
     sections: [
       {
         heading: 'Which apps detect nail biting in real time?',
-        body: 'We compare four in detail: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device. Five more are in the next table: Awaira, BiteBye, NoFingo, HabitCam and NailBiteMenu.\n\nThe details in this first table were re-verified against each vendor’s public website, and their app store listings where those exist, on 10 September 2026; Nailed was re-checked on 11 November 2026 and SmartBehavior’s price on 17 November 2026. Pricing and features change — confirm before buying.',
+        body: 'We compare four in detail: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device. Five more are in the next table: Awaira, BiteBye, NoFingo, HabitCam and NailBiteMenu.\n\nThe details in this first table were re-verified against each vendor’s public website, and their app store listings where those exist, on 10 September 2026; Nailed was re-checked on 26 December 2026 and SmartBehavior’s price on 17 November 2026. Pricing and features change — confirm before buying.',
         html: '<table><thead><tr><th></th><th>Stop Biting</th><th>Hands Off</th><th>Nailed</th><th>SmartBehavior</th></tr></thead><tbody>' +
-          '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>Mac, Windows</td><td>macOS only; needs macOS 13+ and Apple M1 or later</td><td>iOS, Android, Windows; iPad app also runs on Apple Silicon Macs</td></tr>' +
+          '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>Mac, Windows</td><td>Web app on Windows, Mac or Linux; separate Mac app for macOS 13+ on Apple M1 or later</td><td>iOS, Android, Windows; iPad app also runs on Apple Silicon Macs</td></tr>' +
           '<tr><td>Behaviors</td><td>Nail biting</td><td>Five BFRBs (nail biting, skin picking, brow/lash pulling, ear picking, nose picking listed)</td><td>Nail biting</td><td>Nail biting, skin picking, hair pulling, other BFRBs</td></tr>' +
           '<tr><td>Detection</td><td>On-device (MediaPipe/WASM)</td><td>On-device, all processing local</td><td>On-device (MediaPipe/WASM)</td><td>On-device, 100% offline</td></tr>' +
-          '<tr><td>Price</td><td>$2.99/mo or $29/yr</td><td>€2.99/mo</td><td>Free, on its site and on its App Store listing</td><td>Not published on site; US App Store listing showed $4.99</td></tr>' +
-          `<tr><td>Free trial</td><td>${TRIAL_DAYS_TEXT}, no card</td><td>3 days</td><td>None listed</td><td>Not stated on site</td></tr>` +
+          '<tr><td>Price</td><td>$2.99/mo or $29/yr</td><td>€2.99/mo</td><td>Web app $2.99/mo, $24.99/yr or $49.99 one-time; Mac app $2.99</td><td>Not published on site; US App Store listing showed $4.99</td></tr>' +
+          `<tr><td>Free trial</td><td>${TRIAL_DAYS_TEXT}, no card</td><td>3 days</td><td>30 minutes a day in the web app</td><td>Not stated on site</td></tr>` +
           '<tr><td>Tracking</td><td>Streaks + incident history</td><td>Statistics tracker showing progress over time</td><td>Store listing describes offline nail-biting tracking</td><td>Daily/weekly/monthly trends</td></tr>' +
           '</tbody></table>',
       },
@@ -1028,15 +1029,15 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'Which app is best for nail biting at a computer?',
-        body: `Stop Biting — our app, so read this row knowing that. It runs as a no-install PWA in a web browser, on Mac or Windows. Of the other apps on this page, only Awaira also describes a browser version. Detection uses MediaPipe hand and face models in WebAssembly, fully on-device, with no camera data sent during detection. It tracks bite-free streaks and a timestamped incident history, and pairs the detector with over 100 science-backed guides on habit reversal.\n\nPricing is published: $2.99/month or $29/year (~$2.42/month), with a ${TRIAL_HYPHEN} free trial and no credit card.\n\nHonest limits: it detects nail biting only, and there’s no native phone app — on mobile it runs as a web app, not an installed detector.`,
+        body: `Stop Biting — our app, so read this row knowing that. It runs as a no-install PWA in a web browser, on Mac or Windows. Of the other apps on this page, Nailed and Awaira also have browser versions. Detection uses MediaPipe hand and face models in WebAssembly, fully on-device, with no camera data sent during detection. It tracks bite-free streaks and a timestamped incident history, and pairs the detector with over 100 science-backed guides on habit reversal.\n\nPricing is published: $2.99/month or $29/year (~$2.42/month), with a ${TRIAL_HYPHEN} free trial and no credit card.\n\nHonest limits: it detects nail biting only, and there’s no native phone app — on mobile it runs as a web app, not an installed detector.`,
       },
       {
         heading: 'Which app is best for multiple BFRBs on desktop?',
         body: 'Hands Off (handsoffapp.com) is a Mac and Windows desktop app whose site markets detection for five common body-focused repetitive behaviors — listing nail biting, skin picking, eyebrow or eyelash pulling, ear picking, and nose picking. All processing is local; the site states no video is recorded, no personal data is collected, and the app is GDPR compliant. It also includes a statistics tracker that shows progress over time, so it measures as well as interrupts. It’s €2.99/month with a 3-day trial; no annual plan is listed.\n\nIf you have several BFRBs and work at a desktop, this is a strong option, and Awaira is worth comparing with it. See our full Stop Biting vs Hands Off comparison.',
       },
       {
-        heading: 'Which app is best for Mac users who don’t want a subscription?',
-        body: 'Nailed (nailedapp.io) is a macOS menu bar app. Its site and the Mac App Store listing it links to both show it as free, and the listing shows no in-app purchases. It uses the same MediaPipe-via-WebAssembly approach as Stop Biting, entirely on-device: the camera feed is processed in memory and discarded, with no servers and no analytics. When it detects biting, it flashes the screen red with an optional beep. Its store listing also describes offline nail-biting tracking.\n\nNo free trial is listed, it needs macOS 13 or later on an Apple M1 Mac or newer, and it’s Mac-only — but if you want the cheapest credible detector and dislike subscriptions, Nailed is it. See our full Stop Biting vs Nailed comparison.',
+        heading: 'Which app is best if you only want a simple alert?',
+        body: 'Nailed (nailedapp.io) is a minimal detector that comes as a web app and as a Mac menu bar app. It uses the same MediaPipe-via-WebAssembly approach as Stop Biting, on-device, and its site says neither app has analytics. When it detects biting, it flashes the screen red with an optional beep.\n\nThe web app needs no account and is free for 30 minutes a day; all-day use is $2.99/month, $24.99/year or $49.99 one-time. The Mac app is a separate $2.99 on the US Mac App Store and needs macOS 13 or later on an Apple M1 Mac or newer. We found no streaks or incident history described on its site. If you want a cheap alert and nothing around it, this is the one to try. See our full Stop Biting vs Nailed comparison.',
       },
       {
         heading: 'Which app is best for phone-based detection?',
@@ -1044,23 +1045,23 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'How do I choose between these nail biting apps?',
-        body: 'Match the app to where your habit lives, not to feature counts.\n\nBite mainly at a computer, want tracking and a method around the alarm: Stop Biting — and the free trial needs no card, so testing it costs nothing.\n\nMultiple BFRBs (skin picking, brow pulling, ear picking) at a desktop: Hands Off or Awaira.\n\nOne payment instead of a subscription, on Mac or Windows: BiteBye or Awaira.\n\nApple Silicon Mac user who wants nothing recurring: Nailed, which is free.\n\nBite mainly away from the computer, want it on your phone: SmartBehavior or Awaira.\n\nWhichever you pick, the mechanism is the same evidence-aligned idea: automate the awareness that habit reversal training requires and the habit itself suppresses.',
+        body: 'Match the app to where your habit lives, not to feature counts.\n\nBite mainly at a computer, want tracking and a method around the alarm: Stop Biting — and the free trial needs no card, so testing it costs nothing.\n\nMultiple BFRBs (skin picking, brow pulling, ear picking) at a desktop: Hands Off or Awaira.\n\nOne payment instead of a subscription, on Mac or Windows: BiteBye or Awaira.\n\nJust an alert, for as little as possible: Nailed, free for 30 minutes a day in its web app.\n\nBite mainly away from the computer, want it on your phone: SmartBehavior or Awaira.\n\nWhichever you pick, the mechanism is the same evidence-aligned idea: automate the awareness that habit reversal training requires and the habit itself suppresses.',
       },
       faqSection(
         'These answers rest on the 10 September 2026 check of the four main vendors’ own websites and app store listings; answers that depend on a later check name its date.',
         [
-          ['Are there any free nail biting detection apps?', `Nailed is free on its own site and on its Mac App Store listing, which shows no in-app purchases (checked on 11 November 2026). Stop Biting has a ${TRIAL_HYPHEN} free trial that needs no credit card.`],
+          ['Are there any free nail biting detection apps?', `Nailed’s web app is free for 30 minutes a day (checked on 26 December 2026). NailBiteMenu is an open-source Mac app with no price on its pages (checked on 13 October 2026). Stop Biting has a ${TRIAL_HYPHEN} free trial that needs no credit card.`],
           ['Do these apps upload your camera feed?', 'No. The four main apps process video on-device: Stop Biting and Nailed run MediaPipe models in WebAssembly, Hands Off states all processing is local, and SmartBehavior states it works 100% offline.'],
           ['Which of them detect more than nail biting?', 'Hands Off lists five BFRBs — nail biting, skin picking, brow or lash pulling, ear picking and nose picking — and SmartBehavior covers nail biting, skin picking, hair pulling and other BFRBs. Awaira covers hair pulling, skin picking and nail biting (checked 26 December 2026). Stop Biting and Nailed detect nail biting.'],
           ['Is there a nail biting detection app for iPhone or Android?', 'SmartBehavior has native iOS and Android apps, and so does Awaira (checked 26 December 2026). Stop Biting runs on a phone as a web app rather than an installed detector.'],
         ],
       ),
-      verificationSection('Every competitor claim in the first table was re-verified on 10 September 2026 against handsoffapp.com, nailedapp.io, smart-behavior.com and the App Store listings those sites link to. Three of the corrections that pass produced went against us, and they are worth naming: Hands Off ships a statistics tracker and lists a fifth behaviour, ear picking, that we had left out; Nailed’s App Store listing now shows the app as a free download and describes nail-biting tracking, both of which this page previously denied it; and SmartBehavior’s iPad app runs on Apple Silicon Macs, which we had presented as a gap. Nailed’s price and macOS requirement were checked again on 11 November 2026: its own site now says “Free” where it advertised $4.99 in September, and its listing requires macOS 13 rather than 12. SmartBehavior’s US App Store price was checked again on 17 November 2026 and had moved from $0.99 to $4.99. On 26 December 2026 we added the second table and corrected two lines that had gone out of date: we are no longer the only one with a browser version, and SmartBehavior is no longer the only one with phone apps. We re-check quarterly rather than writing a comparison once and leaving it to rot, and we date it here so you can judge how current it is. Prices and features change — confirm on the vendor’s own site before buying.', ['https://handsoffapp.com', 'https://nailedapp.io', 'https://smart-behavior.com', 'https://awaira.app', 'https://bitebye.app', 'https://nofingo.com']),
+      verificationSection('Every competitor claim in the first table was re-verified on 10 September 2026 against handsoffapp.com, nailedapp.io, smart-behavior.com and the App Store listings those sites link to. Three of the corrections that pass produced went against us, and they are worth naming: Hands Off ships a statistics tracker and lists a fifth behaviour, ear picking, that we had left out; Nailed’s App Store listing describes nail-biting tracking, which this page previously denied it; and SmartBehavior’s iPad app runs on Apple Silicon Macs, which we had presented as a gap. Nailed was checked again on 26 December 2026 and had changed: it was free and Mac-only in November, and now has a paid web app with 30 free minutes a day and a $2.99 Mac app. SmartBehavior’s US App Store price was checked again on 17 November 2026 and had moved from $0.99 to $4.99. On 26 December 2026 we added the second table and corrected lines that had gone out of date: we are no longer the only one with a browser version, and SmartBehavior is no longer the only one with phone apps. We re-check quarterly rather than writing a comparison once and leaving it to rot, and we date it here so you can judge how current it is. Prices and features change — confirm on the vendor’s own site before buying.', ['https://handsoffapp.com', 'https://nailedapp.io', 'https://smart-behavior.com', 'https://awaira.app', 'https://bitebye.app', 'https://nofingo.com']),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
       { href: '/compare/stop-biting-vs-hands-off', label: 'Stop Biting vs Hands Off: which should you pick?' },
-      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: subscription vs a Mac menu bar app' },
+      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: price, tracking and setup' },
       { href: '/compare/stop-biting-vs-smartbehavior', label: 'Stop Biting vs SmartBehavior: which fits where you bite' },
       { href: '/blog/best-apps-to-stop-nail-biting', label: 'Best tools to stop nail biting, ranked by evidence' },
       { href: '/blog/habit-reversal-training-guide', label: 'Habit Reversal Training: the clinical method' },
@@ -1120,7 +1121,7 @@ function getVsNailBiteMenuContent(): PageContent {
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
-      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: subscription vs a Mac menu bar app' },
+      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: price, tracking and setup' },
       { href: '/compare/stop-biting-vs-habitcam', label: 'Stop Biting vs HabitCam: browser subscription or installed lifetime license?' },
       { href: '/solutions/for-mac', label: 'Stop nail biting on a Mac' },
       { href: '/compare/ai-detection-apps', label: 'All AI nail biting detection apps compared (2026)' },
@@ -1183,7 +1184,7 @@ function getVsHabitCamContent(): PageContent {
       { href: '/compare/stop-biting-vs-nailbitemenu', label: 'Stop Biting vs NailBiteMenu: browser app or open-source Mac menu bar app?' },
       { href: '/compare/ai-detection-apps', label: 'All AI nail biting detection apps compared (2026)' },
       { href: '/compare/stop-biting-vs-hands-off', label: 'Stop Biting vs Hands Off: which should you pick?' },
-      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: subscription vs a Mac menu bar app' },
+      { href: '/compare/stop-biting-vs-nailed', label: 'Stop Biting vs Nailed: price, tracking and setup' },
       { href: '/solutions/for-windows', label: 'Stop nail biting on Windows' },
       { href: '/how-it-works', label: 'How Stop Biting’s AI detection works' },
     ],

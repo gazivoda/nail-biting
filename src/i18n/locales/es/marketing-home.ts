@@ -100,7 +100,7 @@ export const messages: Record<keyof typeof en, string> = {
   'faq.10.alt.magic': 'El enlace enviado por correo solo necesita tu dirección de correo.',
   'faq.10.alt.demo': 'La demo en vivo de la página principal no necesita ninguna cuenta.',
   'faq.11.q': '¿Existe alguna app que use la cámara web para detectar cuándo te muerdes las uñas?',
-  'faq.11.a': 'Sí. Varias apps vigilan ahora el movimiento de la mano hacia la boca mediante una cámara e interrumpen el hábito cuando ocurre: Stop Biting, Hands Off (Mac y Windows), Nailed (una app de barra de menús de Mac) y SmartBehavior (iPhone, Android y Windows). Se diferencian en la plataforma, el precio y las conductas que cubren. Stop Biting es nuestro propio producto: funciona en un navegador en una laptop o computadora de escritorio con cámara web y solo detecta cuándo te muerdes las uñas. Nuestras páginas de comparación (en inglés) indican en qué casos cada una de las otras es la mejor opción, con datos comprobados en el sitio de cada proveedor.',
+  'faq.11.a': 'Sí. Varias apps vigilan ahora el movimiento de la mano hacia la boca mediante una cámara e interrumpen el hábito cuando ocurre: Stop Biting, Hands Off (Mac y Windows), Nailed (navegador y Mac) y SmartBehavior (iPhone, Android y Windows). Se diferencian en la plataforma, el precio y las conductas que cubren. Stop Biting es nuestro propio producto: funciona en un navegador en una laptop o computadora de escritorio con cámara web y solo detecta cuándo te muerdes las uñas. Nuestras páginas de comparación (en inglés) indican en qué casos cada una de las otras es la mejor opción, con datos comprobados en el sitio de cada proveedor.',
 
   'guides.heading': 'Guías destacadas',
   'guides.all': 'Los {count} artículos',

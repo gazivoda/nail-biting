@@ -111,10 +111,10 @@ const WORDING = [
     'Stop Biting is $2.99/month, or $29/year (about $2.42/month if you commit, roughly 19% cheaper than paying monthly), or $99 once for the Lifetime plan.'],
   ['/compare/stop-biting-vs-hands-off', 'Stop Biting: $2.99/month or $29/year (about $2.42/month), with a {{T}} free trial',
     'Stop Biting: $2.99/month, $29/year (about $2.42/month) or $99 once, with a {{T}} free trial'],
-  ['/compare/stop-biting-vs-nailed', 'choose Stop Biting, at $2.99/month or $29/year, if you need Windows', 'choose Stop Biting, at $2.99/month, $29/year or $99 once, if you need Windows'],
-  ['/compare/stop-biting-vs-nailed', 'Stop Biting is a subscription that adds Windows', 'Stop Biting is a subscription, or a one-time Lifetime plan, that adds Windows'],
-  ['/compare/stop-biting-vs-nailed', 'Stop Biting’s subscription buys you things you may not need — and on price Nailed wins outright',
-    'Stop Biting’s paid plans buy you things you may not need — and on price Nailed wins outright'],
+  ['/compare/stop-biting-vs-nailed', 'choose Stop Biting, at $2.99/month or $29/year, if you want streaks', 'choose Stop Biting, at $2.99/month, $29/year or $99 once, if you want streaks'],
+  ['/compare/stop-biting-vs-nailed', 'Stop Biting is a subscription that adds streak tracking', 'Stop Biting is a subscription, or a one-time Lifetime plan, that adds streak tracking'],
+  ['/compare/stop-biting-vs-nailed', 'Stop Biting’s subscription buys you things you may not need, and Nailed is cheaper',
+    'Stop Biting’s paid plans buy you things you may not need, and Nailed is cheaper'],
   ['/compare/stop-biting-vs-nailed', 'Stop Biting: $2.99/month, or $29/year (~$2.42/month).', 'Stop Biting: $2.99/month, $29/year (~$2.42/month) or $99 once for the Lifetime plan.'],
   ['/compare/stop-biting-vs-nailed', 'What the subscription pays for is the rest of the system', 'What a Stop Biting plan pays for is the rest of the system'],
   ['/compare/stop-biting-vs-nailed', 'Should I buy Nailed or subscribe to Stop Biting?', 'Should I buy Nailed or pay for Stop Biting?'],
@@ -216,8 +216,8 @@ describe.skipIf(!built)('pages that quote our price, flag on with the price id',
     }
     const nailed = flatten(textOf(articleOf(on['/compare/stop-biting-vs-nailed'])));
     for (const kept of [
-      'nailedapp.io and its Mac App Store listing both show the app as free', 'Nailed asks for nothing recurring',
-      'on price Nailed wins outright for Mac users on Apple Silicon', 'Choose Nailed if: you’re on an Apple Silicon Mac, you want nothing recurring',
+      'free for 30 minutes a day, then $2.99/month, $24.99/year or $49.99 one-time', 'By the year, or for one payment, Nailed is cheaper.',
+      'Choose Nailed if: price decides it, you don’t want an account',
     ]) expect(nailed, kept).toContain(kept);
     const habitcam = flatten(textOf(articleOf(on['/compare/stop-biting-vs-habitcam'])));
     for (const kept of [
