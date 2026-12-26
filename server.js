@@ -75,6 +75,11 @@ const ELECTRON_PROTOCOL = process.env.ELECTRON_PROTOCOL || null;
 // APP_URL: the canonical public URL of this server. Used for OAuth redirect URI.
 // Must be set in production. Falls back to localhost for local dev.
 const APP_URL = process.env.APP_URL || `http://localhost:${PORT}`;
+// Features that are on for the live site without being listed in FEATURE_FLAGS there. `FEATURE_FLAGS=...,-name` turns
+// one off again (server/features.js). The emailed sign-in link also needs RESEND_API_KEY; without it Google is offered alone.
+if (APP_URL.replace(/\/+$/, '') === 'https://stopbiting.today' && !process.env.ELECTRON_PROTOCOL) {
+  process.env.DEFAULT_FEATURE_FLAGS ??= 'signin_magic_link';
+}
 
 if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !JWT_SECRET) {
   console.error('Missing required env vars: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, JWT_SECRET');

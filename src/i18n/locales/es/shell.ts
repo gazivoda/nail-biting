@@ -53,7 +53,7 @@ export const messages: Record<keyof typeof en, string> = {
   'tour.skip': 'Omitir recorrido',
   'tour.next': 'Siguiente',
   'tour.detector.title': 'Este es el detector',
-  'tour.detector.body': 'Cuando tu navegador le permita usar la cámara, vigila tus manos y hace sonar la alarma cuando una llega a tu boca. No se envían datos de la cámara mientras funciona.',
+  'tour.detector.body': 'Cuando tu navegador le permita usar la cámara, vigila tus manos y hace sonar la alarma cuando una llega a tu boca. No se envían datos de la cámara mientras funciona. Para probarlo, acerca un dedo a los labios.',
   'tour.feed.title': 'La imagen de la cámara permanece oculta',
   'tour.feed.body': 'Tu vídeo permanece oculto para que puedas concentrarte en el trabajo. La detección funciona igualmente. Activa la imagen solo si quieres verte.',
   'tour.streak.title': 'Tu racha',

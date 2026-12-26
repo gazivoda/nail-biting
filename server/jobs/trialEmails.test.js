@@ -36,6 +36,16 @@ describe('who is due', () => {
     expect(ids(findDue(db, step('ending'), NOW))).toEqual(['soon']);
   });
 
+  it('checkin: about the third day of the default trial, and never when the trial is short', () => {
+    const { db, add } = world();
+    const trial = (id, days, age) => add(id, { trialEnd: NOW - age * DAY + days * DAY, created: NOW - age * DAY });
+    trial('dayOne', 7, 1);
+    trial('dayTwo', 7, 2.5);
+    trial('dayFour', 7, 4);
+    trial('short', 3, 1.5);
+    expect(ids(findDue(db, step('checkin'), NOW))).toEqual(['dayTwo']);
+  });
+
   it('ending: never right after signing up, even with a one-day trial', () => {
     const { db, add } = world();
     add('new', { trialEnd: NOW + 20 * HOUR, created: NOW - 4 * HOUR });

@@ -5,7 +5,9 @@
 //
 //     FEATURE_FLAGS=event_sync,data_backup,insights
 //
-// A comma-separated list of flag names. Anything not listed is OFF. The server
+// A comma-separated list of flag names. Anything not listed is OFF, except the
+// few that production has on by default (DEFAULT_FEATURE_FLAGS, set in server.js);
+// a minus sign turns one of those off: FEATURE_FLAGS=-signin_magic_link. The server
 // exposes the resulting map at GET /api/features (server/routes/features.js);
 // the client reads that (src/features/flags.ts); SSR'd marketing pages and
 // route modules read it here with `flags.isOn(name)`; and a route that belongs
@@ -115,7 +117,11 @@ export function unmetDependencies(flags, dependsOn = FLAG_DEPENDS_ON) {
  * The map is computed once: flags change only when the server restarts.
  */
 export function createFlags(env = process.env, { warn = console.warn, known = FLAG_NAMES } = {}) {
-  const { flags, unknown } = parseFlags(env.FEATURE_FLAGS, { known });
+  const tokens = String(env.FEATURE_FLAGS ?? '').split(/[,\s]+/).filter(Boolean);
+  const off = parseFlags(tokens.filter(t => t.startsWith('-')).map(t => t.slice(1)).join(','), { known });
+  const on = parseFlags([env.DEFAULT_FEATURE_FLAGS ?? '', ...tokens.filter(t => !t.startsWith('-'))].join(','), { known });
+  const flags = Object.fromEntries(known.map(name => [name, on.flags[name] && !off.flags[name]]));
+  const unknown = [...on.unknown, ...off.unknown];
 
   if (unknown.length) {
     warn(`[features] ignoring unknown flag(s) in FEATURE_FLAGS: ${unknown.join(', ')}`);

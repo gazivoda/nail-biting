@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  ENDING_SUBJECT, buildTrialEndedEmail, buildTrialEndingEmail, firstNameOf, formatTrialEnd, plansSentence,
+  ENDING_SUBJECT, buildTrialCheckinEmail, buildTrialEndedEmail, buildTrialEndingEmail, buildWelcomeEmail, firstNameOf, formatTrialEnd, plansSentence,
 } from './template.js';
 
 const APP = 'https://stopbiting.test';
@@ -37,6 +37,12 @@ describe('trial email copy', () => {
     expect(m.text.indexOf('choose a plan')).toBeLessThan(m.text.indexOf('reply to this email'));
   });
 
+  it('the welcome starts with the computer and works without a name', () => {
+    const m = buildWelcomeEmail({ name: '', trialEndDate: '2027-01-02T10:00:00Z', appUrl: APP });
+    expect(m.text).toMatch(/^Welcome to Stop Biting\n\n1\. Open Stop Biting on a laptop or desktop/);
+    expect(m.text).toContain('until January 2, 2027');
+  });
+
   it('escapes the name in the HTML', () => {
     const m = buildTrialEndedEmail({ name: '<b>x</b>', appUrl: APP });
     expect(m.html).not.toContain('<b>x</b>');
@@ -44,7 +50,7 @@ describe('trial email copy', () => {
   });
 
   it('no claims beyond the approved facts', () => {
-    const all = [buildTrialEndingEmail({ name: 'A', trialEndDate: null, appUrl: APP, lifetimeUsd: '$99' }), buildTrialEndedEmail({ name: 'A', appUrl: APP, lifetimeUsd: '$99' })]
+    const all = [buildWelcomeEmail({ name: 'A', trialEndDate: null, appUrl: APP }), buildTrialCheckinEmail({ name: 'A', trialEndDate: null, appUrl: APP }), buildTrialEndingEmail({ name: 'A', trialEndDate: null, appUrl: APP, lifetimeUsd: '$99' }), buildTrialEndedEmail({ name: 'A', appUrl: APP, lifetimeUsd: '$99' })]
       .map(m => m.text).join('\n');
     for (const banned of ['100%', 'private', 'guarantee', 'save', 'best', '—']) expect(all).not.toContain(banned);
   });

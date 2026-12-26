@@ -1,6 +1,7 @@
 // The trial emails job. Runs hourly inside the web server (same pattern as
 // weeklyEmail.js) and sends each trial user at most one email per step:
 //
+//   checkin on about the third day: is it working, and how to try it.
 //   ending  about a day BEFORE the trial ends: the plans, and a reply-to for problems.
 //   ended   a day AFTER the trial ended (the follow-up the old trialFollowup.js sent):
 //           the plans first, then the feedback and review ask.
@@ -18,7 +19,7 @@
 
 import { runMigrations, tableExists } from '../db/migrate.js';
 import { isSendSuccess } from './weeklyEmail.js';
-import { buildTrialEndedEmail, buildTrialEndingEmail } from '../trialEmails/template.js';
+import { buildTrialCheckinEmail, buildTrialEndedEmail, buildTrialEndingEmail } from '../trialEmails/template.js';
 
 export const HOUR = 60 * 60 * 1000;
 /** Most emails one run will attempt, so a bug or a backlog cannot run away. */
@@ -28,6 +29,7 @@ export const TRIAL_EMAIL_MIGRATIONS = [
   // Existed before this module (trialFollowup.js added it without a migration id); addColumn is a no-op then.
   { id: 'trial_emails_001_followup_column', up: h => { h.addColumn('users', 'trial_followup_sent_at', 'TEXT'); } },
   { id: 'trial_emails_002_reminder_column', up: h => { h.addColumn('users', 'trial_reminder_sent_at', 'TEXT'); } },
+  { id: 'trial_emails_003_checkin_column', up: h => { h.addColumn('users', 'trial_checkin_sent_at', 'TEXT'); } },
 ];
 
 /**
@@ -35,6 +37,14 @@ export const TRIAL_EMAIL_MIGRATIONS = [
  * that is due at `now`; `minAgeMs` keeps a very short trial from getting the reminder right after signing up.
  */
 export const TRIAL_EMAIL_STEPS = Object.freeze([
+  Object.freeze({
+    id: 'checkin',
+    column: 'trial_checkin_sent_at',
+    // Counted from the end, like the others: 4 to 5 days before it. A trial of 4 days or less never gets it.
+    window: now => ({ from: now + 4 * 24 * HOUR, until: now + 5 * 24 * HOUR }),
+    minAgeMs: 36 * HOUR,
+    build: ({ user, appUrl }) => buildTrialCheckinEmail({ name: user.name, trialEndDate: user.trial_end_date, appUrl }),
+  }),
   Object.freeze({
     id: 'ending',
     column: 'trial_reminder_sent_at',

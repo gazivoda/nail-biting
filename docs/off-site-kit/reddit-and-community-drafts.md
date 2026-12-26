@@ -178,7 +178,7 @@ Show HN: Stop Biting - a webcam app that alarms when your hand reaches your mout
 
 URL: https://stopbiting.today
 
-First comment: Igor writes it, and the replies, personally. The Hacker News guidelines (read 2026-12-26) say "Don't post generated text or AI-edited text", so there is no text to paste here. Facts to cover: why it exists; MediaPipe in the browser, about five checks a second, about 0.6 s near the mouth before the alarm; no camera data is sent while it runs, though Google Analytics requests are visible in the network tab; the 60-second homepage demo needs no account, the full app needs a Google sign-in; 7-day trial with no card, then $2.99/mo, $29/yr or $99 once; needs a computer with a webcam, raises some false alarms, not a medical treatment.
+First comment: Igor writes it, and the replies, personally. The Hacker News guidelines (read 2026-12-26) say "Don't post generated text or AI-edited text", so there is no text to paste here. Facts to cover: why it exists; MediaPipe in the browser, about five checks a second, about 0.6 s near the mouth before the alarm; no camera data is sent while it runs, though Google Analytics requests are visible in the network tab; the 60-second homepage demo needs no account, the full app needs a sign-in (Google or an emailed link); 7-day trial with no card, then $2.99/mo, $29/yr or $99 once; needs a computer with a webcam, raises some false alarms, not a medical treatment.
 
 Newer accounts have been refused a Show HN in 2026 ("temporarily restricting Show HNs"), so sign in and comment on other posts before the day.
 

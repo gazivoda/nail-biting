@@ -82,6 +82,15 @@ describe('parseFlags', () => {
 });
 
 describe('createFlags', () => {
+  it('adds the defaults of the live site, and a minus sign turns one off', () => {
+    const warn = vi.fn();
+    const on = FEATURE_FLAGS => createFlags({ DEFAULT_FEATURE_FLAGS: 'signin_magic_link', FEATURE_FLAGS }, { warn }).enabled();
+    expect(on(undefined)).toEqual(['signin_magic_link']);
+    expect(on('insights')).toEqual(['insights', 'signin_magic_link']);
+    expect(on('insights, -signin_magic_link')).toEqual(['insights']);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it('reads FEATURE_FLAGS and is frozen after construction', () => {
     const warn = vi.fn();
     const flags = createFlags({ FEATURE_FLAGS: 'referrals,share_links' }, { warn });

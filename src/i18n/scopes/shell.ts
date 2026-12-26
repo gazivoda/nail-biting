@@ -60,7 +60,7 @@ export const messages = {
   'tour.skip': 'Skip tour',
   'tour.next': 'Next',
   'tour.detector.title': 'This is the detector',
-  'tour.detector.body': 'Once your browser lets it use the camera, it watches for your hands and sounds the alarm when one reaches your mouth. No camera data is sent while it runs.',
+  'tour.detector.body': 'Once your browser lets it use the camera, it watches for your hands and sounds the alarm when one reaches your mouth. No camera data is sent while it runs. To try it, hold a fingertip to your lips.',
   'tour.feed.title': 'Camera feed stays hidden',
   'tour.feed.body': 'Your video stays hidden so you can focus on work. Detection runs either way. Turn the feed on only if you want to see yourself.',
   'tour.streak.title': 'Your streak',

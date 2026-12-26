@@ -53,7 +53,7 @@ export const messages: Record<keyof typeof en, string> = {
   'tour.skip': 'Tour überspringen',
   'tour.next': 'Weiter',
   'tour.detector.title': 'Das ist der Detektor',
-  'tour.detector.body': 'Sobald dein Browser die Kamera freigibt, achtet er auf deine Hände und löst den Alarm aus, wenn eine deinen Mund erreicht. Während er läuft, werden keine Kameradaten gesendet.',
+  'tour.detector.body': 'Sobald dein Browser die Kamera freigibt, achtet er auf deine Hände und löst den Alarm aus, wenn eine deinen Mund erreicht. Während er läuft, werden keine Kameradaten gesendet. Zum Ausprobieren: Halte kurz eine Fingerspitze an die Lippen.',
   'tour.feed.title': 'Kamerabild bleibt verborgen',
   'tour.feed.body': 'Dein Video bleibt verborgen, damit du dich auf die Arbeit konzentrieren kannst. Die Erkennung läuft trotzdem. Schalte das Bild nur ein, wenn du dich selbst sehen möchtest.',
   'tour.streak.title': 'Deine Serie',

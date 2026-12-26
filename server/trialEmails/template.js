@@ -1,5 +1,6 @@
-// The two trial emails: the reminder sent about a day before the free trial ends,
-// and the follow-up sent a day after it ended. Subject, HTML and plain text.
+// The trial emails: the welcome at signup, a check-in on the third day, the
+// reminder about a day before the free trial ends, and the follow-up a day after it
+// ended. Subject, HTML and plain text.
 //
 // Same look as the other emails (cream page, forest ink, 28px card, pill button),
 // no images. Only approved facts: the list prices, the Lifetime plan when it is
@@ -79,6 +80,48 @@ function layout({ title, heading, bodyLines, button, afterButtonLines = [], appU
     'Igor, maker of Stop Biting',
   ].join('\n');
   return { html, text };
+}
+
+/** Sent right after signing up. Many people sign up on a phone, where nothing is detected: the first line is the computer. */
+export function buildWelcomeEmail({ name, trialEndDate, appUrl }) {
+  const firstName = firstNameOf(name);
+  const date = formatTrialEnd(trialEndDate);
+  const subject = 'Start here: your first alarm takes a minute';
+  const { html, text } = layout({
+    title: subject,
+    heading: firstName === 'there' ? 'Welcome to Stop Biting' : `Welcome, ${firstName}`,
+    bodyLines: [
+      '1. Open Stop Biting on a laptop or desktop with a webcam. A phone cannot sound the alarm.',
+      '2. Start detection and let your browser use the camera.',
+      '3. Touch a fingertip to your lips and hold it there for a second. The alarm should sound.',
+      'Then leave it open while you work. If you switch to another tab, press Minimize so a small window keeps watching.',
+      date ? `Your free trial runs until ${date}. No card is needed.` : 'Your free trial has started. No card is needed.',
+    ],
+    button: { label: 'Open Stop Biting', href: appUrl },
+    afterButtonLines: ['If the alarm does not sound, reply to this email and tell me what you see.'],
+    appUrl,
+  });
+  return { subject, html, text };
+}
+
+export const CHECKIN_SUBJECT = 'Has the alarm caught you yet?';
+
+/** Sent on about the third day, while there is still time to use the trial. */
+export function buildTrialCheckinEmail({ name, trialEndDate, appUrl }) {
+  const date = formatTrialEnd(trialEndDate);
+  const { html, text } = layout({
+    title: CHECKIN_SUBJECT,
+    heading: `Hi ${firstNameOf(name)}, has it caught you yet?`,
+    bodyLines: [
+      'If it has, open History. It shows when the alarms happen, and you can tag what set them off.',
+      'If you have not had the chance, open Stop Biting on a computer with a webcam, start detection, and hold a fingertip to your lips for a second. You will hear what the alarm does.',
+      ...(date ? [`Your trial runs until ${date}, so there is still time for a few normal days at your desk.`] : []),
+    ],
+    button: { label: 'Open Stop Biting', href: appUrl },
+    afterButtonLines: ['Does it go off when it should not, or miss bites? Reply and tell me what you were doing. That helps me fix it.'],
+    appUrl,
+  });
+  return { subject: CHECKIN_SUBJECT, html, text };
 }
 
 /** Sent about a day before the trial ends, to someone who has not chosen a plan. */
