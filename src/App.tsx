@@ -12,10 +12,10 @@ import { BlogPost } from './pages/BlogPost';
 // The signed-in app: the tab bar, the tour, the install guide, the hosts and the lazy pages (Dashboard, Log,
 // Settings, the paywall) with everything only they need, notably recharts for the week chart and the Paddle
 // checkout SDK. Landing-page visitors are the bulk of traffic and never reach any of it, so keep it out of their
-// download. `loadSignedInApp` is also called while a returning visitor's session is being looked up (AppRouter), so
-// the chunk is already on its way when the answer arrives.
+// download. `preloadSignedInApp` is called while a returning visitor's session is being looked up (AppRouter), so
+// the chunk is already on its way when the answer arrives, and the Dashboard's after it.
 const loadSignedInApp = () => import('./SignedInApp');
-const SignedInApp = lazy(loadSignedInApp);
+const { Component: SignedInApp, preload: preloadSignedInApp } = preloadable(loadSignedInApp);
 // Same reason: comparePages.ts is ~94KB of source that only /compare/* and
 // /solutions/* read, and it was riding in the main chunk.
 const ComparePage = lazy(() =>
@@ -40,6 +40,7 @@ import { PrintableTracker } from './pages/PrintableTracker';
 import { useNotifications } from './hooks/useNotifications';
 import { useTheme } from './hooks/useTheme';
 import { useAppStore } from './store/useAppStore';
+import { preloadable } from './utils/preloadable';
 import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 import { useLocaleVersion } from './i18n/hooks';
 import { useT as useCommonT } from './i18n/scopes/common';
@@ -89,7 +90,7 @@ function AppRouter() {
   // A returning visitor (the session marker is set) is probably about to land in the app: fetch its shell next to
   // the session lookup instead of after it. An anonymous visitor never has the marker, so never gets here.
   useEffect(() => {
-    if (accessStatus === 'loading') void loadSignedInApp();
+    if (accessStatus === 'loading') void preloadSignedInApp().then((m) => m.preloadDashboard()).catch(() => {});
   }, [accessStatus]);
 
   // ── Loading ──────────────────────────────────────────────────────────────

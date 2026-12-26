@@ -16,12 +16,12 @@ describe('App.tsx and the signed-in shell', () => {
       expect(appStaticImports.filter(i => i.includes(shell)), shell).toEqual([]);
     }
     expect(appStaticImports.filter(i => i.includes('SignedInApp') && !app.includes("import type { Tab } from './SignedInApp'"))).toEqual([]);
-    expect(app).toMatch(/lazy\(loadSignedInApp\)/);
+    expect(app).toMatch(/preloadable\(loadSignedInApp\)/);
     expect(app).toMatch(/const loadSignedInApp = \(\) => import\('\.\/SignedInApp'\)/);
   });
 
   it('starts loading the shell next to the session lookup for a returning visitor, and only then', () => {
-    expect(app).toMatch(/if \(accessStatus === 'loading'\) void loadSignedInApp\(\);/);
+    expect(app).toMatch(/if \(accessStatus === 'loading'\) void preloadSignedInApp\(\)/);
     // an anonymous visitor has no session marker, so AuthProvider starts them as no_auth and Landing renders at once
     const auth = readFileSync(join(ROOT, 'src/contexts/AuthContext.tsx'), 'utf8');
     expect(auth).toMatch(/localStorage\.getItem\(SESSION_FLAG\) \? 'loading' : 'no_auth'/);

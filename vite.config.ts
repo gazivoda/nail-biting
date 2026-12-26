@@ -5,6 +5,8 @@ import { execFileSync } from 'child_process'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fillTrialTokens } from './shared/plans.js'
 import { createNodeModulesChunks } from './scripts/build/chunks'
+import { precompress } from './scripts/build/precompress'
+import { mediapipeRev } from './shared/mediapipeRev.js'
 
 // Regenerates dist/seo-content.json + dist/llms-full.txt from
 // src/data/blogPosts.ts and src/data/comparePages.ts after every build.
@@ -39,6 +41,18 @@ function fillTrialCopy(): Plugin {
   return {
     name: 'fill-trial-copy',
     transformIndexHtml: { order: 'pre', handler: (html: string) => fillTrialTokens(html) },
+  }
+}
+
+// Brotli copies of the scripts, styles and detector files, served by server/static/precompressed.js.
+function precompressAssets(): Plugin {
+  return {
+    name: 'precompress-assets',
+    apply: 'build',
+    closeBundle() {
+      const { files, raw, compressed } = precompress(path.resolve(__dirname, 'dist'))
+      console.log(`[precompress] ${files} files, ${(raw / 1e6).toFixed(1)} MB to ${(compressed / 1e6).toFixed(1)} MB`)
+    },
   }
 }
 
@@ -77,6 +91,8 @@ export default defineConfig({
   // 3). shared/plans.js reads exactly this expression; with nothing set it stays the default.
   define: {
     'process.env.TRIAL_DAYS': JSON.stringify(process.env.TRIAL_DAYS ?? ''),
+    // The address of the detector's files carries their hash on the web (src/hooks/detectorAssets.ts).
+    __DETECTOR_REV__: JSON.stringify(isWeb ? mediapipeRev(path.resolve(__dirname, 'public')) : ''),
   },
 
   server: {
@@ -240,6 +256,6 @@ export default defineConfig({
         ],
       },
     })] : []),
-    ...(isWeb ? [manifestOutOfPrecache()] : []),
+    ...(isWeb ? [manifestOutOfPrecache(), precompressAssets()] : []),
   ],
 })

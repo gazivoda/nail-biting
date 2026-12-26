@@ -9,6 +9,7 @@ import { BillingHost } from './components/billing/BillingHost';
 import { BackgroundHost } from './background/BackgroundHost';
 import { MilestoneHost } from './insights/ui/MilestoneHost';
 import { LocaleHost } from './i18n/LocaleHost';
+import { preloadable } from './utils/preloadable';
 
 // The signed-in app and everything only it needs: the tab bar, the tour, the install guide, the hosts below, and the
 // lazy pages. App.tsx imports this file lazily, so a visitor who is not signed in (the bulk of traffic: the home
@@ -20,7 +21,10 @@ import { LocaleHost } from './i18n/LocaleHost';
 
 // Dashboard, Log, Settings and the paywall are lazy so that recharts and the Paddle checkout SDK stay out of the
 // download of anyone who is merely loading the app. This file was already their only importer.
-const Dashboard = lazy(() => import('./pages/Dashboard').then(m => ({ default: m.Dashboard })));
+// The Dashboard is the first thing drawn, so App.tsx fetches it (preloadDashboard) while the session is being looked up.
+const { Component: Dashboard, preload: preloadDashboard } = preloadable(() => import('./pages/Dashboard').then(m => ({ default: m.Dashboard })));
+// eslint-disable-next-line react-refresh/only-export-components -- App.tsx reaches it through this lazy chunk
+export { preloadDashboard };
 const Log = lazy(() => import('./pages/Log').then(m => ({ default: m.Log })));
 const Settings = lazy(() => import('./pages/Settings').then(m => ({ default: m.Settings })));
 const PaywallPage = lazy(() =>

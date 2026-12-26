@@ -7,6 +7,7 @@ import {
 import type { DetectionSensitivity, AlertSound } from '../types';
 import type { Behavior } from '../storage/eventModel';
 import { createBiteDetector } from './biteDetector';
+import { fetchModel, modelOptions, withRev } from './detectorAssets';
 import { detectHandsWithSides } from '../detection/handedness';
 import { isFeatureOn } from '../features/flags';
 import { getAppTicker } from '../background/appTicker';
@@ -46,14 +47,20 @@ export async function getModels() {
 
   modelInitPromise = (async () => {
     try {
+      // Both models start downloading now, next to the WebAssembly runtime, not each one after the step before it.
+      const handUrl = withRev(assetUrl('mediapipe-models/hand_landmarker.task'));
+      const faceUrl = withRev(assetUrl('mediapipe-models/face_landmarker.task'));
+      const handBytes = fetchModel(handUrl);
+      const faceBytes = fetchModel(faceUrl);
+
       const vision = await FilesetResolver.forVisionTasks(
         assetUrl('mediapipe-wasm')
       );
+      vision.wasmLoaderPath = withRev(String(vision.wasmLoaderPath));
+      vision.wasmBinaryPath = withRev(String(vision.wasmBinaryPath));
 
       const hand = await HandLandmarker.createFromOptions(vision, {
-        baseOptions: {
-          modelAssetPath: assetUrl('mediapipe-models/hand_landmarker.task'),
-        },
+        baseOptions: modelOptions(await handBytes, handUrl),
         runningMode: 'VIDEO',
         numHands: 1,
         minHandDetectionConfidence: 0.5,
@@ -62,9 +69,7 @@ export async function getModels() {
       });
 
       const face = await FaceLandmarker.createFromOptions(vision, {
-        baseOptions: {
-          modelAssetPath: assetUrl('mediapipe-models/face_landmarker.task'),
-        },
+        baseOptions: modelOptions(await faceBytes, faceUrl),
         runningMode: 'VIDEO',
         numFaces: 1,
         minFaceDetectionConfidence: 0.5,

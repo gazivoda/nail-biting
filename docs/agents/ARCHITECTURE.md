@@ -833,6 +833,13 @@ modules only it uses go to `charts`, the Paddle SDK to `paddle`, MediaPipe to `m
 lucide-react is left to Rollup (a barrel: each icon lands in the chunk that draws it). The signed-in shell (`src/SignedInApp.tsx`: tab
 bar, tour, install guide, the hosts, and the lazy Dashboard, Log, Settings and paywall) is a lazy chunk behind the same `Suspense` and
 `AppLoading` screen; a returning visitor (`sb_has_session`) starts it next to the `/api/user/me` lookup, an anonymous visitor never does.
+**What the server sends (2026-12-26).** The web build writes a brotli copy (`.br`) of every script, stylesheet and detector file
+(`scripts/build/precompress.ts`) and `server/static/precompressed.js` serves it; anything else still goes through `compression`. The
+detector's files carry a hash in their address on the web (`?v=`, `shared/mediapipeRev.js`, `src/hooks/detectorAssets.ts`) and are kept for a
+year only when that hash is the server's own, so a mixed old/new deploy cannot pin the wrong bytes. `getModels` downloads both models at
+once. `src/utils/preloadable.tsx` draws the signed-in shell and the Dashboard without the loading screen when they were fetched during the
+session lookup. Lab, 40 Mbps / 60 ms, medians of 3, returning visit: Dashboard 510 to 220 ms, first detection step 1602 to 875 ms; first
+visit: detection 4658 to 4047 ms. Home page LCP (phone, throttled in Chrome, no gtag) 2931 to 2797 ms.
 **A browser that has visited keeps the old bundle until the worker updates** (lessons.md): unregister the worker or use
 a fresh headless Chrome profile before judging a UI change.
 **WS6 (flag `phone_companion`).** The phone view is not a URL: it is `/` on a phone (or a computer that lists no

@@ -26,6 +26,9 @@ import { postPreloadTag } from './server/marketing/postPreload.js';   // the pre
 import { createLifetimeCopy } from './server/marketing/lifetimeCopy.js';   // the Lifetime plan in the words crawlers read (flag lifetime_plan)
 import { anyRuleActive, fillCopyTokens, flagAware, flagAwareDeep } from './shared/flagCopy.js';   // WS11b: copy that follows the feature flags
 import { TRIAL_HYPHEN, TRIAL_MS, describeDays, lifetimePriceUsd, referralCreditDays } from './shared/plans.js';   // WS9: the one trial length (TRIAL_DAYS), the Lifetime list price
+import { precompressed } from './server/static/precompressed.js';   // the build's .br copies of scripts, styles and detector files
+import { FOREVER, detectorCacheControl } from './server/static/detectorCache.js';
+import { DETECTOR_DIRS, mediapipeRev } from './shared/mediapipeRev.js';
 import { heroShotPreloadTag } from './shared/heroShot.js';   // the home hero screenshot's preload: one constant with the <img> in Landing.tsx
 import { AUTHOR_DISCLOSURE, formatPostDate } from './shared/postHeader.js';   // the blog article header's date and author line: the same two BlogPost.tsx's header renders
 import {
@@ -789,6 +792,21 @@ if (!existsSync(distPath)) {
   // Log clearly — Dockerfile guarantees dist/ exists, so this means a build failure.
   console.error('WARNING: dist/ not found — frontend was not built. Static files will not be served.');
 } else {
+  // Files the build has already compressed, ahead of the handlers that would compress them per request.
+  // The detector's files may be kept for a year under the address that carries their hash (shared/mediapipeRev.js).
+  const DETECTOR_REV = mediapipeRev(distPath);
+  app.use(precompressed(distPath, {
+    dirs: ['assets', ...DETECTOR_DIRS],
+    cacheControl: req => (req.path.startsWith('/assets/') ? FOREVER : detectorCacheControl(req.query, DETECTOR_REV)),
+  }));
+  for (const dir of DETECTOR_DIRS) {
+    app.use(`/${dir}`, express.static(join(distPath, dir), {
+      redirect: false,
+      cacheControl: false,
+      setHeaders: res => res.setHeader('Cache-Control', detectorCacheControl(res.req.query, DETECTOR_REV)),
+    }));
+  }
+
   // H-8: Serve hashed assets (JS/CSS chunks) with long-lived immutable cache.
   // Vite generates content-hashed filenames (e.g. index-CedykY1_.js) so stale
   // cache is impossible — the filename changes with every build.
@@ -2215,7 +2233,15 @@ if (!existsSync(distPath)) {
   // any address that does not exist.
   app.get('/i18n/{*rest}', (_req, res) => sendHtml(res, NOT_FOUND_HTML, 404));
 
-  app.use(express.static(distPath, { redirect: false }));
+  // The pictures of the pages and the logos: a returning visitor's browser uses its copy for a day without asking, and for
+  // a week more while it fetches a new one in the background. Everything else here is still checked on every use.
+  const PICTURES = /^\/(?:shots\/|icons\/|logo[a-z-]*\.svg$|favicon\.(?:ico|svg)$)/;
+  app.use(express.static(distPath, {
+    redirect: false,
+    setHeaders: res => {
+      if (PICTURES.test(res.req.path)) res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    },
+  }));
 
   // Core app pages — each needs its own canonical and meta so they can be indexed separately
   app.get('/about', (_req, res) => {
