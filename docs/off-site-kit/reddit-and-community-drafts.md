@@ -182,7 +182,7 @@ First comment (post it immediately as the author):
 
 > I bit my nails for about 20 years, mostly without noticing. I built this to put an interrupt in that gap: it watches through the webcam and plays an alarm when a hand moves toward the mouth.
 >
-> Technical notes: hand and face landmarks are computed in the browser with MediaPipe running in WebAssembly, on-device. No camera data is sent while it runs; you can verify in the network tab. It is a web app/PWA.
+> Technical notes: hand and face landmarks are computed in the browser with MediaPipe running in WebAssembly, on-device. No camera data is sent while it runs; you can check that in the network tab. You will see Google Analytics there, because the site uses it for page and button counts. There is a 60-second demo on the homepage that needs no account; the full app needs a Google sign-in. It is a web app/PWA.
 >
 > Limits, stated plainly: it needs a laptop or desktop with a webcam, so it does nothing away from a computer. It is not a medical treatment. After a 7-day free trial (no card) it is $2.99/mo, $29/yr or $99 once.
 >

@@ -2,7 +2,7 @@ import express from 'express';
 import compression from 'compression';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import cookieParser from 'cookie-parser';
 import { OAuth2Client } from 'google-auth-library';
 import jwt from 'jsonwebtoken';
@@ -15,6 +15,7 @@ import { sendWelcomeEmail, sendAdminNotification, sendEmail, ADMIN_EMAIL } from 
 import { startTrialEmailsJob } from './server/jobs/trialEmails.js';
 import { registerRoutes } from './server/routes/index.js';
 import { createGoogleLinker } from './server/auth/googleLink.js';
+import { clientIp } from './server/auth/session.js';
 import {
   gatedFooterLinks, gatedLinksArticleHtml, gatedLinksMarkerTag,
   gatedLlmsFullText, gatedLlmsTxtLines, gatedNavLinks, gatedSitemapEntries, isClosedGatedFile, isGateOpen, jsonForScript,
@@ -212,10 +213,15 @@ app.use((req, res, next) => {
   express.json({ limit: '10kb' })(req, res, next);
 });
 
-// H-3: Rate limiting
+// H-3: Rate limiting, one bucket per visitor. The default key is `req.ip`, which behind the reverse proxy is the
+// proxy: every visitor shared 100 requests per 15 minutes, and a page view makes two, so about 50 page views were
+// enough to lock everyone out of signing in. `clientIp` reads the address the proxy saw.
+const perVisitor = req => ipKeyGenerator(clientIp(req));
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,  // 15 minutes
-  max: 100,
+  max: 300,                  // several people can share one address (an office, a phone network)
+  keyGenerator: perVisitor,
+  validate: false,           // clientIp handles X-Forwarded-For itself, so the library's `trust proxy` check does not apply
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests, please try again later.' },
@@ -223,6 +229,8 @@ const apiLimiter = rateLimit({
 const authLimiter = rateLimit({
   windowMs: 60 * 1000,  // 1 minute
   max: 10,
+  keyGenerator: perVisitor,
+  validate: false,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many auth requests, please slow down.' },

@@ -39,6 +39,38 @@
         });
       })();
     </script>
+    <!-- The page and its files can come from two different versions for about a minute while an update goes live: the
+         old and the new server both answer, and each has only its own /assets files. The app's script is then a 404
+         and the page stayed blank. So when a script or stylesheet of ours fails: show the text the server already put
+         in the page (it is only hidden by html.js, see SSR_ARTICLE_HEAD in server.js) and reload after a pause, up to
+         six times. The same goes for a part of the app that loads later (`vite:preloadError`: a tab left open across an
+         update asks for files that are gone). A minute without a failure clears the count: not the load event, because
+         a later part can fail after it, over and over. Without sessionStorage there is no count, so no reload.
+         Tests: scripts/assetRetry.test.mjs. -->
+    <script>
+      (function () {
+        var KEY = 'sb_asset_retry', failed = false;
+        function recover() {
+          if (failed || navigator.onLine === false) return;
+          failed = true;
+          document.documentElement.classList.remove('js');
+          try {
+            var n = Number(sessionStorage.getItem(KEY)) || 0;
+            if (n >= 6) return;
+            sessionStorage.setItem(KEY, String(n + 1));
+            setTimeout(function () { location.reload(); }, Math.min(1000 * Math.pow(2, n), 10000));
+          } catch (err) {}
+        }
+        window.addEventListener('error', function (e) {
+          var el = e.target, url = el && (el.tagName === 'SCRIPT' ? el.src : el.rel === 'stylesheet' ? el.href : '');
+          if (url && url.indexOf(location.origin + '/assets/') === 0) recover();
+        }, true);
+        window.addEventListener('vite:preloadError', recover);
+        setTimeout(function () {
+          if (!failed) try { sessionStorage.removeItem(KEY); } catch (err) {}
+        }, 60000);
+      })();
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/icon-192x192.png" type="image/png" />

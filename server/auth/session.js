@@ -58,7 +58,8 @@ export function isPrivateAddress(address) {
  *
  * server.js does not set `trust proxy`, so `req.ip` is the address of whatever is
  * directly in front of the app: behind a reverse proxy (Coolify/Traefik) that is
- * the proxy, and every visitor would share one bucket. The proxy appends the
+ * the proxy, and every visitor would share one bucket (server.js's own `/api/`
+ * limits did until 2026-12-26; they use this function now). The proxy appends the
  * address it saw to X-Forwarded-For, so the LAST entry is the one to trust
  * (earlier entries are client-supplied). That header is honoured ONLY when the TCP
  * peer is itself on a private network, i.e. a proxy in front of us; a request that

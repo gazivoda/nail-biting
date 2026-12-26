@@ -370,7 +370,7 @@ tomorrow" (08:00, `TOMORROW_RESUME_HOUR` in `src/desktop/trayModel.ts`) and the 
 
 ### Defects and warts found in existing code (not fixed here)
 
-- **No `trust proxy`** (`server/auth/session.js:59` says so). Behind Coolify's proxy the global rate limits (`/api/` 100 per 15
+- **No `trust proxy`** (fixed 2026-12-26 by keying the global limits on `clientIp`; the rest of this entry is history). Behind Coolify's proxy the global rate limits (`/api/` 100 per 15
   minutes, `/api/auth/` 10 per minute) may be one bucket for every visitor. Not verified in production. WS8, WS10 and WS11b built around it (their own routes sit outside `/api/` or read the
   proxy's header); one line, `app.set('trust proxy', 1)`, once you know the proxy chain, would fix it globally.
 - **`email.js` treats a failed Resend send as success** (Resend returns `{ error }` and does not throw). The welcome email, the admin

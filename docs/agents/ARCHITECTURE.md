@@ -1029,8 +1029,9 @@ checks `electron/` (`tsc -b` does not).
   should go on a day or two after the deploy).
 - **(WS8) Apple posts back from `appleid.apple.com`, so the request carries a foreign `Origin`**, which the `/api/` CORS check
   turns into a 500. Its callback is `POST /auth/apple/callback`, outside `/api/`, then a 303 to `GET /api/auth/apple/finish`.
-- **(WS8, WS10) `server.js` sets no `trust proxy`.** Behind Coolify's proxy the global limits (`/api/` 100 per 15 minutes) may be
-  one bucket for every visitor. New public routes either sit outside `/api/` with their own limiter (`/auth/providers`,
+- **(WS8, WS10) `server.js` sets no `trust proxy`.** `req.ip` is therefore the proxy. Since
+  2026-12-26 the global limits (`/api/` 300 per 15 minutes, `/api/auth/` 10 per minute) are keyed by `clientIp`, one bucket
+  per visitor. New public routes either sit outside `/api/` with their own limiter (`/auth/providers`,
   `/share/...`) or read the proxy's `X-Forwarded-For` entry only from a private-network peer (`server/auth/session.js`).
 - **(WS7a) The page's CSP is `worker-src 'self'`**: a blob worker works under Vite's dev server and is refused in production.
   Workers must be same-origin files (`new Worker(new URL('./x.ts', import.meta.url), { type: 'module' })`), and anything about
