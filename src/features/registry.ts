@@ -176,6 +176,41 @@ export const FEATURES = {
     description: 'Brazilian Portuguese app and core pages.',
     before: 'Native review of the machine translation.',
   },
+  locale_zh_cn: {
+    owner: 'WS12',
+    description: 'Simplified Chinese app and core pages.',
+    before: 'Native review of the machine translation.',
+  },
+  locale_hi: {
+    owner: 'WS12',
+    description: 'Hindi app and core pages.',
+    before: 'Native review of the machine translation.',
+  },
+  locale_ar: {
+    owner: 'WS12',
+    description: 'Arabic app and core pages (right to left).',
+    before: 'Native review of the machine translation.',
+  },
+  locale_fr: {
+    owner: 'WS12',
+    description: 'French app and core pages.',
+    before: 'Native review of the machine translation.',
+  },
+  locale_bn: {
+    owner: 'WS12',
+    description: 'Bengali app and core pages.',
+    before: 'Native review of the machine translation.',
+  },
+  locale_id: {
+    owner: 'WS12',
+    description: 'Indonesian app and core pages.',
+    before: 'Native review of the machine translation.',
+  },
+  locale_ur: {
+    owner: 'WS12',
+    description: 'Urdu app and core pages (right to left).',
+    before: 'Native review of the machine translation.',
+  },
 
   // ── WS14 in-app analytics (the analytics-fix swarm; no plan section, see docs/agents/legal/in-app-analytics-privacy.md) ──
   app_analytics: {

@@ -32,7 +32,7 @@ export function LifetimeCard({ featured = false, className = '' }: { featured?: 
   return (
     <div className={`sg-plate flex flex-col p-7 sm:p-8${featured ? ' relative' : ''}${className ? ` ${className}` : ''}`}>
       {featured && (
-        <p className="absolute -top-3.5 left-7 rounded-full bg-[color:var(--sg-signal)] px-3 py-1 text-[0.8125rem] font-bold text-[color:var(--sg-deep)]">
+        <p className="absolute -top-3.5 start-7 rounded-full bg-[color:var(--sg-signal)] px-3 py-1 text-[0.8125rem] font-bold text-[color:var(--sg-deep)]">
           {t('lifetime.badge')}
         </p>
       )}

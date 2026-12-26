@@ -82,7 +82,7 @@ function BiteInsights({ incidents: shown }: { incidents?: Incident[] }) {
       {trigger && (
         <div className="flex justify-between gap-4">
           <span className="text-stone-600 dark:text-stone-300">{t('summary.topTrigger')}</span>
-          <span className="text-right font-semibold text-stone-700 dark:text-stone-200">
+          <span className="text-end font-semibold text-stone-700 dark:text-stone-200">
             {triggerLabel} <span className="font-normal text-stone-500 dark:text-stone-400">{t('summary.tagged', { count: trigger.count, total: trigger.of })}</span>
           </span>
         </div>
@@ -90,7 +90,7 @@ function BiteInsights({ incidents: shown }: { incidents?: Incident[] }) {
       {peak && (
         <div className="flex justify-between gap-4">
           <span className="text-stone-600 dark:text-stone-300">{t('summary.mostBites')}</span>
-          <span className="text-right font-semibold text-stone-700 dark:text-stone-200">{hourRange(peak.hour)}</span>
+          <span className="text-end font-semibold text-stone-700 dark:text-stone-200">{hourRange(peak.hour)}</span>
         </div>
       )}
     </div>
@@ -231,7 +231,7 @@ export function UndoBar({ time, onUndo }: { time: string; onUndo: () => void }) 
   const t = useT();
   const tc = useCommonT();
   return (
-    <div className="-mt-3 mb-5 flex items-center justify-between gap-3 rounded-full border border-stone-200 bg-white py-1 pl-5 pr-3 text-sm dark:border-ink-400 dark:bg-ink-50">
+    <div className="-mt-3 mb-5 flex items-center justify-between gap-3 rounded-full border border-stone-200 bg-white py-1 ps-5 pe-3 text-sm dark:border-ink-400 dark:bg-ink-50">
       <span className="text-stone-700 dark:text-stone-200">{t('undo.deleted', { time })}</span>
       <button
         type="button"
@@ -344,7 +344,7 @@ export function Log({ onGoToWatch }: { onGoToWatch?: () => void }) {
           on narrow viewports. */}
       {incidents.length === 0 ? (
       <div className="bite sg-dark relative max-w-2xl overflow-hidden rounded-[2rem] border border-transparent bg-deep p-7 text-white sm:p-10 dark:border-ink-400">
-        <Rings className="-bottom-24 -left-24 h-72 w-72 sm:h-96 sm:w-96" />
+        <Rings className="-bottom-24 -start-24 h-72 w-72 sm:h-96 sm:w-96" />
         <div className="relative flex flex-col items-start">
           <h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.045em] sm:text-5xl">{t('empty.title')}</h2>
           <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-white/80">
@@ -413,7 +413,7 @@ export function Log({ onGoToWatch }: { onGoToWatch?: () => void }) {
                             {inc.tag === 'auto-detected' && bite && <Check size={12} aria-hidden="true" />}
                             {tagLabel}
                           </span>
-                          <div className="ml-auto flex items-center gap-1">
+                          <div className="ms-auto flex items-center gap-1">
                             {isPendingAlarm(inc) && (
                               <button
                                 onClick={() => confirmIncident(inc.id)}

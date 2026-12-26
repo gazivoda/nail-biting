@@ -180,8 +180,8 @@ export function PaywallPage({ onBack }: Props) {
         )}
 
         <div className="sg-hero sg-dark bite relative mb-10 flex w-full max-w-4xl flex-col items-start overflow-hidden p-7 sm:p-10 lg:p-14">
-        <Rings className="-bottom-72 -right-60 h-[40rem] w-[40rem]" />
-        <h1 className="sg-h1-md relative mb-5 max-w-[14ch] pr-6">
+        <Rings className="-bottom-72 -end-60 h-[40rem] w-[40rem]" />
+        <h1 className="sg-h1-md relative mb-5 max-w-[14ch] pe-6">
           {t.rich(onBack ? 'paywall.title.choose' : 'paywall.title.keep', {}, { hl: c => <span className="sg-hl">{c}</span> })}
         </h1>
         <p className="sg-lede relative max-w-md">
@@ -207,7 +207,7 @@ export function PaywallPage({ onBack }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
           {/* Yearly first at every width, as on /pricing. */}
           <div className="sg-dark relative flex flex-col rounded-2xl bg-deep p-7 text-white dark:bg-deep-2 sm:p-9">
-            <p className="absolute -top-3.5 left-7 rounded-full bg-lime-300 px-3 py-1 text-[0.8125rem] font-bold text-deep">
+            <p className="absolute -top-3.5 start-7 rounded-full bg-lime-300 px-3 py-1 text-[0.8125rem] font-bold text-deep">
               {localized ? t('paywall.badge.localized') : t('paywall.badge.save')}
             </p>
             <div className="mb-4">

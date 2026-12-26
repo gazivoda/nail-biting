@@ -7,6 +7,8 @@
 //     /            /how-it-works   /pricing   /about          English (unchanged)
 //     /es          /es/how-it-works  /es/pricing  /es/about    Spanish
 //     /de ...      /pt-br ...                                  German, Brazilian Portuguese
+//     /zh-cn ...   /hi ...   /ar ...   /fr ...                 Simplified Chinese, Hindi, Arabic, French
+//     /bn ...      /id ...   /ur ...                           Bengali, Indonesian, Urdu
 //
 // Why English slugs: one table, an alternate address that is computed (never looked up), nothing to 404
 // when somebody guesses the English slug, and the page a person lands on is identified by the same word in
@@ -17,10 +19,10 @@
 // Blog posts, comparison and solution pages, tools and the legal pages are English only and have no
 // localized address, so they never get hreflang alternates and the language switcher is not drawn on them.
 
-import type { Locale } from '../core.ts';
+import type { Locale, LocaleInfo } from '../core.ts';
 
 export type SiteLocale = Exclude<Locale, 'en'>;
-export const SITE_LOCALES: readonly SiteLocale[] = ['es', 'de', 'pt-BR'];
+export const SITE_LOCALES: readonly SiteLocale[] = ['es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur'];
 
 export const SITE_PAGES = ['home', 'how', 'pricing', 'about'] as const;
 export type SitePage = (typeof SITE_PAGES)[number];
@@ -41,22 +43,39 @@ export const ENGLISH_PATHS: Readonly<Record<SitePage, string>> = {
 };
 
 /** The first path segment of a locale. Lower case: see the header. */
-export const URL_PREFIX: Readonly<Record<SiteLocale, string>> = { es: 'es', de: 'de', 'pt-BR': 'pt-br' };
+export const URL_PREFIX: Readonly<Record<SiteLocale, string>> = {
+  es: 'es', de: 'de', 'pt-BR': 'pt-br',
+  'zh-CN': 'zh-cn', hi: 'hi', ar: 'ar', fr: 'fr', bn: 'bn', id: 'id', ur: 'ur',
+};
 
 /** The value of hreflang and of <html lang>. */
-export const HREFLANG: Readonly<Record<Locale, string>> = { en: 'en', es: 'es', de: 'de', 'pt-BR': 'pt-BR' };
+export const HREFLANG: Readonly<Record<Locale, string>> = {
+  en: 'en', es: 'es', de: 'de', 'pt-BR': 'pt-BR',
+  'zh-CN': 'zh-CN', hi: 'hi', ar: 'ar', fr: 'fr', bn: 'bn', id: 'id', ur: 'ur',
+};
 
 /**
  * og:locale. Spanish is written for a general (Latin American leaning: "computadora") audience, so es_LA, the
  * code Facebook and LinkedIn list for "Spanish"; es_ES would claim Spain. German de_DE, Portuguese pt_BR.
+ * Arabic is written in the standard language, so ar_AR, the same list's region-free code.
  */
-export const OG_LOCALE: Readonly<Record<Locale, string>> = { en: 'en_US', es: 'es_LA', de: 'de_DE', 'pt-BR': 'pt_BR' };
+export const OG_LOCALE: Readonly<Record<Locale, string>> = {
+  en: 'en_US', es: 'es_LA', de: 'de_DE', 'pt-BR': 'pt_BR',
+  'zh-CN': 'zh_CN', hi: 'hi_IN', ar: 'ar_AR', fr: 'fr_FR', bn: 'bn_IN', id: 'id_ID', ur: 'ur_PK',
+};
 
 /** The feature flag that lets a locale's pages exist. */
-export const SITE_FLAG: Readonly<Record<SiteLocale, 'locale_es' | 'locale_de' | 'locale_pt_br'>> = {
+export const SITE_FLAG: Readonly<Record<SiteLocale, NonNullable<LocaleInfo['flag']>>> = {
   es: 'locale_es',
   de: 'locale_de',
   'pt-BR': 'locale_pt_br',
+  'zh-CN': 'locale_zh_cn',
+  hi: 'locale_hi',
+  ar: 'locale_ar',
+  fr: 'locale_fr',
+  bn: 'locale_bn',
+  id: 'locale_id',
+  ur: 'locale_ur',
 };
 
 export const ORIGIN = 'https://stopbiting.today';
@@ -90,14 +109,16 @@ export function parseSitePath(pathname: string): { locale: Locale; page: SitePag
   return BY_PATH.get(path) ?? null;
 }
 
+const PREFIX_PATTERN = new RegExp(`^/(${SITE_LOCALES.map(l => URL_PREFIX[l]).join('|')})(?:/|$)`);
+
 /** Whether an address belongs to the localized part of the site (a language prefix), whether or not the page exists. */
 export function hasLocalePrefix(pathname: string): boolean {
-  return /^\/(?:es|de|pt-br)(?:\/|$)/.test(pathname);
+  return PREFIX_PATTERN.test(pathname);
 }
 
 /** The locale named by the prefix of an address (`/pt-br/about` -> 'pt-BR'), or null. */
 export function localeOfPrefix(pathname: string): SiteLocale | null {
-  const m = /^\/(es|de|pt-br)(?:\/|$)/.exec(pathname);
+  const m = PREFIX_PATTERN.exec(pathname);
   if (!m) return null;
   return SITE_LOCALES.find(l => URL_PREFIX[l] === m[1]) ?? null;
 }

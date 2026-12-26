@@ -93,9 +93,9 @@ export function HowItWorks() {
 
           <section aria-labelledby="steps-heading" className="lg:col-span-7 lg:col-start-6">
             <h2 id="steps-heading" className="sg-h3">{t('steps.heading')}</h2>
-            <ol className="mt-4 list-decimal space-y-5 border-t border-[color:var(--sg-rule)] pt-5 pl-5 marker:font-extrabold marker:text-[color:var(--sg-ink)]">
+            <ol className="mt-4 list-decimal space-y-5 border-t border-[color:var(--sg-rule)] pt-5 ps-5 marker:font-extrabold marker:text-[color:var(--sg-ink)]">
               {STEPS.map(n => (
-                <li key={n} className="pl-2">
+                <li key={n} className="ps-2">
                   <p className="font-bold">{t(`step.${n}.title`)}</p>
                   <p className="sg-body mt-1">{t(`step.${n}.body`)}</p>
                 </li>

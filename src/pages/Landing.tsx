@@ -145,7 +145,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
         <section aria-label={t('hero.aria')} className="pt-20 pb-16 lg:pt-24 lg:pb-24">
           <div className="sg-container">
           <div className="sg-hero sg-dark bite relative grid items-start gap-12 overflow-hidden p-6 pb-10 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-14">
-            <Rings className="-bottom-72 -left-72 h-[44rem] w-[44rem]" />
+            <Rings className="-bottom-72 -start-72 h-[44rem] w-[44rem]" />
             <div className="relative lg:col-span-6 lg:pt-4">
               {authError && (
                 <div role="alert" className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-[color:var(--sg-rule)] bg-white/10 px-4 py-3">
@@ -213,8 +213,8 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 // ever referenced above, so a page view fetches no chunk, no
                 // WebAssembly and no MediaPipe model.
                 <figure className="relative w-full">
-                  <span className="sg-sticker sg-sticker-lime -left-3 -top-4 sm:-left-5">{t('hero.sticker.trial')}</span>
-                  <span className="sg-sticker sg-sticker-white bottom-10 -right-2 max-w-[13rem] !whitespace-normal !rounded-3xl text-center leading-tight max-sm:hidden sm:-right-4">{t('hero.sticker.privacy')}</span>
+                  <span className="sg-sticker sg-sticker-lime -start-3 -top-4 sm:-start-5">{t('hero.sticker.trial')}</span>
+                  <span className="sg-sticker sg-sticker-white bottom-10 -end-2 max-w-[13rem] !whitespace-normal !rounded-3xl text-center leading-tight max-sm:hidden sm:-end-4">{t('hero.sticker.privacy')}</span>
                   {/* src, srcSet and sizes come from shared/heroShot.js: server.js preloads the same candidates from the HTML. */}
                   <img
                     src={HERO_SHOT.src}
@@ -324,7 +324,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
               </p>
             </div>
             <figure className="relative mx-auto w-full max-w-[16rem] sm:max-w-[20rem] lg:col-span-4 lg:col-start-8">
-              <span className="sg-sticker sg-sticker-ember -left-6 top-28 max-sm:hidden sm:-left-14">{t('history.sticker')}</span>
+              <span className="sg-sticker sg-sticker-ember -start-6 top-28 max-sm:hidden sm:-start-14">{t('history.sticker')}</span>
               <img
                 src="/shots/app-history-390.webp"
                 width={390}
@@ -363,7 +363,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                   biteDetector (fingertip distance, three sensitivity levels),
                   Settings (sound, volume, flash), the store (local history). */}
               <h3 className="sg-h3 mt-8">{t('how.before')}</h3>
-              <ul className="sg-body mt-3 list-disc space-y-2 pl-5 marker:text-[color:var(--sg-ink-2)]">
+              <ul className="sg-body mt-3 list-disc space-y-2 ps-5 marker:text-[color:var(--sg-ink-2)]">
                 <li>{t('how.b1')}</li>
                 <li>{t('how.b2')}</li>
                 <li>{t('how.b3')}</li>
@@ -432,7 +432,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
         <section id="privacy" aria-labelledby="privacy-heading" className="pb-20 lg:pb-28">
           <div className="sg-container">
             <div className="sg-hero sg-dark bite relative overflow-hidden">
-              <Rings className="-bottom-80 -right-40 h-[42rem] w-[42rem]" />
+              <Rings className="-bottom-80 -end-40 h-[42rem] w-[42rem]" />
               <div className="flex flex-col items-start gap-6 p-6 sm:p-10 lg:p-14">
                 <span className="sg-sign sg-sign-e"><ShieldCheck size={28} aria-hidden="true" /></span>
                 <h2 id="privacy-heading" className="sg-h2 max-w-[20ch]">{t.rich('privacy.heading', undefined, { hl: chunks => <span className="sg-hl">{chunks}</span> })}</h2>
@@ -560,7 +560,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
         <section aria-label={c('cta.aria')} className="sg-band pb-10 lg:pb-14">
           <div className="sg-container">
           <div className="sg-hero sg-dark bite relative flex flex-col items-start gap-8 overflow-hidden p-8 py-14 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-16">
-            <Rings className="-left-64 -top-64 h-[40rem] w-[40rem]" />
+            <Rings className="-start-64 -top-64 h-[40rem] w-[40rem]" />
             <div className="relative">
               {/* Display size, like the hero's h1: the page's one full-bleed field
                   is its closing peak, not one more section heading. */}

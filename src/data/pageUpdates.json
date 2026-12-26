@@ -202,5 +202,117 @@
   "/pt-br/about": {
     "lastmod": "2026-12-26",
     "fingerprint": "c4881bcf94f9e280"
+  },
+  "/zh-cn": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "72c2a7122733134e"
+  },
+  "/zh-cn/how-it-works": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "d5d04a162ce8f98b"
+  },
+  "/zh-cn/pricing": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "e8df32da2c41c8f8"
+  },
+  "/zh-cn/about": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "7912e8e881dbbe89"
+  },
+  "/hi": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "d93d791ed40f4dd1"
+  },
+  "/hi/how-it-works": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "eaba5234f8b5ec79"
+  },
+  "/hi/pricing": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "aeb65c8809a276f7"
+  },
+  "/hi/about": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "e6e2d93b0e6d5992"
+  },
+  "/ar": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "9a76019ba43bd20e"
+  },
+  "/ar/how-it-works": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "49da5259ff00b85f"
+  },
+  "/ar/pricing": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "83ebcc7b325dfbdb"
+  },
+  "/ar/about": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "316660aaf5ee0ac5"
+  },
+  "/fr": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "ff9e274984a18440"
+  },
+  "/fr/how-it-works": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "feda41613effee82"
+  },
+  "/fr/pricing": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "c80a69b508c8f25d"
+  },
+  "/fr/about": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "ceee85c7336b5a7d"
+  },
+  "/bn": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "eb4fce17f501dbc4"
+  },
+  "/bn/how-it-works": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "6e9252bb40fb03f2"
+  },
+  "/bn/pricing": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "f537b9e0dcb9aa74"
+  },
+  "/bn/about": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "41de4cdea6b655fa"
+  },
+  "/id": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "eed9b4903e08198e"
+  },
+  "/id/how-it-works": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "7461f4eee05ac82a"
+  },
+  "/id/pricing": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "275640a8edf02e24"
+  },
+  "/id/about": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "b82b705b2b030bba"
+  },
+  "/ur": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "1aa89fd69cb03333"
+  },
+  "/ur/how-it-works": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "650426cba281afc8"
+  },
+  "/ur/pricing": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "21fe03ff6741d335"
+  },
+  "/ur/about": {
+    "lastmod": "2026-12-26",
+    "fingerprint": "fb36c9f5d017e8e1"
   }
 }

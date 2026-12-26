@@ -101,7 +101,7 @@ export function CameraNoticeCard({ explain, platform, busy, primaryRef, onPrimar
   const settingsPath = platform === 'win32' ? t('camera.path.win') : t('camera.path.mac');
 
   return (
-    <div className="app-type fixed bottom-4 left-1/2 z-50 w-full max-w-sm -translate-x-1/2 px-4 sm:left-auto sm:right-2 sm:translate-x-0">
+    <div className="app-type fixed bottom-4 left-1/2 z-50 w-full max-w-sm -translate-x-1/2 px-4 sm:start-auto sm:end-2 sm:translate-x-0">
       <div
         role="dialog"
         aria-labelledby="desktop-camera-title"

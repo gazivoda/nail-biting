@@ -12,27 +12,63 @@ import { SITE_SCOPES, META_SCOPES, type SiteScopeName, type MetaScopeName } from
 import { catalog as esSite } from '../locales/es/site';
 import { catalog as deSite } from '../locales/de/site';
 import { catalog as ptSite } from '../locales/pt-BR/site';
+import { catalog as zhCNSite } from '../locales/zh-CN/site';
+import { catalog as hiSite } from '../locales/hi/site';
+import { catalog as arSite } from '../locales/ar/site';
+import { catalog as frSite } from '../locales/fr/site';
+import { catalog as bnSite } from '../locales/bn/site';
+import { catalog as idSite } from '../locales/id/site';
+import { catalog as urSite } from '../locales/ur/site';
 import { catalog as esMeta } from '../locales/es/meta';
 import { catalog as deMeta } from '../locales/de/meta';
 import { catalog as ptMeta } from '../locales/pt-BR/meta';
+import { catalog as zhCNMeta } from '../locales/zh-CN/meta';
+import { catalog as hiMeta } from '../locales/hi/meta';
+import { catalog as arMeta } from '../locales/ar/meta';
+import { catalog as frMeta } from '../locales/fr/meta';
+import { catalog as bnMeta } from '../locales/bn/meta';
+import { catalog as idMeta } from '../locales/id/meta';
+import { catalog as urMeta } from '../locales/ur/meta';
 import { reviewed as esReviewed } from '../locales/es/reviewed';
 import { reviewed as deReviewed } from '../locales/de/reviewed';
 import { reviewed as ptReviewed } from '../locales/pt-BR/reviewed';
+import { reviewed as zhCNReviewed } from '../locales/zh-CN/reviewed';
+import { reviewed as hiReviewed } from '../locales/hi/reviewed';
+import { reviewed as arReviewed } from '../locales/ar/reviewed';
+import { reviewed as frReviewed } from '../locales/fr/reviewed';
+import { reviewed as bnReviewed } from '../locales/bn/reviewed';
+import { reviewed as idReviewed } from '../locales/id/reviewed';
+import { reviewed as urReviewed } from '../locales/ur/reviewed';
 import { catalog as esApp } from '../locales/es';
 import { catalog as deApp } from '../locales/de';
 import { catalog as ptApp } from '../locales/pt-BR';
+import { catalog as zhCNApp } from '../locales/zh-CN';
+import { catalog as hiApp } from '../locales/hi';
+import { catalog as arApp } from '../locales/ar';
+import { catalog as frApp } from '../locales/fr';
+import { catalog as bnApp } from '../locales/bn';
+import { catalog as idApp } from '../locales/id';
+import { catalog as urApp } from '../locales/ur';
 import { messages as billingEn } from '../scopes/billing';
 import { messages as shellEn } from '../scopes/shell';
 import { messages as chromeEn } from '../scopes/marketing-chrome';
 import { LOCALE_INFO } from '../core';
 import { assertParses, inspectMessage, pluralCategoriesOf } from '../message';
 import { BAG_NAMES, LIST_PRICES, formatSavePercent, formatUsd } from './bag';
+import { SITE_LOCALES } from './routes';
 import { PLAN_FEATURES, YEARLY_EXTRA } from '../../components/site/plans';
 
 const LOCALES = [
   { code: 'es', site: esSite, meta: esMeta, app: esApp, reviewed: esReviewed },
   { code: 'de', site: deSite, meta: deMeta, app: deApp, reviewed: deReviewed },
   { code: 'pt-BR', site: ptSite, meta: ptMeta, app: ptApp, reviewed: ptReviewed },
+  { code: 'zh-CN', site: zhCNSite, meta: zhCNMeta, app: zhCNApp, reviewed: zhCNReviewed },
+  { code: 'hi', site: hiSite, meta: hiMeta, app: hiApp, reviewed: hiReviewed },
+  { code: 'ar', site: arSite, meta: arMeta, app: arApp, reviewed: arReviewed },
+  { code: 'fr', site: frSite, meta: frMeta, app: frApp, reviewed: frReviewed },
+  { code: 'bn', site: bnSite, meta: bnMeta, app: bnApp, reviewed: bnReviewed },
+  { code: 'id', site: idSite, meta: idMeta, app: idApp, reviewed: idReviewed },
+  { code: 'ur', site: urSite, meta: urMeta, app: urApp, reviewed: urReviewed },
 ] as const;
 
 type Cat = Record<string, Record<string, string>>;
@@ -45,6 +81,10 @@ const groups = [
   { label: 'site', scopes: SITE_SCOPES as unknown as Record<string, { messages: unknown }>, names: Object.keys(SITE_SCOPES) as SiteScopeName[], pick: (l: (typeof LOCALES)[number]) => l.site as unknown as Cat },
   { label: 'meta', scopes: META_SCOPES as unknown as Record<string, { messages: unknown }>, names: Object.keys(META_SCOPES) as MetaScopeName[], pick: (l: (typeof LOCALES)[number]) => l.meta as unknown as Cat },
 ];
+
+it('every language of the site is checked here', () => {
+  expect(LOCALES.map(l => l.code)).toEqual(SITE_LOCALES);
+});
 
 describe('English marketing source', () => {
   for (const g of groups) {
@@ -188,12 +228,12 @@ describe('the marketing locale files carry the review header', () => {
 
   it('every marketing locale file starts with NEEDS NATIVE REVIEW', () => {
     const files = Object.keys(raw);
-    expect(files.length).toBeGreaterThanOrEqual(3 * 5);
+    expect(files.length).toBeGreaterThanOrEqual(LOCALES.length * 5);
     for (const file of files) expect(raw[file].split('\n')[0], file).toMatch(/NEEDS NATIVE REVIEW/);
   });
 
   it('reviewed.ts of each locale exports reviewed = false', () => {
-    for (const code of ['es', 'de', 'pt-BR']) {
+    for (const { code } of LOCALES) {
       expect(raw[`../locales/${code}/reviewed.ts`], code).toMatch(/export const reviewed = false;/);
     }
   });

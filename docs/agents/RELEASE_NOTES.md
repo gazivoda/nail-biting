@@ -141,6 +141,9 @@ screens now goes through a small translation layer (`src/i18n/`), with machine-d
 (`locale_es`, `locale_de`, `locale_pt_br`, all off). With a flag on, Settings > Account & Sync gets a Language card; a person's choice is kept on
 their device and the browser language is never read. Dates, numbers and money follow the language. Lint rules and tests fail any English
 that is not translated. Marketing pages, the blog, legal pages, the 28 coaching lessons, server-rendered pages and emails stay English.
+**Seven more languages (2026-12-26)**: Chinese, Hindi, Arabic, French, Bengali, Indonesian and Urdu, for the app and the four marketing pages, each behind its own
+`locale_*` flag, all off. Machine drafts. See the top of `docs/agents/ws12a-notes.md`.
+
 **WS12b, Localized core marketing pages** (`docs/agents/ws12b-notes.md`). The home page, /how-it-works, /pricing and /about, with their header, footer,
 closing call to action, trial button, pricing section, FAQ, contact form, demo text and 404 page, in Spanish, German and Brazilian Portuguese at `/es`, `/de` and
 `/pt-br` (311 messages per language, machine drafts marked NEEDS NATIVE REVIEW). **Three states per language**: flag off (production today) gives the

@@ -203,7 +203,7 @@ function VolumeSlider({ value, onChange, sound }: { value: number; onChange: (v:
         aria-label={t('volume.aria')}
         className="h-11 flex-1 accent-forest-500 dark:accent-lime-300"
       />
-      <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400 w-9 text-right">
+      <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400 w-9 text-end">
         {Math.round(value * 100)}%
       </span>
     </div>
@@ -256,7 +256,7 @@ function ReasonsSection() {
           {customTags.map(tag => (
             <span
               key={tag.id}
-              className="inline-flex items-center gap-1.5 pl-4 pr-1 rounded-full text-sm font-medium bg-stone-100 dark:bg-ink-fill border border-stone-200 dark:border-ink-400 text-stone-700 dark:text-stone-300"
+              className="inline-flex items-center gap-1.5 ps-4 pe-1 rounded-full text-sm font-medium bg-stone-100 dark:bg-ink-fill border border-stone-200 dark:border-ink-400 text-stone-700 dark:text-stone-300"
             >
               <span aria-hidden="true">{tag.emoji}</span>
               <span>{tag.label}</span>
@@ -380,7 +380,7 @@ function PlanSection({ onUpgrade }: { onUpgrade?: () => void }) {
   // the bitten top-right corner stays empty.
   return (
     <section className="bite sg-dark relative overflow-hidden rounded-2xl border border-transparent bg-deep p-6 text-white sm:p-8 md:col-span-2 dark:border-ink-400">
-      <Rings className="-bottom-28 right-0 h-80 w-80 sm:h-[26rem] sm:w-[26rem]" />
+      <Rings className="-bottom-28 end-0 h-80 w-80 sm:h-[26rem] sm:w-[26rem]" />
       <div className="relative">
         <div className="flex items-center gap-3">
           <h2 className="font-display text-xl font-bold tracking-[-0.02em]">{t('plan.title')}</h2>

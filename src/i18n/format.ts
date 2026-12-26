@@ -13,7 +13,7 @@
 // Call these at render or event time, never at module level (the locale can change).
 
 import { format as dfFormat, formatDistance as dfFormatDistance } from 'date-fns';
-import { intlLocaleArg, intlTag, getLocale } from './core';
+import { intlLocaleArg, intlTag, getLocale, keepPriceOrder } from './core';
 
 type DateInput = Date | number | string;
 const toDate = (d: DateInput): Date => (d instanceof Date ? d : new Date(d));
@@ -44,12 +44,12 @@ export function formatPercent(fraction: number, options?: Intl.NumberFormatOptio
 export function formatCurrency(amount: number, currency = 'USD', options?: { keepCents?: boolean } & Intl.NumberFormatOptions): string {
   const { keepCents, ...rest } = options ?? {};
   const whole = Number.isInteger(amount) && !keepCents;
-  return formatNumber(amount, {
+  return keepPriceOrder(intlTag(), formatNumber(amount, {
     style: 'currency',
     currency,
     ...(whole ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {}),
     ...rest,
-  });
+  }));
 }
 
 /** The date part, like `d.toLocaleDateString(undefined, options)` did. */

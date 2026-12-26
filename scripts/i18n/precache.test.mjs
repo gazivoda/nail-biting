@@ -20,13 +20,13 @@ describe('translated text stays out of the service worker precache', () => {
   });
 
   it('a module shared by the app catalog and the marketing catalog is pinned to a chunk named locale-*', () => {
-    expect(config).toMatch(/\(es\|de\|pt-BR\)[^\n]*\(\?:plans\|reviewed\)\\\.ts\$/);
+    expect(config).toMatch(/\(es\|de\|pt-BR\|zh-CN\|hi\|ar\|fr\|bn\|id\|ur\)[^\n]*\(\?:plans\|reviewed\)\\\.ts\$/);
     expect(config).toContain('return `locale-${lang[1]}-shared`');
   });
 
   it('what index.ts and site.ts of a language share is exactly plans (reviewed is shared through the two entry files)', () => {
     const imports = src => new Set([...src.matchAll(/from '\.\/([A-Za-z-]+)(?:\.ts)?'/g)].map(m => m[1]));
-    for (const dir of ['es', 'de', 'pt-BR']) {
+    for (const dir of ['es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur']) {
       const app = imports(read(`src/i18n/locales/${dir}/index.ts`));
       const site = imports(read(`src/i18n/locales/${dir}/site.ts`));
       const shared = [...site].filter(name => app.has(name)).sort();

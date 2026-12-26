@@ -21,7 +21,7 @@ export function HeatmapGrid({ heatmap, summary }: { heatmap: Heatmap; summary: s
         {HOURS.map(h => (
           <span key={h} className="relative h-4">
             {HOUR_TICKS.has(h) && (
-              <span className="absolute left-0 whitespace-nowrap text-[11px] font-medium leading-4 text-stone-600 dark:text-stone-300">
+              <span className="absolute start-0 whitespace-nowrap text-[11px] font-medium leading-4 text-stone-600 dark:text-stone-300">
                 {hourLabel(h).replace(' ', '')}
               </span>
             )}
@@ -51,7 +51,7 @@ function Row({ row, cells, max }: { row: number; cells: readonly number[]; max: 
   const day = weekdayShort(row);
   return (
     <>
-      <span className="self-center pr-2 text-xs font-medium text-stone-600 dark:text-stone-300">{day}</span>
+      <span className="self-center pe-2 text-xs font-medium text-stone-600 dark:text-stone-300">{day}</span>
       {HOURS.map(h => {
         const n = cells[row * 24 + h];
         return (

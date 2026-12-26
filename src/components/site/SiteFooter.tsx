@@ -26,7 +26,7 @@ export function SiteFooter({ cta = true, ctaSource, page }: { cta?: boolean; cta
     <>
     {cta && <ClosingCta source={ctaSource} />}
     <footer className="sg-dark relative overflow-hidden rounded-t-[3rem] bg-[color:var(--sg-deep)] pb-10 pt-14">
-      <Rings className="-bottom-80 -left-40 h-[44rem] w-[44rem]" />
+      <Rings className="-bottom-80 -start-40 h-[44rem] w-[44rem]" />
       <div className="sg-container relative">
         <div className="flex flex-col justify-between gap-10 sm:flex-row">
           <div className="max-w-sm">

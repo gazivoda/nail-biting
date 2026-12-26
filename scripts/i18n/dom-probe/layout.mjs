@@ -1,19 +1,24 @@
-// usage: node scripts/i18n/dom-probe/layout.mjs <port> <dist> <locale: es|de|pt-BR> <outDir> [extraFlags]
+// usage: node scripts/i18n/dom-probe/layout.mjs <port> <dist> <locale: es|de|pt-BR|zh-CN|hi|ar|fr|bn|id|ur> <outDir> [extraFlags]
 //
 // German and Portuguese run long. Opens the signed-in app from a build in headless Chrome with that language picked
 // (kv i18n/locale in localStorage, flag on for the throwaway user's server), at 390 px and 1280 px, light, and for each
-// screen reports what no longer fits: the page scrolling sideways, boxes sticking out past the right edge, and text that
+// screen reports what no longer fits: the page scrolling sideways, boxes sticking out past the right edge (the left edge for Arabic and Urdu), and text that
 // a box clips (overflow hidden / ellipsis). Writes a full-page screenshot per screen into outDir and prints the findings.
 // For eyeballing the screenshots and fixing the findings; nothing here is a pass/fail gate.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { launchChrome, CDP, openPage, sleep } from '../../background-probe/cdp.mjs';
 import { startRig } from '../../background-probe/rig.mjs';
+import { SITE_FLAG } from '../../../src/i18n/marketing/routes.ts';
 
 const [portArg, dist, locale, outDir, extra = ''] = process.argv.slice(2);
 const port = Number(portArg);
 mkdirSync(outDir, { recursive: true });
-const FLAGS = ['locale_es', 'locale_de', 'locale_pt_br', 'detection_behaviors', 'hrt_coaching', 'urge_timer', 'false_positive_controls', 'event_sync', 'data_backup', 'insights', 'photo_diary',
+// this language's own words for the buttons the tour presses
+const text = async scope => (await import(`../../../src/i18n/locales/${locale}/${scope}.ts`)).messages;
+const [history, shell, watch] = await Promise.all(['history', 'shell', 'watch'].map(text));
+const UPGRADE = [shell['trial.upgrade'], watch['dashboard.choosePlan']];
+const FLAGS = [...Object.values(SITE_FLAG), 'detection_behaviors', 'hrt_coaching', 'urge_timer', 'false_positive_controls', 'event_sync', 'data_backup', 'insights', 'photo_diary',
   'weekly_email', 'phone_companion', 'background_watching', 'signin_magic_link', 'signin_apple', 'signin_microsoft', 'free_tier', 'lifetime_plan', 'gift_plan', 'referrals', 'share_links', extra]
   .filter(Boolean).join(',');
 
@@ -29,6 +34,7 @@ const FIND = `(() => {
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
     if (r.right > vw + 1 && cs.position !== 'fixed' && !scrollable(el)) issues.push('past right edge by ' + Math.round(r.right - vw) + 'px: ' + name(el));
+    if (document.documentElement.dir === 'rtl' && r.left < -1 && cs.position !== 'fixed' && !scrollable(el)) issues.push('past left edge by ' + Math.round(-r.left) + 'px: ' + name(el));
     const clips = cs.overflowX === 'hidden' || cs.textOverflow === 'ellipsis';
     if (clips && el.clientWidth > 2 && el.clientHeight > 2 && el.scrollWidth > el.clientWidth + 1 && (el.textContent || '').trim()) issues.push('clipped text (' + el.scrollWidth + ' > ' + el.clientWidth + '): ' + name(el));
     if (el.matches('button,[role=tab],[role=radio]') && el.scrollHeight > el.clientHeight + 2 && cs.overflowY === 'hidden') issues.push('button content taller than the button: ' + name(el));
@@ -75,11 +81,11 @@ try {
     };
     await report('watch');
     await clickNav(page, 1); await report('history');
-    if (await click(page, locale === 'de' ? 'Einblicke' : locale === 'es' ? 'Análisis' : 'Análises')) { await sleep(2000); await report('insights'); }
+    if (await click(page, history['switch.insights'])) { await sleep(2000); await report('insights'); }
     await clickNav(page, 2); await report('settings');
     await clickNav(page, 0);
     // the voluntary upgrade page: the sidebar pill (desktop) or the "choose a plan" link (phone width)
-    const upgraded = await page.eval(`(() => { const labels = ['Upgrade', 'Mejorar plan', 'Fazer upgrade', 'Choose a plan', 'Tarif wählen', 'Elegir un plan', 'Escolher um plano']; const b = [...document.querySelectorAll('button,a')].find((x) => labels.includes(x.innerText.trim())); if (!b) return false; b.click(); return true; })()`, { userGesture: true });
+    const upgraded = await page.eval(`(() => { const labels = ${JSON.stringify(UPGRADE)}; const b = [...document.querySelectorAll('button,a')].find((x) => labels.includes(x.innerText.trim())); if (!b) return false; b.click(); return true; })()`, { userGesture: true });
     if (upgraded) { await sleep(2500); await report('paywall'); }
   }
   // the phone view

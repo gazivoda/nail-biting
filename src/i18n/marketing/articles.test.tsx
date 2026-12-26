@@ -13,9 +13,23 @@ import { LOCALIZED_PAGES, SITE_LOCALES, pagePath, type SiteLocale, type SitePage
 import { catalog as esSite } from '../locales/es/site';
 import { catalog as deSite } from '../locales/de/site';
 import { catalog as ptSite } from '../locales/pt-BR/site';
+import { catalog as zhCNSite } from '../locales/zh-CN/site';
+import { catalog as hiSite } from '../locales/hi/site';
+import { catalog as arSite } from '../locales/ar/site';
+import { catalog as frSite } from '../locales/fr/site';
+import { catalog as bnSite } from '../locales/bn/site';
+import { catalog as idSite } from '../locales/id/site';
+import { catalog as urSite } from '../locales/ur/site';
 import { catalog as esMeta } from '../locales/es/meta';
 import { catalog as deMeta } from '../locales/de/meta';
 import { catalog as ptMeta } from '../locales/pt-BR/meta';
+import { catalog as zhCNMeta } from '../locales/zh-CN/meta';
+import { catalog as hiMeta } from '../locales/hi/meta';
+import { catalog as arMeta } from '../locales/ar/meta';
+import { catalog as frMeta } from '../locales/fr/meta';
+import { catalog as bnMeta } from '../locales/bn/meta';
+import { catalog as idMeta } from '../locales/id/meta';
+import { catalog as urMeta } from '../locales/ur/meta';
 import { installSiteCatalogForTests, resetLocaleForTests, setPageLocale } from '../core';
 import { useMemoryStorage, resetStorage } from '../../../test-utils/memoryStorage';
 import { resolveForProcess } from '../../../server/marketing/localePages.js';
@@ -31,8 +45,14 @@ import { About } from '../../pages/About';
 import { HowItWorks } from '../../pages/HowItWorks';
 import { Landing } from '../../pages/Landing';
 
-const SITE = { es: esSite, de: deSite, 'pt-BR': ptSite } as const;
-const META = { es: esMeta, de: deMeta, 'pt-BR': ptMeta } as const;
+const SITE = {
+  es: esSite, de: deSite, 'pt-BR': ptSite,
+  'zh-CN': zhCNSite, hi: hiSite, ar: arSite, fr: frSite, bn: bnSite, id: idSite, ur: urSite,
+} as const;
+const META = {
+  es: esMeta, de: deMeta, 'pt-BR': ptMeta,
+  'zh-CN': zhCNMeta, hi: hiMeta, ar: arMeta, fr: frMeta, bn: bnMeta, id: idMeta, ur: urMeta,
+} as const;
 const PAGES: Partial<Record<SitePage, ComponentType>> = { pricing: PricingPage, about: About, how: HowItWorks, home: Landing };
 
 const decode = (s: string) => s

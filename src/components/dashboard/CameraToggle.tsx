@@ -24,7 +24,7 @@ export function CameraToggle({ problem = null, note = null }: { problem?: string
           <button
             type="button"
             onClick={() => setCameraEnabled(true)}
-            className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-deep pl-3 pr-6 font-display text-lg font-bold tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-forest-500 active:scale-[0.99] motion-reduce:active:scale-100 dark:bg-lime-300 dark:text-deep dark:hover:bg-lime-200"
+            className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-deep ps-3 pe-6 font-display text-lg font-bold tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-forest-500 active:scale-[0.99] motion-reduce:active:scale-100 dark:bg-lime-300 dark:text-deep dark:hover:bg-lime-200"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-lime-300 text-deep dark:bg-deep dark:text-lime-300">
               <Camera size={20} aria-hidden="true" />
@@ -91,7 +91,7 @@ export function CameraToggle({ problem = null, note = null }: { problem?: string
         aria-checked={showCameraFeed}
         data-tour="hide-feed"
         onClick={() => setShowCameraFeed(!showCameraFeed)}
-        className={`flex min-h-12 w-full items-center justify-between px-5 border-t text-left transition-colors hover:bg-white/5 border-white/15`}
+        className={`flex min-h-12 w-full items-center justify-between px-5 border-t text-start transition-colors hover:bg-white/5 border-white/15`}
       >
         <span className="flex items-center gap-2 text-white/85">
           {showCameraFeed ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
@@ -104,8 +104,7 @@ export function CameraToggle({ problem = null, note = null }: { problem?: string
           }`}
         >
           <span
-            className={`absolute top-0.5 left-0.5 h-3.5 w-3.5 rounded-full transition-transform duration-200 ${showCameraFeed ? 'bg-deep' : 'bg-white'}`}
-            style={{ transform: showCameraFeed ? 'translateX(18px)' : 'translateX(0)' }}
+            className={`absolute top-0.5 start-0.5 h-3.5 w-3.5 rounded-full transition-transform duration-200 ${showCameraFeed ? 'translate-x-[18px] bg-deep rtl:-translate-x-[18px]' : 'translate-x-0 bg-white'}`}
           />
         </span>
       </button>

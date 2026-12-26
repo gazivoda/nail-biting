@@ -60,7 +60,7 @@ export function ToastBody({ state }: { state: NotABiteState }) {
           className="app-type pointer-events-auto fixed inset-x-4 top-4 z-[60] mx-auto max-w-sm"
           style={{ marginTop: 'env(safe-area-inset-top)' }}
         >
-          <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white py-2 pl-4 pr-2 text-sm text-stone-800 dark:border-ink-400 dark:bg-ink-50 dark:text-stone-100">
+          <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white py-2 ps-4 pe-2 text-sm text-stone-800 dark:border-ink-400 dark:bg-ink-50 dark:text-stone-100">
             <p className="min-w-0 flex-1 leading-snug">
               {offer.phase === 'offered' ? (
                 <>

@@ -67,7 +67,7 @@ function PhoneTrialButton({ className, source, signInHref }: { className: string
   const sendLink = (
     // The label may wrap: on one line "Email me the link for my computer" is wider than a phone's column and pushed the
     // whole hero past the screen edge.
-    <a href={mailto} onClick={onPhoneClick} className={`${className} max-w-full !shrink !whitespace-normal py-2 text-left`}>
+    <a href={mailto} onClick={onPhoneClick} className={`${className} max-w-full !shrink !whitespace-normal py-2 text-start`}>
       {share ? t('trial.send') : t('trial.email')}
       <ArrowRight size={18} aria-hidden="true" className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
     </a>

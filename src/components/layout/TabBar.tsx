@@ -57,7 +57,7 @@ export function TabBar({ active, onChange, onUpgrade }: Props) {
   return (
     <>
       {/* ── Desktop sidebar (lg+) ─────────────────────────────────────────── */}
-      <aside className="hidden lg:flex fixed top-0 left-0 h-screen w-56 bg-white dark:bg-ink-200 border-r border-stone-200 dark:border-ink-400 flex-col z-50 ">
+      <aside className="hidden lg:flex fixed top-0 start-0 h-screen w-56 bg-white dark:bg-ink-200 border-e border-stone-200 dark:border-ink-400 flex-col z-50 ">
         {/* Brand: the same lockup as the site header (mark + Bricolage wordmark). */}
         <div className="flex h-16 items-center px-5 border-b border-stone-200 dark:border-ink-400">
           <div className="flex items-center gap-2.5">
@@ -77,7 +77,7 @@ export function TabBar({ active, onChange, onUpgrade }: Props) {
                 data-tour={id === 'log' ? 'history-tab' : undefined}
                 onClick={() => onChange(id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative w-full flex items-center gap-3 px-4 min-h-12 rounded-full text-[0.9375rem] transition-colors duration-150 text-left overflow-hidden ${
+                className={`relative w-full flex items-center gap-3 px-4 min-h-12 rounded-full text-[0.9375rem] transition-colors duration-150 text-start overflow-hidden ${
                   isActive
                     ? 'bg-deep text-white dark:bg-lime-300 dark:text-deep font-semibold'
                     : 'font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-ink-50/60'
@@ -93,7 +93,7 @@ export function TabBar({ active, onChange, onUpgrade }: Props) {
         {/* Trial card: deep, bitten, ringed, with the days left as the numeral. */}
         {accessStatus === 'trial_active' && (
           <div className="sg-dark bite relative mx-3 mb-3 overflow-hidden rounded-2xl bg-deep p-4 text-white" style={{ ['--bite' as string]: '26px' }}>
-            <Rings className="-right-16 -top-4 h-48 w-48" />
+            <Rings className="-end-16 -top-4 h-48 w-48" />
             <div className="relative">
               <p className="text-xs font-semibold text-white/70">{t('trial.title')}</p>
               {trialNumber ? (

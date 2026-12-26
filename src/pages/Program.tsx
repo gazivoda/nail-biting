@@ -58,7 +58,7 @@ export function Program({ onClose, initial }: { onClose: () => void; initial?: {
       <button
         type="button"
         onClick={onClose}
-        className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-stone-600 transition-colors hover:text-stone-900 dark:text-stone-300 dark:hover:text-stone-100"
+        className="-ms-3 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-stone-600 transition-colors hover:text-stone-900 dark:text-stone-300 dark:hover:text-stone-100"
       >
         <ArrowLeft size={16} aria-hidden="true" />
         {t('program.back')}
@@ -130,7 +130,7 @@ export function Program({ onClose, initial }: { onClose: () => void; initial?: {
                           disabled={!unlocked}
                           aria-current={active ? 'true' : undefined}
                           onClick={() => setPicked(l.day)}
-                          className={`flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-sm transition-colors ${
+                          className={`flex min-h-12 w-full items-center gap-3 px-4 py-2 text-start text-sm transition-colors ${
                             unlocked ? 'hover:bg-stone-100 dark:hover:bg-ink-fill' : 'cursor-not-allowed text-stone-500 dark:text-stone-400'
                           } ${active ? 'font-semibold text-stone-900 dark:text-stone-100' : 'text-stone-700 dark:text-stone-200'}`}
                         >

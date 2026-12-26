@@ -30,7 +30,7 @@ export function PWAInstallPrompt() {
 
   return (
     <div
-      className={`app-type fixed bottom-4 left-1/2 z-50 w-full max-w-sm -translate-x-1/2 px-4 transition-all duration-300 ease-out sm:left-auto sm:right-2 sm:translate-x-0 ${
+      className={`app-type fixed bottom-4 left-1/2 z-50 w-full max-w-sm -translate-x-1/2 px-4 transition-all duration-300 ease-out sm:start-auto sm:end-2 sm:translate-x-0 ${
         show ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`}
     >
@@ -55,7 +55,7 @@ export function PWAInstallPrompt() {
         </div>
         <button
           onClick={handleDismiss}
-          className="-mr-2 -mt-2 flex h-11 w-11 flex-shrink-0 items-center justify-center text-stone-500 transition-colors hover:text-stone-600 dark:text-stone-400 dark:hover:text-stone-300"
+          className="-me-2 -mt-2 flex h-11 w-11 flex-shrink-0 items-center justify-center text-stone-500 transition-colors hover:text-stone-600 dark:text-stone-400 dark:hover:text-stone-300"
           aria-label={t('pwa.dismiss')}
         >
           <X className="w-4 h-4" />

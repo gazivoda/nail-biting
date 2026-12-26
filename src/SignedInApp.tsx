@@ -65,7 +65,7 @@ export default function SignedInApp({ accessStatus, activeTab, onTabChange, show
         onChange={onTabChange}
         onUpgrade={() => onShowPaywall(true)}
       />
-      <main className="flex-1 lg:ml-56 pb-20 lg:pb-0">
+      <main className="flex-1 lg:ms-56 pb-20 lg:pb-0">
         {/* Dashboard is always mounted so detection keeps running on other tabs */}
         <div className={activeTab === 'dashboard' ? '' : 'hidden'}><Dashboard onUpgrade={() => onShowPaywall(true)} onNavigate={onTabChange} /></div>
         {activeTab === 'log' && <Log onGoToWatch={() => onTabChange('dashboard')} />}

@@ -1,6 +1,6 @@
 // Settings > Account & Sync > "Language" (WS12a). Mounted by sections/AccountSyncSection.tsx with one line.
 //
-// Shown only while at least one locale flag (locale_es, locale_de, locale_pt_br) is on, and lists only the
+// Shown only while at least one locale flag (locale_es, locale_de, ...) is on, and lists only the
 // languages whose flag is on, plus English. The pick is stored on this device (kv 'i18n'); the browser's
 // language is never read. Language names are written in their own language, never translated.
 
@@ -32,7 +32,7 @@ export function LanguageSettings() {
   return (
     <Section title={t('title')} icon={Languages} fullWidth>
       <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">{t('intro')}</p>
-      {/* A wrapping row of pills, not the sliding SegmentedControl: four language names do not fit one line at 390 px. */}
+      {/* A wrapping row of pills, not the sliding SegmentedControl: the language names do not fit one line at 390 px. */}
       <div
         role="radiogroup"
         aria-label={t('groupLabel')}

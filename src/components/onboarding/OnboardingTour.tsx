@@ -103,7 +103,7 @@ export function TourCardContent({ step, nextRef, skipRef, onSkip, onNext }: {
           ref={skipRef}
           type="button"
           onClick={onSkip}
-          className="-mr-3 -my-2 min-h-11 px-3 text-xs text-stone-600 dark:text-stone-400 hover:text-stone-600 dark:hover:text-stone-300 transition-colors"
+          className="-me-3 -my-2 min-h-11 px-3 text-xs text-stone-600 dark:text-stone-400 hover:text-stone-600 dark:hover:text-stone-300 transition-colors"
         >
           {t('tour.skip')}
         </button>

@@ -8,13 +8,27 @@ import { SCOPES, type ScopeName } from './scopes';
 import { catalog as es, reviewed as esReviewed } from './locales/es';
 import { catalog as de, reviewed as deReviewed } from './locales/de';
 import { catalog as ptBR, reviewed as ptBRReviewed } from './locales/pt-BR';
-import { LOCALE_INFO } from './core';
+import { catalog as zhCN, reviewed as zhCNReviewed } from './locales/zh-CN';
+import { catalog as hi, reviewed as hiReviewed } from './locales/hi';
+import { catalog as ar, reviewed as arReviewed } from './locales/ar';
+import { catalog as fr, reviewed as frReviewed } from './locales/fr';
+import { catalog as bn, reviewed as bnReviewed } from './locales/bn';
+import { catalog as id, reviewed as idReviewed } from './locales/id';
+import { catalog as ur, reviewed as urReviewed } from './locales/ur';
+import { LOCALES as APP_LOCALES, LOCALE_INFO } from './core';
 import { assertParses, inspectMessage, pluralCategoriesOf } from './message';
 
 const LOCALES = [
   { code: 'es', catalog: es, reviewed: esReviewed },
   { code: 'de', catalog: de, reviewed: deReviewed },
   { code: 'pt-BR', catalog: ptBR, reviewed: ptBRReviewed },
+  { code: 'zh-CN', catalog: zhCN, reviewed: zhCNReviewed },
+  { code: 'hi', catalog: hi, reviewed: hiReviewed },
+  { code: 'ar', catalog: ar, reviewed: arReviewed },
+  { code: 'fr', catalog: fr, reviewed: frReviewed },
+  { code: 'bn', catalog: bn, reviewed: bnReviewed },
+  { code: 'id', catalog: id, reviewed: idReviewed },
+  { code: 'ur', catalog: ur, reviewed: urReviewed },
 ] as const;
 
 const scopeNames = Object.keys(SCOPES) as ScopeName[];
@@ -22,6 +36,10 @@ const english = (scope: ScopeName) => SCOPES[scope].messages as Record<string, s
 const translated = (catalog: Record<string, Record<string, string>>, scope: ScopeName) => catalog[scope] ?? {};
 
 const edgeSpace = (s: string) => [/^\s/.test(s), /\s$/.test(s)];
+
+it('every language of the app is checked here', () => {
+  expect(LOCALES.map(l => l.code)).toEqual(APP_LOCALES.filter(l => l !== 'en'));
+});
 
 describe('English source', () => {
   it.each(scopeNames)('scope %s: no empty message, every message parses', scope => {
@@ -51,7 +69,7 @@ describe('English source', () => {
 describe.each(LOCALES)('locale $code', ({ code, catalog, reviewed }) => {
   const tag = LOCALE_INFO[code].tag;
   const valid = new Set(pluralCategoriesOf(tag));
-  // "many" only matters for very large numbers (1,000,000) in Spanish and Portuguese; "other" covers it.
+  // "many" only matters for very large numbers (1,000,000) in Spanish, French and Portuguese, and only for 11 to 99 in Arabic; "other" covers it.
   const required = [...valid].filter(c => c !== 'many' && c !== 'other');
 
   it('has every scope', () => {
@@ -120,12 +138,12 @@ describe('locale files carry the review header', () => {
 
   it('every locale file starts with NEEDS NATIVE REVIEW', () => {
     const files = Object.keys(raw);
-    expect(files.length).toBeGreaterThanOrEqual(3 * (scopeNames.length + 1));
+    expect(files.length).toBeGreaterThanOrEqual(LOCALES.length * (scopeNames.length + 1));
     for (const file of files) expect(raw[file].split('\n')[0], file).toMatch(/NEEDS NATIVE REVIEW/);
   });
 
   it('the review marker of each locale (reviewed.ts, re-exported by the index; WS12b moved it so the marketing chunk can read it alone) is false', () => {
-    for (const code of ['es', 'de', 'pt-BR']) {
+    for (const { code } of LOCALES) {
       expect(raw[`./locales/${code}/reviewed.ts`], code).toMatch(/export const reviewed = false;/);
       expect(raw[`./locales/${code}/index.ts`], code).toMatch(/export \{ reviewed \} from '\.\/reviewed';/);
     }

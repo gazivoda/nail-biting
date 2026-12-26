@@ -11,7 +11,7 @@ export function WeekHero({ trend, series }: { trend: Trend; series: Series }) {
   const t = useT();
   return (
     <section className="bite sg-dark relative overflow-hidden rounded-2xl border border-transparent bg-deep p-6 text-white dark:border-ink-400">
-      <Rings className="-bottom-28 -right-24 h-72 w-72" />
+      <Rings className="-bottom-28 -end-24 h-72 w-72" />
       <div className="relative">
         <h2 className="font-display text-lg font-bold tracking-[-0.02em]">{t('weekHero.title')}</h2>
         <p className="mt-3 flex items-baseline gap-3">

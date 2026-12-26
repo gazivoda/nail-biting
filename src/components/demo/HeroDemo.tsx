@@ -222,7 +222,7 @@ export function HeroDemo({ autoStart = false }: Props) {
           {isDetecting && (
             <div
               role="timer"
-              className="absolute top-3 right-3 flex items-center gap-1.5 rounded-lg border border-white/10 bg-stone-900/75 px-2.5 py-1.5 text-xs font-semibold tabular-nums text-stone-100"
+              className="absolute top-3 end-3 flex items-center gap-1.5 rounded-lg border border-white/10 bg-stone-900/75 px-2.5 py-1.5 text-xs font-semibold tabular-nums text-stone-100"
             >
               <span
                 className="w-1.5 h-1.5 rounded-full bg-alert-400 animate-pulse"
@@ -234,7 +234,7 @@ export function HeroDemo({ autoStart = false }: Props) {
           {/* Without this, the payoff depends on the visitor happening to bite
               in the next minute. Gone after the first catch: it has done its job. */}
           {isDetecting && state.catches === 0 && (
-            <p className="absolute top-3 left-3 right-24 rounded-lg bg-stone-900/75 px-2.5 py-1.5 text-xs font-medium text-stone-100">
+            <p className="absolute top-3 start-3 end-24 rounded-lg bg-stone-900/75 px-2.5 py-1.5 text-xs font-medium text-stone-100">
               {t('hint')}
             </p>
           )}

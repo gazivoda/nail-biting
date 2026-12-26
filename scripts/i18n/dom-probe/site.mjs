@@ -5,7 +5,7 @@
 //       build and this branch's, signed out, with no flag, at 1280 px and 390 px, and compares the DOM (digits masked, hashed
 //       asset names masked). Prints SAME or the first difference per page.
 //
-//   node scripts/i18n/dom-probe/site.mjs layout <port> <dist> <locale es|de|pt-BR> <outDir>
+//   node scripts/i18n/dom-probe/site.mjs layout <port> <dist> <locale es|de|pt-BR|zh-CN|hi|ar|fr|bn|id|ur> <outDir>
 //       The localized pages in that language, flag on and reviewed (the same copies of dist/i18n/*.json the integration test
 //       makes, via SB_I18N_DIR), at 390 px and 1280 px: <html lang>, a console with no errors, the page scrolling sideways, boxes
 //       sticking out past the right edge, clipped text, the switcher (links, the stored pick), the demo's first click.
@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { launchChrome, CDP, openPage, sleep } from '../../background-probe/cdp.mjs';
 import { startRig } from '../../background-probe/rig.mjs';
+import { SITE_FLAG, SITE_LOCALES, URL_PREFIX } from '../../../src/i18n/marketing/routes.ts';
 
 const [mode, portArg, ...rest] = process.argv.slice(2);
 const port = Number(portArg);
@@ -35,6 +36,7 @@ const FIND = `(() => {
     if (hiddenByAncestor(el)) continue;
     const cs = getComputedStyle(el);
     if (r.right > vw + 1 && cs.position !== 'fixed' && !scrollable(el) && !el.closest('[aria-hidden="true"]')) issues.push('past right edge by ' + Math.round(r.right - vw) + 'px: ' + name(el));
+    if (document.documentElement.dir === 'rtl' && r.left < -1 && cs.position !== 'fixed' && !scrollable(el) && !el.closest('[aria-hidden="true"]')) issues.push('past left edge by ' + Math.round(-r.left) + 'px: ' + name(el));
     const clips = cs.overflowX === 'hidden' || cs.textOverflow === 'ellipsis';
     if (clips && el.clientWidth > 2 && el.clientHeight > 2 && el.scrollWidth > el.clientWidth + 1 && (el.textContent || '').trim() && !el.closest('[aria-hidden="true"]') && !el.matches('.sg-hero, .sg-hero *')) issues.push('clipped text (' + el.scrollWidth + ' > ' + el.clientWidth + '): ' + name(el));
     if (el.matches('button,a.sg-btn,[role=tab]') && el.scrollHeight > el.clientHeight + 2 && cs.overflowY === 'hidden') issues.push('button content taller than the button: ' + name(el));
@@ -137,16 +139,15 @@ if (mode === 'compare') {
 if (mode === 'layout') {
   const [dist, locale, outDir] = rest;
   mkdirSync(outDir, { recursive: true });
-  const FLAG = { es: 'locale_es', de: 'locale_de', 'pt-BR': 'locale_pt_br' }[locale];
-  const PREFIX = { es: 'es', de: 'de', 'pt-BR': 'pt-br' }[locale];
+  const PREFIX = URL_PREFIX[locale];
   // reviewed copies of the locale files, as the integration test makes them (the committed marker is untouched)
   const i18n = mkdtempSync(join(tmpdir(), 'sb-i18n-probe-'));
-  for (const l of ['es', 'de', 'pt-BR']) {
+  for (const l of SITE_LOCALES) {
     const data = JSON.parse(readFileSync(join(dist, 'i18n', `${l}.json`), 'utf8'));
     writeFileSync(join(i18n, `${l}.json`), JSON.stringify({ ...data, reviewed: true }));
   }
   process.env.SB_I18N_DIR = i18n;
-  await withBrowser(null, `locale_es,locale_de,locale_pt_br`, dist, async ({ page, rig, errors }) => {
+  await withBrowser(null, Object.values(SITE_FLAG).join(','), dist, async ({ page, rig, errors }) => {
     const paths = ['', '/pricing', '/how-it-works', '/about'].map(p => `/${PREFIX}${p}`);
     for (const [name, width, height] of [['phone', 390, 844], ['desktop', 1280, 900]]) {
       await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });

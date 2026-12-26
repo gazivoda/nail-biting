@@ -8,7 +8,7 @@
 // which the server resolves once at start-up against its own flags (the same way the feature pages do). The sign-in
 // methods are the token {{SIGNIN_METHODS}} the server fills in the same way.
 
-import { LOCALE_INFO, type Locale } from '../core.ts';
+import { intlTagOf, type Locale } from '../core.ts';
 import { formatToParts, inspectMessage, parseRich, type Params, type RichNode } from '../message.ts';
 
 export type CatalogLike = Readonly<Record<string, Readonly<Record<string, string>>>>;
@@ -57,7 +57,7 @@ export function createTranslator(options: {
   bag: Params;
 }): Translator {
   const { locale, catalog, english, bag } = options;
-  const tag = LOCALE_INFO[locale].tag;
+  const tag = intlTagOf(locale);
 
   const template = (scope: string, key: string): string => {
     const found = (locale === 'en' ? undefined : catalog?.[scope]?.[key]) ?? english[scope]?.[key];

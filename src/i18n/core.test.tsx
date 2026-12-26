@@ -5,7 +5,7 @@ import { kv } from '../storage/kv';
 import './persist';
 import {
   getLocale, getPreferredLocale, setLocale, setAllowedLocales, getAllowedLocales, installCatalogForTests, resetLocaleForTests,
-  ensureLocaleLoaded, isLocaleReviewed, lookup, intlLocaleArg, intlTag, subscribeLocale, getLocaleVersion, setOutputTransformForTests,
+  ensureLocaleLoaded, isLocaleReviewed, lookup, intlLocaleArg, intlTag, intlTagOf, subscribeLocale, getLocaleVersion, setOutputTransformForTests,
   LOCALES, LOCALE_INFO, type LocaleModule,
 } from './core';
 import { createScope } from './scope';
@@ -135,10 +135,27 @@ describe('locale state', () => {
   });
 
   it('lists the locales and a native name for each, with the flags the registry knows', () => {
-    expect(LOCALES).toEqual(['en', 'es', 'de', 'pt-BR']);
+    expect(LOCALES).toEqual(['en', 'es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur']);
     expect(LOCALE_INFO.en.flag).toBeNull();
-    expect([LOCALE_INFO.es.flag, LOCALE_INFO.de.flag, LOCALE_INFO['pt-BR'].flag]).toEqual(['locale_es', 'locale_de', 'locale_pt_br']);
-    expect(LOCALES.map(l => LOCALE_INFO[l].native)).toEqual(['English', 'Español', 'Deutsch', 'Português (Brasil)']);
+    expect(LOCALES.slice(1).map(l => LOCALE_INFO[l].flag)).toEqual([
+      'locale_es', 'locale_de', 'locale_pt_br',
+      'locale_zh_cn', 'locale_hi', 'locale_ar', 'locale_fr', 'locale_bn', 'locale_id', 'locale_ur',
+    ]);
+    expect(LOCALES.map(l => LOCALE_INFO[l].native)).toEqual([
+      'English', 'Español', 'Deutsch', 'Português (Brasil)',
+      '简体中文', 'हिन्दी', 'العربية', 'Français', 'বাংলা', 'Bahasa Indonesia', 'اردو',
+    ]);
+  });
+
+  it('marks exactly Arabic and Urdu as right to left', () => {
+    expect(LOCALES.filter(l => LOCALE_INFO[l].dir === 'rtl')).toEqual(['ar', 'ur']);
+  });
+
+  it('every language writes its numbers with 0-9, so a counter and a formatted number on one screen match', () => {
+    for (const l of LOCALES) {
+      expect(new Intl.NumberFormat(intlTagOf(l), { useGrouping: false }).format(1234567890), l).toBe('1234567890');
+      expect(new Intl.DateTimeFormat(intlTagOf(l), { day: 'numeric', year: 'numeric', month: 'long' }).format(new Date(2026, 9, 23)), l).toContain('2026');
+    }
   });
 });
 

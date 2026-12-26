@@ -113,7 +113,7 @@ export function PWAGuideModal() {
         {/* Close */}
         <button
           onClick={() => snooze(3)}
-          className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center text-stone-500 hover:text-stone-600 dark:text-stone-400 dark:hover:text-stone-300 transition-colors"
+          className="absolute end-2 top-2 flex h-11 w-11 items-center justify-center text-stone-500 hover:text-stone-600 dark:text-stone-400 dark:hover:text-stone-300 transition-colors"
           aria-label={t('pwa.dismiss')}
         >
           <X size={18} />
@@ -121,7 +121,7 @@ export function PWAGuideModal() {
 
         <div className="px-6 pt-4 pb-6">
           {/* Header */}
-          <div className="flex items-center gap-3 mb-5 pr-6">
+          <div className="flex items-center gap-3 mb-5 pe-6">
             <img
               src="/icons/icon-192x192.png"
               alt={t('pwa.iconAlt')}

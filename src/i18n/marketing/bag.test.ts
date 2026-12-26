@@ -23,6 +23,9 @@ describe('the shared values of the marketing messages', () => {
     expect(nbsp(siteBag({ locale: 'de' }).pYearly)).toBe('29,00 $');
     expect(nbsp(siteBag({ locale: 'es' }).pMonthly)).toBe('2,99 US$');
     expect(nbsp(siteBag({ locale: 'pt-BR' }).pMonthly)).toBe('US$ 2,99');
+    // right-to-left text: isolated, so the sign stays on its own side of the number
+    expect(nbsp(siteBag({ locale: 'ar' }).pMonthly)).toBe('\u20662.99 US$\u2069');
+    expect(nbsp(siteBag({ locale: 'ur' }).pMonthly)).toBe('\u2066$2.99\u2069');
     expect(nbsp(siteBag({ locale: 'pt-BR' }).pYearlyShort)).toBe('US$ 29');
     expect(nbsp(siteBag({ locale: 'de' }).pSave)).toBe('19 %');
     expect(nbsp(siteBag({ locale: 'pt-BR' }).pSave)).toBe('19%');

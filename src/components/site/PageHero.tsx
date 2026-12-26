@@ -7,7 +7,7 @@ import { Rings } from './Rings';
 export function PageHero({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`sg-hero sg-dark bite relative overflow-hidden p-7 sm:p-10 lg:p-14 ${className}`}>
-      <Rings className="-bottom-72 -right-60 h-[40rem] w-[40rem]" />
+      <Rings className="-bottom-72 -end-60 h-[40rem] w-[40rem]" />
       <div className="relative">{children}</div>
     </div>
   );

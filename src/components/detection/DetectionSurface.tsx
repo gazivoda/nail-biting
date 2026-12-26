@@ -117,7 +117,7 @@ export function DetectionSurface({
         {/* Status badge. Nothing to report while the camera has failed: the
             card above already says what is wrong. */}
         {!cameraFailed && (
-          <div className="absolute bottom-3 left-3">
+          <div className="absolute bottom-3 start-3">
             <DetectionStatusBadge status={status} cameraEnabled={cameraEnabled} />
           </div>
         )}

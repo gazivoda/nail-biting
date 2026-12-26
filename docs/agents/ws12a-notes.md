@@ -1,5 +1,18 @@
 # WS12a: localization of the signed-in app (es, de, pt-BR), behind `locale_es`, `locale_de`, `locale_pt_br`
 
+**2026-12-26: seven more languages, eleven in all.** Chinese (`zh-CN`), Hindi (`hi`), Arabic (`ar`), French (`fr`), Bengali (`bn`), Indonesian (`id`) and
+Urdu (`ur`) were added so that the app covers the ten most spoken languages (Ethnologue 2026, total speakers; Russian is number 11 and is not included).
+Same rules as the first three: machine drafts, `reviewed = false`, one flag each (`locale_zh_cn`, `locale_hi`, `locale_ar`, `locale_fr`, `locale_bn`,
+`locale_id`, `locale_ur`), all off by default. What is new for them:
+
+- **Right to left (ar, ur).** `LOCALE_INFO` has `dir: 'rtl'`; `core.ts` sets `<html dir>` and the server writes it on localized pages. Use logical Tailwind
+  classes (`ms-`, `pe-`, `start-`, `text-start`), not `ml-`, `pr-`, `left-`, `text-left`. Things that must not flip (charts, the camera, prices) stay `dir="ltr"`.
+- **Digits.** `LOCALE_INFO.intl` pins Latin digits (`-u-nu-latn`) for hi, ar, bn and ur. Use `intlTagOf()` for `Intl`, never the bare locale code.
+- **Plurals.** Arabic needs `zero`, `one`, `two`, `few`, `many` and `other`; `catalogs.test.ts` checks this per language.
+- The sign-in email (`server/auth/magicLinkEmail.js`) has a block per language; its test fails when a language is missing.
+
+The rest of this file was written for the first three languages.
+
 Status: built, all three flags OFF. With all three off the app is English only and (checked) byte-identical to `main`.
 Everything below names the file so you can check it. WS12b (marketing pages) builds on this: see the last section.
 
@@ -53,7 +66,8 @@ opens when any of them is on.
 1. Add the code to `LOCALES` and `LOCALE_INFO` (native name, BCP 47 tag, flag name) in `core.ts`, the loader in `LOADERS`, and `locale-xx.ts`.
 2. Copy `locales/de/` to `locales/<xx>/`, translate, set the header `NEEDS NATIVE REVIEW` and `reviewed = false`.
 3. Register the flag in `src/features/registry.ts` and `server/features.js` (+ `.env.example`), add it to the `account-sync` flags in `settings/meta.ts`.
-4. Add the locale to `catalogs.test.ts` and `vite.config.ts` needs nothing (the `locale-*` pattern covers it).
+4. Add it to `LOCALE_CODES` in `server/marketing/localePages.js`, `src/i18n/marketing/routes.ts`, `locale-site-<xx>.ts` and `COPY` in `server/auth/magicLinkEmail.js`; run `npm run seo:sync`.
+5. Add the locale to `catalogs.test.ts` and `vite.config.ts` needs nothing (the `locale-*` pattern covers it).
 
 ## Turning a language on (owner)
 

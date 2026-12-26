@@ -35,7 +35,7 @@ export function AccountSyncSection() {
       <WeeklyEmailSettings />{/* WS5: the weekly summary email opt-in (flag weekly_email); renders nothing while it is off */}
       {/* WS9: the referral card (flag referrals; it draws nothing while the flag is off). Keep this line. */}
       <ReferralCard />
-      <LanguageSettings />{/* WS12a: the language picker (flags locale_es, locale_de, locale_pt_br); renders nothing while all three are off */}
+      <LanguageSettings />{/* WS12a: the language picker (flags locale_es, locale_de, ...); renders nothing while all of them are off */}
     </>
   );
 }

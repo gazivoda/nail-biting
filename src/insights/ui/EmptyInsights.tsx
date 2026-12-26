@@ -16,7 +16,7 @@ export function EmptyInsights({ onGoToWatch }: { onGoToWatch?: () => void }) {
   const t = useT();
   return (
     <section className="bite sg-dark relative overflow-hidden rounded-[2rem] border border-transparent bg-deep p-7 text-white sm:p-10 lg:col-span-2 dark:border-ink-400">
-      <Rings className="-bottom-24 -left-24 h-72 w-72 sm:h-96 sm:w-96" />
+      <Rings className="-bottom-24 -start-24 h-72 w-72 sm:h-96 sm:w-96" />
       <div className="relative flex max-w-xl flex-col items-start">
         <h2 className="font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.045em] sm:text-5xl">{t('empty.title')}</h2>
         <p className="mt-4 text-pretty text-base leading-relaxed text-white/80">

@@ -45,18 +45,23 @@ describe('the URL scheme', () => {
     }
     expect(parseSitePath('/blog')).toBeNull();
     expect(parseSitePath('/es/blog')).toBeNull();
-    expect(parseSitePath('/fr')).toBeNull();
+    expect(parseSitePath('/ru')).toBeNull();
   });
 
   it('knows a language prefix when it sees one', () => {
     expect(hasLocalePrefix('/es')).toBe(true);
     expect(hasLocalePrefix('/es/anything')).toBe(true);
     expect(hasLocalePrefix('/pt-br/pricing')).toBe(true);
+    expect(hasLocalePrefix('/zh-cn')).toBe(true);
     expect(hasLocalePrefix('/essay')).toBe(false);
+    expect(hasLocalePrefix('/article')).toBe(false);
+    expect(hasLocalePrefix('/ideas')).toBe(false);
     expect(hasLocalePrefix('/deals')).toBe(false);
     expect(hasLocalePrefix('/blog/de-es')).toBe(false);
     expect(localeOfPrefix('/pt-br/about')).toBe('pt-BR');
     expect(localeOfPrefix('/de')).toBe('de');
+    expect(localeOfPrefix('/zh-cn/pricing')).toBe('zh-CN');
+    for (const l of SITE_LOCALES) expect(localeOfPrefix(pagePath(l, 'about'))).toBe(l);
     expect(localeOfPrefix('/pricing')).toBeNull();
   });
 

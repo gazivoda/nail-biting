@@ -1,3 +1,4 @@
+import { SITE_LOCALES } from '../../src/i18n/marketing/routes.ts';
 import { describe, it, expect } from 'vitest';
 import { createMemoryDb } from '../../test-utils/memorySqlite.js';
 import { runMigrations } from '../db/migrate.js';
@@ -159,18 +160,20 @@ describe('the sign-in email', () => {
 
   it('is written in the language of the sign-in page, and in English for anything else', () => {
     const mail = locale => buildMagicLinkEmail({ appUrl: 'https://stopbiting.today', token: 'TOKEN123', locale });
-    const subjects = { de: /Anmeldelink/, es: /enlace de acceso/, 'pt-BR': /link de acesso/ };
+    const subjects = { de: /Anmeldelink/, es: /enlace de acceso/, 'pt-BR': /link de acesso/,
+      'zh-CN': /登录链接/, hi: /साइन इन लिंक/, ar: /رابط تسجيل الدخول/, fr: /lien de connexion/, bn: /সাইন ইন লিংক/, id: /Tautan masuk/, ur: /سائن ان لنک/ };
+    expect(Object.keys(subjects).sort()).toEqual([...SITE_LOCALES].sort());
     for (const [locale, subject] of Object.entries(subjects)) {
       const m = mail(locale);
       expect(m.subject).toMatch(subject);
-      expect(m.html).toContain(`<html lang="${locale}">`);
+      expect(m.html).toContain(`<html lang="${locale}"${['ar', 'ur'].includes(locale) ? ' dir="rtl"' : ''}>`);
       for (const body of [m.html, m.text]) {
         expect(body).toContain('https://stopbiting.today/signin#t=TOKEN123');
-        expect(body).toMatch(/15 minut/i);
+        expect(body).toMatch(/15 ?(?:minut|分钟|मिनट|دقيقة|মিনিট|menit|منٹ)/i);
         expect(body).not.toMatch(/Sign in|expires in|undefined/);
       }
     }
-    for (const odd of [undefined, null, 'fr', '__proto__', 'constructor', { a: 1 }, '<b>']) expect(mail(odd)).toEqual(mail('en'));
+    for (const odd of [undefined, null, 'ru', '__proto__', 'constructor', { a: 1 }, '<b>']) expect(mail(odd)).toEqual(mail('en'));
   });
 
   it('makes no privacy overclaims (house rule)', () => {

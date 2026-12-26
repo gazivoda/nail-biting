@@ -34,7 +34,7 @@ import { AUTHOR_DISCLOSURE, formatPostDate } from './shared/postHeader.js';   //
 import {
   decorateEnglishHtml, liveLocales, loadLocaleFiles, localeStates, localizedNoscriptNav, registerLocalePages, servedLocales,
   withLocaleAlternates, withLocaleLlmsTxt,
-} from './server/marketing/localePages.js';   // WS12b: the localized marketing pages (Spanish, German, Brazilian Portuguese)
+} from './server/marketing/localePages.js';   // WS12b: the localized marketing pages
 
 // In Electron, env vars are injected by the main process via spawn().
 // In web dev (npm run dev), load from .env using Node's built-in (v20.12+).

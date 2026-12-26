@@ -298,11 +298,11 @@ export function SharingCardView(p: SharingCardViewProps) {
 
           <div className={panel} role="group" aria-label={t('preview.title')}>
             <p className="text-[15px] font-semibold text-stone-900 dark:text-stone-100">{t('preview.title')}</p>
-            <ul className={`list-disc space-y-1 pl-5 ${note}`}>
+            <ul className={`list-disc space-y-1 ps-5 ${note}`}>
               {preview.shows.map(line => <li key={line}>{line}</li>)}
             </ul>
             <p className="pt-1 text-[15px] font-semibold text-stone-900 dark:text-stone-100">{t('preview.neverTitle')}</p>
-            <ul className={`list-disc space-y-1 pl-5 ${note}`}>
+            <ul className={`list-disc space-y-1 ps-5 ${note}`}>
               {preview.never.map(line => <li key={line}>{line}</li>)}
             </ul>
           </div>
@@ -372,7 +372,7 @@ function LinkRow({ link, now, confirming, revoking, p }: { link: ShareLink; now:
         <div className="min-w-0">
           <p className="break-words text-[15px] font-semibold text-stone-900 dark:text-stone-100">
             {link.label || t('link.unnamed')}
-            <span className="ml-2 rounded-full border border-stone-300 px-2 py-0.5 align-middle text-xs font-medium text-stone-600 dark:border-ink-400 dark:text-stone-300">
+            <span className="ms-2 rounded-full border border-stone-300 px-2 py-0.5 align-middle text-xs font-medium text-stone-600 dark:border-ink-400 dark:text-stone-300">
               {link.detailed ? t('link.withDates') : t('link.countsOnly')}
             </span>
           </p>

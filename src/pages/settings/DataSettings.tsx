@@ -174,7 +174,7 @@ export function ImportPreview({ plan, fileName, onConfirm, onCancel }: { plan: I
           {t('preview.restoresWhole')}
         </p>
       )}
-      <ul className="list-disc space-y-1 pl-5 text-sm text-stone-700 dark:text-stone-200">
+      <ul className="list-disc space-y-1 ps-5 text-sm text-stone-700 dark:text-stone-200">
         <li>
           {plan.addedRange
             ? t('preview.addedRange', { count: plan.added, from: day(plan.addedRange.from), to: day(plan.addedRange.to) })
@@ -336,7 +336,7 @@ export function DeleteEverythingRow({ sync, seed }: { sync: boolean; seed?: Ever
         description={t('all.description')}
       >
         <button type="button" onClick={() => setS({ step: 'asking', alsoSynced: mayHaveCopy })} disabled={s.step === 'asking' || s.step === 'working'} className={`${pill} !text-alert-600 dark:!text-alert-400`}>
-          <Trash2 size={14} aria-hidden="true" className="mr-2" />
+          <Trash2 size={14} aria-hidden="true" className="me-2" />
           {t('all.label')}
         </button>
       </Row>

@@ -87,7 +87,7 @@ export function CoachingSettings() {
             onChange={e => updateCoachingSettings({ durationSec: Number(e.target.value) })}
             className="h-11 w-40 accent-[oklch(25%_0.05_162)] dark:accent-[oklch(90%_0.2_124)]"
           />
-          <span className="w-12 text-right font-mono text-sm font-semibold tabular-nums text-stone-800 dark:text-stone-100">{t('settings.length.short', { seconds: settings.durationSec })}</span>
+          <span className="w-12 text-end font-mono text-sm font-semibold tabular-nums text-stone-800 dark:text-stone-100">{t('settings.length.short', { seconds: settings.durationSec })}</span>
         </div>
       </Row>
 

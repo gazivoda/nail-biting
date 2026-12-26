@@ -27,8 +27,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const built = existsSync(join(ROOT, 'dist/index.html')) && existsSync(join(ROOT, 'dist/i18n/es.json'));
 
-const LOCALES = ['es', 'de', 'pt-BR'];
-const FLAG = { es: 'locale_es', de: 'locale_de', 'pt-BR': 'locale_pt_br' };
+const LOCALES = ['es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur'];
+const FLAG = Object.fromEntries(LOCALES.map(l => [l, `locale_${l.toLowerCase().replace('-', '_')}`]));
+const RTL = ['ar', 'ur'];
+const htmlTagOf = l => `<html lang="${l}"${RTL.includes(l) ? ' dir="rtl"' : ''}>`;
 const ENGLISH = { home: '/', how: '/how-it-works', pricing: '/pricing', about: '/about' };
 const ORIGIN = 'https://stopbiting.today';
 
@@ -171,7 +173,7 @@ describe.skipIf(!built)('localized pages, every flag off (production today)', ()
     const { text } = await get(srv, '/sitemap.xml');
     expect(text === readFileSync(join(ROOT, 'dist/sitemap.xml'), 'utf8')).toBe(true);
     lacks(text, 'xhtml');
-    for (const l of LOCALES) lacks(text, `/${FILES[l].prefix}`);
+    for (const l of LOCALES) expect(text, l).not.toMatch(new RegExp(`${ORIGIN}/${FILES[l].prefix}[/<]`));
   });
 
   it('no log line announces a served language', () => {
@@ -197,7 +199,7 @@ describe.skipIf(!built)('localized pages, flag on but not reviewed (draft)', () 
     for (const p of PAGES) {
       const r = page[`${l}:${p}`];
       expect(r.status, `${l} ${p}`).toBe(200);
-      matches(r.text, new RegExp(`<html lang="${FILES[l].htmlLang}">`), `${l} ${p}`);
+      has(r.text, htmlTagOf(l), `${l} ${p}`);
       expect(canonicalOf(r.text), `${l} ${p}`).toBe(urlOf(FILES[l].paths[p]));
       expect(metaContent(r.text, 'property="og:locale"'), `${l} ${p}`).toBe(FILES[l].ogLocale);
       expect(textOf(articleOf(r.text)).length, `${l} ${p} has crawler copy`).toBeGreaterThan(500);
@@ -223,26 +225,26 @@ describe.skipIf(!built)('localized pages, flag on but not reviewed (draft)', () 
   it('the English pages gain only the switcher marker', async () => {
     for (const p of PAGES) {
       const html = (await get(srv, ENGLISH[p])).text;
-      expect(metaContent(html, 'name="sb-locales"'), p).toBe('es de pt-BR');
+      expect(metaContent(html, 'name="sb-locales"'), p).toBe(LOCALES.join(' '));
       expect(withoutLocaleAdditions(html) === baseline[p], `${p} is the English page, plus the marker`).toBe(true);
     }
   });
 
   it('a localized page lists the languages on offer in its marker and has no other language marker', () => {
-    for (const l of LOCALES) for (const p of PAGES) expect(metaContent(page[`${l}:${p}`].text, 'name="sb-locales"')).toBe('es de pt-BR');
+    for (const l of LOCALES) for (const p of PAGES) expect(metaContent(page[`${l}:${p}`].text, 'name="sb-locales"')).toBe(LOCALES.join(' '));
   });
 
   it.each(LOCALES)('%s: an unknown address under the prefix is that language\'s 404', async l => {
     const r = await get(srv, `/${FILES[l].prefix}/no-such-page`);
     expect(r.status).toBe(404);
-    matches(r.text, new RegExp(`<html lang="${FILES[l].htmlLang}">`));
+    has(r.text, htmlTagOf(l));
     matches(r.text, /<meta name="robots" content="noindex">/);
     lacks(r.text, 'rel="canonical"');
     has(r.text, FILES[l].notFound.h1);
   });
 
   it('the log says which language is served and in which state', () => {
-    has(srv.log(), '[locale] served: es (draft), de (draft), pt-BR (draft)');
+    has(srv.log(), `[locale] served: ${LOCALES.map(l => `${l} (draft)`).join(', ')}`);
   });
 });
 
@@ -277,7 +279,7 @@ describe.skipIf(!built)('localized pages, flag on and reviewed (live)', () => {
       expect(metaContent(r.text, 'property="og:url"')).toBe(urlOf(FILES[l].paths[p]));
       expect(metaContent(r.text, 'name="twitter:title"')).toBe(metaContent(r.text, 'property="og:title"'));
       expect(metaContent(r.text, 'property="og:locale"')).toBe(FILES[l].ogLocale);
-      expect(r.text.match(/<meta property="og:locale:alternate" content="([^"]*)"/g)?.length).toBe(LOCALES.length);   // en_US + the two others
+      expect(r.text.match(/<meta property="og:locale:alternate" content="([^"]*)"/g)?.length).toBe(LOCALES.length);   // en_US + the other languages
     }
   });
 
@@ -302,7 +304,7 @@ describe.skipIf(!built)('localized pages, flag on and reviewed (live)', () => {
   it('the English pages are the same as before, plus the marker and the hreflang links', () => {
     for (const p of PAGES) {
       const html = page[`en:${p}`].text;
-      expect(metaContent(html, 'name="sb-locales"'), p).toBe('es de pt-BR');
+      expect(metaContent(html, 'name="sb-locales"'), p).toBe(LOCALES.join(' '));
       expect(withoutLocaleAdditions(html) === baseline[p], `${p} is the English page, plus the marker and the links`).toBe(true);
     }
   });
@@ -394,7 +396,7 @@ describe.skipIf(!built)('localized pages, flag on and reviewed (live)', () => {
   });
 
   it('the log says every language is live', () => {
-    has(srv.log(), '[locale] served: es (live), de (live), pt-BR (live)');
+    has(srv.log(), `[locale] served: ${LOCALES.map(l => `${l} (live)`).join(', ')}`);
   });
 });
 

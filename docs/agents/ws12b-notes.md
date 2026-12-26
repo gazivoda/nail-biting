@@ -9,6 +9,10 @@ Branch `worktree-agent-a4f495929d6e6be67`. Flags: none new. It uses the three WS
 flag is on; `reviewed` stays `false`. The flags are on by default for the live site (`DEFAULT_FEATURE_FLAGS` in `server.js`). To switch one off:
 add `-locale_de` to `FEATURE_FLAGS`, or take it out of that default.
 
+**2026-12-26: seven more languages**, with the same four pages each: `/zh-cn`, `/hi`, `/ar`, `/fr`, `/bn`, `/id`, `/ur`. Their flags are off by default and
+they have no `publishedUnreviewed`, so nothing of them is public yet. To publish one: add its flag to `DEFAULT_FEATURE_FLAGS` and
+`export const publishedUnreviewed = true;` to its `reviewed.ts`. Meta descriptions must render at 160 characters or fewer. See the top of `ws12a-notes.md`.
+
 ## What exists
 
 The home page, `/how-it-works`, `/pricing` and `/about`, plus the shared pieces (header, footer, closing call to action, trial button, pricing

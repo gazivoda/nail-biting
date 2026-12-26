@@ -7,6 +7,7 @@ import {
   localizeSoftwareApplication, localizedNoscriptNav, localizedNotFound, resolveLocaleFile, schemaNodes, servedLocales,
   withLocaleAlternates, withLocaleLlmsTxt,
 } from './localePages.js';
+import { SITE_LOCALES } from '../../src/i18n/marketing/routes.ts';
 
 const flagsOf = (...on) => ({ isOn: name => on.includes(name) });
 
@@ -57,7 +58,7 @@ describe('the three states of a language', () => {
   it('each language follows its own flag', () => {
     const f = files({ es: file('es', { reviewed: true }) });
     const states = localeStates(flagsOf('locale_es', 'locale_de'), f);
-    expect(states).toEqual({ es: 'live', de: 'draft', 'pt-BR': 'off' });
+    expect(states).toMatchObject({ es: 'live', de: 'draft', 'pt-BR': 'off' });
     expect(servedLocales(states)).toEqual(['es', 'de']);
     expect(liveLocales(states)).toEqual(['es']);
   });
@@ -229,6 +230,11 @@ describe('the localized 404', () => {
     expect(out).not.toContain('This page');
   });
 
+  it('turns the page right to left for a right-to-left language, and only then', () => {
+    expect(localizedNotFound(english, file('ar', { dir: 'rtl' }))).toContain('<html lang="ar" dir="rtl">');
+    expect(localizedNotFound(english, file('es'))).toContain('<html lang="es">');
+  });
+
   it('gives up (null) when the English template changed, so the caller keeps the English page', () => {
     expect(localizedNotFound('<html lang="en"><h1>Oops</h1></html>', file('es'))).toBeNull();
   });
@@ -284,7 +290,8 @@ describe('structured data and navigation', () => {
     expect(resolveLocaleFile(data, { isOn: n => n === 'event_sync', tokens: { SIGNIN_METHODS: 'Google o Apple' } }).pages.pricing.article).toBe('con Google o Apple');
   });
 
-  it('knows the three language codes', () => {
-    expect(LOCALE_CODES).toEqual(['es', 'de', 'pt-BR']);
+  it('serves the same languages, in the same order, as the browser code', () => {
+    expect(LOCALE_CODES).toEqual([...SITE_LOCALES]);
+    expect(LOCALE_CODES).toEqual(['es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur']);
   });
 });

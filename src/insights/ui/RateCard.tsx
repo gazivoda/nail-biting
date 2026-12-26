@@ -20,7 +20,7 @@ export function RateCard({ title, rate, sentence, empty }: {
         <>
           <p className="font-display text-6xl font-extrabold leading-none tracking-[-0.045em] tabular-nums text-stone-900 dark:text-stone-100">
             {Math.round(rate * 100)}
-            <span className="ml-1 text-3xl text-stone-600 dark:text-stone-300">%</span>
+            <span className="ms-1 text-3xl text-stone-600 dark:text-stone-300">%</span>
           </p>
           {sentence && <p className="mt-3 text-sm text-stone-600 dark:text-stone-300">{sentence}</p>}
         </>

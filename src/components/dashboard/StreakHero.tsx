@@ -58,7 +58,7 @@ export function StreakHero() {
       className="bite relative overflow-hidden bg-deep text-white rounded-[3rem] p-6 sm:p-8"
       data-tour="streak-card"
     >
-      <Rings className="-bottom-52 -right-40 h-[28rem] w-[28rem]" />
+      <Rings className="-bottom-52 -end-40 h-[28rem] w-[28rem]" />
       {/* Overline */}
       <div className="flex items-center gap-2 mb-6">
         <span className="w-2 h-2 rounded-full bg-lime-300 animate-pulse" />

@@ -27,7 +27,8 @@ describe('the flag registry', () => {
       'event_sync', 'data_backup', 'insights', 'photo_diary', 'weekly_email', 'phone_companion',
       'background_watching', 'desktop_app', 'signin_magic_link', 'signin_apple', 'signin_microsoft',
       'free_tier', 'lifetime_plan', 'gift_plan', 'referrals', 'regional_pricing', 'share_links',
-      'compare_competitors', 'social_proof', 'locale_es', 'locale_de', 'locale_pt_br', 'app_analytics',
+      'compare_competitors', 'social_proof', 'locale_es', 'locale_de', 'locale_pt_br',
+      'locale_zh_cn', 'locale_hi', 'locale_ar', 'locale_fr', 'locale_bn', 'locale_id', 'locale_ur', 'app_analytics',
     ];
     expect([...FLAG_NAMES].sort()).toEqual([...planned].sort());
   });

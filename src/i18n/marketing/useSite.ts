@@ -13,7 +13,7 @@
 
 import { useMemo, type ReactNode } from 'react';
 import { useLocale } from '../hooks';
-import { LOCALE_INFO } from '../core';
+import { intlTagOf } from '../core';
 import type { Params } from '../message';
 import type { RichTags } from '../scope';
 import { useFlagIsOn } from '../../features/useFlagCopy';
@@ -44,7 +44,7 @@ export function useSiteBag(): Params {
     };
     const on = (flag: string) => ({ signin_apple: apple, signin_microsoft: microsoft, signin_magic_link: magic } as Record<string, boolean>)[flag] ?? false;
     // English keeps "Google" in the message: shared/flagCopy.js (copy()) rewrites English when another method is on.
-    const methods = locale === 'en' ? 'Google' : methodsText(LOCALE_INFO[locale].tag, names, on);
+    const methods = locale === 'en' ? 'Google' : methodsText(intlTagOf(locale), names, on);
     return siteBag({ locale, sync, phone, methods });
   }, [locale, sync, phone, apple, microsoft, magic, chrome]);
 }

@@ -77,7 +77,7 @@ export function CelebrationCard({ status, shareState = 'idle', onShare, onClose 
         data-testid="milestone-card"
         className="bite sg-dark relative w-full max-w-md overflow-hidden rounded-[2rem] border border-transparent bg-deep p-7 text-white sm:p-9 dark:border-ink-400 motion-safe:animate-fade-up"
       >
-        <Rings className="-bottom-24 -left-20 h-72 w-72" />
+        <Rings className="-bottom-24 -start-20 h-72 w-72" />
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-lime-300">{t('milestone.kicker')}</p>
           <p className="mt-3 font-display text-6xl font-extrabold leading-[0.9] tracking-[-0.045em] sm:text-7xl">{status.def.figure}</p>

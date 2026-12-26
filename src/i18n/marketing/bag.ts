@@ -18,7 +18,7 @@
 // English pages contain.
 
 import { TRIAL_COPY, TRIAL_DAYS } from '../../../shared/plans.js';
-import { LOCALE_INFO, type Locale } from '../core.ts';
+import { intlTagOf, keepPriceOrder, type Locale } from '../core.ts';
 import { pageUrl } from './routes.ts';
 
 export const LIST_PRICES = { monthly: 2.99, yearly: 29, yearlyPerMonth: 2.42, savePercent: 19 } as const;
@@ -54,7 +54,7 @@ function usd(tag: string, digits: 0 | 2): Intl.NumberFormat {
 
 /** USD in a language's own style: "$2.99" (en), "2,99 US$" (es), "2,99 $" (de), "US$ 2,99" (pt-BR). */
 export function formatUsd(tag: string, amount: number, digits: 0 | 2 = 2): string {
-  return usd(tag, digits).format(amount);
+  return keepPriceOrder(tag, usd(tag, digits).format(amount));
 }
 
 export function formatSavePercent(tag: string, percent: number = LIST_PRICES.savePercent): string {
@@ -62,7 +62,7 @@ export function formatSavePercent(tag: string, percent: number = LIST_PRICES.sav
 }
 
 export function siteBag({ locale, sync = false, phone = false, methods = 'Google', trialDays = TRIAL_DAYS }: BagInput): Record<string, string | number> {
-  const tag = LOCALE_INFO[locale].tag;
+  const tag = intlTagOf(locale);
   return {
     trialDays,
     trialHyphen: TRIAL_COPY.TRIAL_HYPHEN,

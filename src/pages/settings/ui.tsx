@@ -61,7 +61,7 @@ export function Toggle({ value, onChange, label }: { value: boolean; onChange: (
       className="group flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-full"
     >
       <span className={`relative h-8 w-14 rounded-full transition-colors duration-200 ${value ? 'bg-deep dark:bg-lime-300' : 'bg-stone-300 dark:bg-ink-400'}`}>
-        <span className={`absolute left-1 top-1 h-6 w-6 rounded-full transition-transform duration-200 ${value ? 'translate-x-6 bg-lime-300 dark:bg-deep' : 'translate-x-0 bg-white dark:bg-stone-300'}`} />
+        <span className={`absolute start-1 top-1 h-6 w-6 rounded-full transition-transform duration-200 ${value ? 'translate-x-6 rtl:-translate-x-6 bg-lime-300 dark:bg-deep' : 'translate-x-0 bg-white dark:bg-stone-300'}`} />
       </span>
     </button>
   );

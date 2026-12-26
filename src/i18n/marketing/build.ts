@@ -7,7 +7,7 @@
 //
 // scripts/generate-locale-pages.mjs is the only caller in production; the tests call it directly.
 
-import { LOCALE_INFO } from '../core.ts';
+import { LOCALE_INFO, intlTagOf } from '../core.ts';
 import { siteBag } from './bag.ts';
 import { buildAbout, buildHome, buildHow, buildPricing, type PageFile } from './articles.ts';
 import { createTranslator, escapeHtml, mergeCatalogs, type CatalogLike } from './translate.ts';
@@ -24,6 +24,8 @@ export interface LocaleFile {
   version: 1;
   locale: SiteLocale;
   htmlLang: string;
+  /** `rtl` for Arabic and Urdu; absent for a left-to-right language. */
+  dir?: 'rtl';
   ogLocale: string;
   hreflang: string;
   /** First path segment: `es`, `de`, `pt-br`. */
@@ -111,7 +113,7 @@ export function buildLocaleFile({ locale, ledger = {}, site, meta, reviewed, pub
 
   // The sign-in methods in words, once per combination (the translator above leaves them as a token).
   const catalogFor = mergeCatalogs(site, meta);
-  const tag = LOCALE_INFO[locale].tag;
+  const tag = intlTagOf(locale);
   const names = {
     google: tr.text('marketing-chrome', 'signin.google'), apple: tr.text('marketing-chrome', 'signin.apple'),
     microsoft: tr.text('marketing-chrome', 'signin.microsoft'), magic: tr.text('marketing-chrome', 'signin.magic'),
@@ -128,6 +130,7 @@ export function buildLocaleFile({ locale, ledger = {}, site, meta, reviewed, pub
     version: 1,
     locale,
     htmlLang: HREFLANG[locale],
+    ...(LOCALE_INFO[locale].dir ? { dir: LOCALE_INFO[locale].dir } : {}),
     ogLocale: OG_LOCALE[locale],
     hreflang: HREFLANG[locale],
     prefix: URL_PREFIX[locale],

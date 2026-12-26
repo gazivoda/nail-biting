@@ -253,7 +253,7 @@ describe('the Lifetime rules', () => {
   });
 
   it('do not touch the translations: the draft languages keep saying what they said', async () => {
-    for (const locale of ['es', 'de', 'pt-BR']) {
+    for (const locale of ['es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur']) {
       const { messages: pricing } = await import(`../src/i18n/locales/${locale}/marketing-pricing.ts`);
       const { messages: home } = await import(`../src/i18n/locales/${locale}/marketing-home.ts`);
       for (const text of [pricing['faq.1.a'], pricing['faq.2.q'], pricing['faq.2.a'], home['faq.1.a'], home['faq.8.a']]) {
@@ -328,7 +328,7 @@ describe('the Lifetime rules on the pages that quote our price', () => {
   });
 
   it('change nothing in the draft languages: no translated message holds an English sentence of theirs', async () => {
-    const catalogs = import.meta.glob('../src/i18n/locales/{es,de,pt-BR}/*.ts', { eager: true });
+    const catalogs = import.meta.glob('../src/i18n/locales/{es,de,pt-BR,zh-CN,hi,ar,fr,bn,id,ur}/*.ts', { eager: true });
     expect(Object.keys(catalogs).length).toBeGreaterThan(10);
     for (const [file, module] of Object.entries(catalogs)) {
       for (const [key, text] of Object.entries(module.messages ?? {})) {

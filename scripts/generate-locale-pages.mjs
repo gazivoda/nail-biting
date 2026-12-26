@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Writes dist/i18n/<locale>.json for the server (WS12b): the localized marketing pages of Spanish, German and
-// Brazilian Portuguese, rendered to final text, plus each language's review marker.
+// Writes dist/i18n/<locale>.json for the server (WS12b): the localized marketing pages of every language
+// in SITE_LOCALES (src/i18n/marketing/routes.ts), rendered to final text, plus each language's review marker.
 //
 //   node scripts/generate-locale-pages.mjs
 //
@@ -18,16 +18,11 @@ import { fileURLToPath } from 'node:url';
 
 // Node >= 22.18 strips TypeScript types on import, so the .ts files load directly.
 const { buildLocaleFile } = await import('../src/i18n/marketing/build.ts');
+const { SITE_LOCALES } = await import('../src/i18n/marketing/routes.ts');
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const OUT = join(DIST, 'i18n');
-
-const LOCALES = [
-  { locale: 'es', dir: 'es' },
-  { locale: 'de', dir: 'de' },
-  { locale: 'pt-BR', dir: 'pt-BR' },
-];
 
 let ledger = {};
 try {
@@ -40,10 +35,10 @@ if (!existsSync(DIST)) {
 }
 mkdirSync(OUT, { recursive: true });
 
-for (const { locale, dir } of LOCALES) {
-  const { catalog: site } = await import(`../src/i18n/locales/${dir}/site.ts`);
-  const { catalog: meta } = await import(`../src/i18n/locales/${dir}/meta.ts`);
-  const { reviewed, publishedUnreviewed } = await import(`../src/i18n/locales/${dir}/reviewed.ts`);
+for (const locale of SITE_LOCALES) {
+  const { catalog: site } = await import(`../src/i18n/locales/${locale}/site.ts`);
+  const { catalog: meta } = await import(`../src/i18n/locales/${locale}/meta.ts`);
+  const { reviewed, publishedUnreviewed = false } = await import(`../src/i18n/locales/${locale}/reviewed.ts`);
   const file = buildLocaleFile({ locale, ledger, site, meta, reviewed, publishedUnreviewed });
   writeFileSync(join(OUT, `${locale}.json`), JSON.stringify(file));
   console.log(`generate-locale-pages: i18n/${locale}.json - ${Object.keys(file.pages).join(', ')} (reviewed: ${reviewed}, published unreviewed: ${publishedUnreviewed})`);

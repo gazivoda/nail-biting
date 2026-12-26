@@ -1,4 +1,4 @@
-// usage: node scripts/i18n/dom-probe/switch.mjs <port> <dist> <locale: es|de|pt-BR>
+// usage: node scripts/i18n/dom-probe/switch.mjs <port> <dist> <locale: es|de|pt-BR|zh-CN|hi|ar|fr|bn|id|ur>
 //
 // The live switch, in a real browser, without a reload: opens the signed-in app in English with the locale flags on, picks the language
 // in Settings > Account & Sync > Language, waits for the catalog, and then for Watch, History, Insights and Settings
@@ -8,11 +8,13 @@
 // Also reports <html lang> at each step and whether the page reloaded (it must not).
 import { launchChrome, CDP, openPage, sleep } from '../../background-probe/cdp.mjs';
 import { startRig } from '../../background-probe/rig.mjs';
+import { LOCALE_INFO } from '../../../src/i18n/core.ts';
+import { SITE_FLAG } from '../../../src/i18n/marketing/routes.ts';
 
 const [portArg, dist, locale] = process.argv.slice(2);
 const port = Number(portArg);
-const NATIVE = { es: 'Español', de: 'Deutsch', 'pt-BR': 'Português (Brasil)', en: 'English' };
-const FLAGS = 'locale_es,locale_de,locale_pt_br,detection_behaviors,hrt_coaching,urge_timer,false_positive_controls,event_sync,data_backup,insights,photo_diary,weekly_email,background_watching,free_tier,lifetime_plan,gift_plan,referrals,share_links';
+const NATIVE = Object.fromEntries(Object.values(LOCALE_INFO).map(l => [l.code, l.native]));
+const FLAGS = Object.values(SITE_FLAG).join(',') + ',detection_behaviors,hrt_coaching,urge_timer,false_positive_controls,event_sync,data_backup,insights,photo_diary,weekly_email,background_watching,free_tier,lifetime_plan,gift_plan,referrals,share_links';
 
 const rig = await startRig({ dist, port, flags: FLAGS });
 const chrome = await launchChrome({ port: port + 1000, headless: 'new' });
@@ -23,7 +25,7 @@ const lines = (page) => page.eval(`(() => { const out = []; const w = document.c
 const html = (page) => page.eval('document.body.innerHTML.replace(/\\d+/g, "0").replace(/ref=[A-Z0-9]+/g, "ref=X").replace(/ style=""/g, "").replace(/_r_[a-z0-9]+_/g, "_r_")');
 const nav = (page, i) => page.eval(`(() => { const b = [...document.querySelectorAll('nav button')][${i}]; if (b) b.click(); })()`, { userGesture: true }).then(() => sleep(2500));
 const clickText = (page, text) => page.eval(`(() => { const b = [...document.querySelectorAll('button,[role=radio],a')].find((x) => x.innerText.trim() === ${JSON.stringify(text)}); if (!b) return false; b.click(); return true; })()`, { userGesture: true });
-const insightsLabel = { en: 'Insights', es: 'Análisis', de: 'Einblicke', 'pt-BR': 'Análises' };
+const insightsLabel = { en: 'Insights', [locale]: (await import(`../../../src/i18n/locales/${locale}/history.ts`)).messages['switch.insights'] };
 
 const WORDS = /[\p{L}][\p{L}'’-]{1,}/gu;
 const BRAND = new Set(['Stop', 'Biting', 'Google', 'Apple', 'Microsoft', 'Paddle', 'PWA', 'iOS', 'Rig', 'User', 'RU', 'AM', 'PM', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);

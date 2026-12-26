@@ -462,7 +462,7 @@ server: the code is behind `import.meta.env.DEV` and is absent from production b
 `insights`, `photo_diary`, `weekly_email` (WS5); `phone_companion` (WS6); `background_watching` (WS7a);
 `desktop_app` (WS7b); `signin_magic_link`, `signin_apple`, `signin_microsoft` (WS8); `free_tier`, `lifetime_plan`,
 `gift_plan`, `referrals`, `regional_pricing` (WS9); `share_links` (WS10); `compare_competitors`, `social_proof`
-(WS11a); `locale_es`, `locale_de`, `locale_pt_br` (WS12); `app_analytics` (WS14). `social_proof` additionally hides itself while its data
+(WS11a); `locale_es`, `locale_de`, `locale_pt_br`, `locale_zh_cn`, `locale_hi`, `locale_ar`, `locale_fr`, `locale_bn`, `locale_id`, `locale_ur` (WS12); `app_analytics` (WS14). `social_proof` additionally hides itself while its data
 file is empty; that check is the feature's, not the flag's.
 
 `dependsOn` in the registry (and `FLAG_DEPENDS_ON` in `server/features.js`) is advisory: the server logs a warning at boot when
@@ -1484,7 +1484,7 @@ turning it on touch". "Page" = a gated marketing page (`src/data/featurePagePath
 | `share_links` | `server/routes/share.js`; page `/features/share-with-therapist` | `SharingSection.tsx`, `SharingSettings.tsx` |
 | `compare_competitors` | `server.js` (`GATED_FLAG`), `server/marketing/gatedPages.js` | `ComparePage.tsx` |
 | `social_proof` | `server.js` (testimonials article) | `src/components/site/Testimonials.tsx` |
-| `locale_es`, `locale_de`, `locale_pt_br` | `server/marketing/localePages.js` via `server.js` (`localeState`: flag off = branded 404, on = served; the `reviewed` marker in `dist/i18n/<locale>.json` decides noindex or indexable; sitemap, hreflang, `sb-locales` switcher marker); section 24 | `src/i18n/LocaleHost.tsx` (the only link between a language and the flags), `LanguageSettings.tsx` (the card appears while one is on), `meta.ts` |
+| `locale_es`, `locale_de`, `locale_pt_br`, `locale_zh_cn`, `locale_hi`, `locale_ar`, `locale_fr`, `locale_bn`, `locale_id`, `locale_ur` | `server/marketing/localePages.js` via `server.js` (`localeState`: flag off = branded 404, on = served; the `reviewed` marker in `dist/i18n/<locale>.json` decides noindex or indexable; sitemap, hreflang, `sb-locales` switcher marker); section 24 | `src/i18n/LocaleHost.tsx` (the only link between a language and the flags), `LanguageSettings.tsx` (the card appears while one is on), `meta.ts` |
 
 **Gated pages are linked from the footer while their flag is on, and from nowhere while it is off.** Before this, the only inbound link to a page like `/features/phone-companion` was the `<noscript>` navigation, so a crawler that renders the page found nothing to follow and the page sat in "crawled, currently not indexed". A link cannot be written into the footer or a post (it would be a dead link the day the flag goes off), and it cannot come from `useFeature` (that asks `/api/features`, which marketing pages never do, and it would put the gated addresses into the JS bundle). So the server builds one list from the open pages, `GATED_LINKS = gatedFooterLinks(GATED_CONTENT)` in `server.js` (`server/marketing/gatedPages.js`: each page's address and its title up to the first colon), and writes it where each reader looks: a `<script type="application/json" id="sb-gated-links">` in the head of every 200 page (`sendHtml`), which `SiteFooter` reads on its first render through `src/features/gatedLinks.ts` (no request, same classes as the other footer links, English pages only); a `<nav aria-label="More from Stop Biting">` at the end of the crawler article (`injectSsrArticle`); and the noscript nav, as before. All three come from the same `GATED_CONTENT` that opens the pages, so a link exists exactly while its page answers 200. With every gated flag off nothing is added to any response (pinned in `scripts/featurePages.test.mjs`, together with a check that no gated address is in `dist/assets`). A visitor whose service worker serves the cached shell has no block and so sees no link: unknown means no link, never a dead one. The same list is why an open page's "Related reading" loses its links to gated pages that are closed (`withoutClosedPageLinks`). A new gated page needs no footer work: it appears in the footer when it is open. The header has no list of pages to extend (only in-page anchors and the blog).
 
@@ -1492,7 +1492,7 @@ turning it on touch". "Page" = a gated marketing page (`src/data/featurePagePath
 
 ## 23. Localization of the signed-in app (WS12a, flags `locale_es`, `locale_de`, `locale_pt_br`)
 
-Full notes: `docs/agents/ws12a-notes.md`. The short version:
+Full notes: `docs/agents/ws12a-notes.md`. Seven more languages (zh-CN, hi, ar, fr, bn, id, ur) joined on 2026-12-26; Arabic and Urdu are right to left. The short version:
 
 - **Where the text lives.** `src/i18n/scopes/<area>.ts` holds the English messages of one area and exports its `t` / `useT`; the translations are
   `src/i18n/locales/{es,de,pt-BR}/<area>.ts`, typed `Record<keyof English, string>`. English is the source of truth. A scope is imported by the

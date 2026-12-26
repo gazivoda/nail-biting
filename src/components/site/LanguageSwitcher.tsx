@@ -65,7 +65,7 @@ export function LanguageSwitcher({ page, variant }: { page?: SitePage; variant: 
         <Globe size={16} aria-hidden="true" />
         {short}
       </summary>
-      <div className="absolute right-0 top-full z-[60] mt-1 flex min-w-40 flex-col gap-0.5 rounded-2xl border border-[color:var(--sg-rule)] bg-white p-2 text-[0.9375rem] font-semibold text-[color:var(--sg-ink-2)] shadow-lg">
+      <div className="absolute end-0 top-full z-[60] mt-1 flex min-w-40 flex-col gap-0.5 rounded-2xl border border-[color:var(--sg-rule)] bg-white p-2 text-[0.9375rem] font-semibold text-[color:var(--sg-ink-2)] shadow-lg">
         {links}
       </div>
     </details>

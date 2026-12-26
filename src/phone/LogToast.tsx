@@ -39,7 +39,7 @@ export function LogToast({ toast, flow, customTags }: { toast: Toast | null; flo
                 flow.undo();
                 window.setTimeout(() => log?.querySelector('button')?.focus(), 0);
               }}
-              className="-mr-2 inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-semibold text-forest-700 underline underline-offset-4 hover:text-forest-600 dark:text-forest-300 dark:hover:text-forest-200"
+              className="-me-2 inline-flex min-h-11 shrink-0 items-center px-3 text-sm font-semibold text-forest-700 underline underline-offset-4 hover:text-forest-600 dark:text-forest-300 dark:hover:text-forest-200"
             >
               {tc('undo')}
             </button>

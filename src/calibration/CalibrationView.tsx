@@ -190,7 +190,7 @@ export function CalibrationPanel({ state, now, link, problem, seen, onBegin, dia
               <p className="text-base leading-relaxed">
                 {t('intro.lead')}
               </p>
-              <ol className="list-decimal space-y-1 pl-5 text-base">
+              <ol className="list-decimal space-y-1 ps-5 text-base">
                 <li>{t('instruction.rest')}</li>
                 <li>{t('instruction.real')}</li>
               </ol>

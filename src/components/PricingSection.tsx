@@ -97,7 +97,7 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
       <div className={lifetimeOn ? 'mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3' : 'mt-12 grid max-w-4xl gap-6 md:grid-cols-2'}>
         {/* ── Yearly: recommended ─────────────────────────────────────── */}
         <div className="sg-plate sg-dark relative flex flex-col !border-transparent !bg-[color:var(--sg-deep)] p-7 sm:p-9">
-          <p className="absolute -top-3.5 left-7 rounded-full bg-[color:var(--sg-signal)] px-3 py-1 text-[0.8125rem] font-bold text-[color:var(--sg-deep)]">
+          <p className="absolute -top-3.5 start-7 rounded-full bg-[color:var(--sg-signal)] px-3 py-1 text-[0.8125rem] font-bold text-[color:var(--sg-deep)]">
             {localized ? t('pricing.badge.localized') : t('pricing.badge.save')}
           </p>
           <p className="sg-h3">{t('pricing.yearly')}</p>

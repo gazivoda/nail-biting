@@ -19,7 +19,7 @@
 // that part of the bundle. Where the pick is stored is plugged in by ./persist.ts, which only the signed-in
 // app imports; with nothing plugged in the language is English.
 
-export const LOCALES = ['en', 'es', 'de', 'pt-BR'] as const;
+export const LOCALES = ['en', 'es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur'] as const;
 export type Locale = (typeof LOCALES)[number];
 export type ForeignLocale = Exclude<Locale, 'en'>;
 
@@ -27,10 +27,21 @@ export interface LocaleInfo {
   code: Locale;
   /** The language's name in itself. Never translated: a person must be able to find their own language. */
   native: string;
-  /** BCP 47 tag for Intl and for <html lang>. */
+  /** BCP 47 tag for <html lang>. */
   tag: string;
+  /**
+   * The tag Intl gets, where it differs from `tag`. Arabic, Hindi, Bengali and Urdu each have digits of their own that
+   * Intl picks for some regions and not others; the app draws most of its numbers itself (counters, charts) in 0-9, so
+   * these ask Intl for 0-9 too and one screen never mixes two sets of digits.
+   */
+  intl?: string;
+  /** Writing direction, for <html dir>. Left to right unless it says so. */
+  dir?: 'rtl';
   /** The flag that lets people pick it (the owner turns it on after a native review). */
-  flag: 'locale_es' | 'locale_de' | 'locale_pt_br' | null;
+  flag:
+    | 'locale_es' | 'locale_de' | 'locale_pt_br'
+    | 'locale_zh_cn' | 'locale_hi' | 'locale_ar' | 'locale_fr' | 'locale_bn' | 'locale_id' | 'locale_ur'
+    | null;
 }
 
 export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
@@ -38,7 +49,28 @@ export const LOCALE_INFO: Record<Locale, LocaleInfo> = {
   es: { code: 'es', native: 'Español', tag: 'es', flag: 'locale_es' },
   de: { code: 'de', native: 'Deutsch', tag: 'de', flag: 'locale_de' },
   'pt-BR': { code: 'pt-BR', native: 'Português (Brasil)', tag: 'pt-BR', flag: 'locale_pt_br' },
+  'zh-CN': { code: 'zh-CN', native: '简体中文', tag: 'zh-CN', flag: 'locale_zh_cn' },
+  hi: { code: 'hi', native: 'हिन्दी', tag: 'hi', intl: 'hi-u-nu-latn', flag: 'locale_hi' },
+  ar: { code: 'ar', native: 'العربية', tag: 'ar', intl: 'ar-u-nu-latn', dir: 'rtl', flag: 'locale_ar' },
+  fr: { code: 'fr', native: 'Français', tag: 'fr', flag: 'locale_fr' },
+  bn: { code: 'bn', native: 'বাংলা', tag: 'bn', intl: 'bn-u-nu-latn', flag: 'locale_bn' },
+  id: { code: 'id', native: 'Bahasa Indonesia', tag: 'id', flag: 'locale_id' }, // i18n-ignore: a language's name in itself is never translated
+  ur: { code: 'ur', native: 'اردو', tag: 'ur', intl: 'ur-u-nu-latn', dir: 'rtl', flag: 'locale_ur' },
 };
+
+/** The tag to hand to Intl for a locale. */
+export function intlTagOf(locale: Locale): string {
+  return LOCALE_INFO[locale].intl ?? LOCALE_INFO[locale].tag;
+}
+
+/**
+ * A formatted price, safe inside right-to-left text: the browser would otherwise move the currency sign to the other
+ * side of the number ("2.99$", "$US 2.99"). The invisible isolates (U+2066, U+2069) keep the piece left to right.
+ * Other languages get the text back untouched.
+ */
+export function keepPriceOrder(tag: string, price: string): string {
+  return /^(?:ar|ur)\b/.test(tag) ? `\u2066${price.replace(/\u200f/g, '')}\u2069` : price;
+}
 
 export function isLocale(x: unknown): x is Locale {
   return typeof x === 'string' && (LOCALES as readonly string[]).includes(x);
@@ -55,6 +87,13 @@ const LOADERS: Record<ForeignLocale, () => Promise<LocaleModule>> = {
   es: () => import('./locale-es'),
   de: () => import('./locale-de'),
   'pt-BR': () => import('./locale-pt-BR'),
+  'zh-CN': () => import('./locale-zh-CN'),
+  hi: () => import('./locale-hi'),
+  ar: () => import('./locale-ar'),
+  fr: () => import('./locale-fr'),
+  bn: () => import('./locale-bn'),
+  id: () => import('./locale-id'),
+  ur: () => import('./locale-ur'),
 };
 
 // The text of the localized MARKETING pages (WS12b) is a second, smaller catalog per language, fetched by a visitor
@@ -65,6 +104,13 @@ const SITE_LOADERS: Record<ForeignLocale, () => Promise<LocaleModule>> = {
   es: () => import('./locale-site-es'),
   de: () => import('./locale-site-de'),
   'pt-BR': () => import('./locale-site-pt-BR'),
+  'zh-CN': () => import('./locale-site-zh-CN'),
+  hi: () => import('./locale-site-hi'),
+  ar: () => import('./locale-site-ar'),
+  fr: () => import('./locale-site-fr'),
+  bn: () => import('./locale-site-bn'),
+  id: () => import('./locale-site-id'),
+  ur: () => import('./locale-site-ur'),
 };
 
 /** Where the pick lives. ./persist.ts plugs in the storage module; nothing is plugged in on the marketing pages. */
@@ -102,7 +148,11 @@ function applyDocumentLang() {
   const want = LOCALE_INFO[effective].tag;
   // Never write the attribute while English is showing and we have not changed it: the page stays as served.
   if (effective === 'en' && !langWritten) return;
-  if (document.documentElement.lang !== want) document.documentElement.lang = want;
+  const root = document.documentElement;
+  if (root.lang !== want) root.lang = want;
+  // `dir` is only ever written for a right-to-left language, and taken away again when it is left.
+  const dir = LOCALE_INFO[effective].dir ?? '';
+  if ((root.dir || '') !== dir) root.dir = dir;
   langWritten = true;
 }
 
@@ -186,12 +236,12 @@ export function subscribeLocale(fn: () => void): () => void {
 
 /** The BCP 47 tag of the effective locale, for Intl. */
 export function intlTag(): string {
-  return LOCALE_INFO[effective].tag;
+  return intlTagOf(effective);
 }
 
 /** `undefined` while English shows (Intl then uses the browser's own formats, as the app always did), else the tag. */
 export function intlLocaleArg(): string | undefined {
-  return effective === 'en' ? undefined : LOCALE_INFO[effective].tag;
+  return effective === 'en' ? undefined : intlTagOf(effective);
 }
 
 /** The translated message, or undefined (English locale, catalog not here yet, or the key is missing). */

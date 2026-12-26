@@ -1,11 +1,11 @@
-// The localized marketing pages (WS12b): /es, /es/pricing, /de/..., /pt-br/... in Spanish, German and Brazilian Portuguese.
+// The localized marketing pages (WS12b): /es, /es/pricing, /de/..., /pt-br/... and so on for every language in LOCALE_CODES.
 //
 // server.js owns the wiring (the helpers it passes in, the dist folder); the decisions live here so they are unit-tested
 // without booting a server, and so server.js carries one named block instead of 800 lines.
 //
 // THE THREE STATES of a language (the whole policy, one function: localeState):
 //
-//   off    the language's flag (locale_es, locale_de, locale_pt_br) is off. Production today. Nothing is registered:
+//   off    the language's flag (locale_es, locale_de, ...) is off. Production today. Nothing is registered:
 //          the addresses are the branded 404 like any unknown address, they are in no sitemap, no page names them in a
 //          hreflang, no language switcher is drawn. The site is byte for byte what it was without this module.
 //   draft  the flag is ON but the language's `reviewed` marker (src/i18n/locales/<x>/reviewed.ts) is still false:
@@ -25,7 +25,7 @@ import { flagAwareDeep, fillCopyTokensDeep } from '../../shared/flagCopy.js';
 import { heroShotPreloadTag } from '../../shared/heroShot.js';
 
 export const ORIGIN = 'https://stopbiting.today';
-export const LOCALE_CODES = ['es', 'de', 'pt-BR'];
+export const LOCALE_CODES = ['es', 'de', 'pt-BR', 'zh-CN', 'hi', 'ar', 'fr', 'bn', 'id', 'ur'];
 export const PAGES = ['home', 'how', 'pricing', 'about'];
 /** The English address of each page the localized pages mirror. */
 export const ENGLISH_PATHS = { home: '/', how: '/how-it-works', pricing: '/pricing', about: '/about' };
@@ -201,6 +201,9 @@ export function withLocaleAlternates(xml, { states, files }) {
 
 const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** The opening <html> tag of a page in a language: its lang, and dir="rtl" for the ones written right to left. */
+const htmlTag = data => `<html lang="${escapeHtml(data.htmlLang)}"${data.dir === 'rtl' ? ' dir="rtl"' : ''}>`;
+
 /**
  * The branded 404 page in a language, made from the English one by swapping its text. Returns null when the English
  * template no longer has the pieces this knows about (the caller then serves the English page rather than a broken one).
@@ -208,7 +211,7 @@ const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 export function localizedNotFound(englishHtml, data) {
   const home = data.paths.home ?? `/${data.prefix}`;
   const swaps = [
-    ['<html lang="en">', `<html lang="${escapeHtml(data.htmlLang)}">`],
+    ['<html lang="en">', htmlTag(data)],
     ['<title>Page not found | Stop Biting</title>', `<title>${escapeHtml(data.notFound.title)}</title>`],
     ['<h1>This page doesn\'t exist.</h1>', `<h1>${escapeHtml(data.notFound.h1)}</h1>`],
     ['<p>The link may be broken or the page may have moved. The app, the guides and everything else are where they were.</p>', `<p>${escapeHtml(data.notFound.p)}</p>`],
@@ -428,7 +431,7 @@ export function registerLocalePages(h) {
       if (!content) continue;
       h.app.get(path, (_req, res) => {
         const canonical = `${ORIGIN}${path}`;
-        let html = shell.replace('<html lang="en">', () => `<html lang="${data.htmlLang}">`);
+        let html = shell.replace('<html lang="en">', () => htmlTag(data));
         html = h.injectMeta(html, {
           title: content.title,
           description: content.description,

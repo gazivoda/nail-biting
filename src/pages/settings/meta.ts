@@ -34,7 +34,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSectionMeta[] = [
   { id: 'alerts',       title: 'Alerts',         owner: 'WS2',  flags: ['hrt_coaching'] }, // i18n-ignore: internal registry label, never rendered (settings.test.tsx pins it)
   { id: 'behaviors',    title: 'Behaviors',      owner: 'WS1',  flags: ['detection_behaviors'] }, // i18n-ignore: internal registry label, never rendered (settings.test.tsx pins it)
   { id: 'schedule',     title: 'Schedule',       owner: 'WS7a', flags: ['background_watching'] }, // i18n-ignore: internal registry label, never rendered (settings.test.tsx pins it)
-  { id: 'account-sync', title: 'Account & Sync', owner: 'WS4',  flags: ['event_sync', 'signin_magic_link', 'signin_apple', 'signin_microsoft', 'weekly_email', 'referrals', 'locale_es', 'locale_de', 'locale_pt_br'] }, // i18n-ignore: internal registry label, never rendered (settings.test.tsx pins it)
+  { id: 'account-sync', title: 'Account & Sync', owner: 'WS4',  flags: ['event_sync', 'signin_magic_link', 'signin_apple', 'signin_microsoft', 'weekly_email', 'referrals', 'locale_es', 'locale_de', 'locale_pt_br', 'locale_zh_cn', 'locale_hi', 'locale_ar', 'locale_fr', 'locale_bn', 'locale_id', 'locale_ur'] }, // i18n-ignore: internal registry label, never rendered (settings.test.tsx pins it)
   { id: 'data',         title: 'Data',           owner: 'WS4',  flags: ['data_backup', 'event_sync', 'photo_diary'] }, // i18n-ignore: internal registry label, never rendered (settings.test.tsx pins it)
   { id: 'sharing',      title: 'Sharing',        owner: 'WS10', flags: ['share_links'] }, // i18n-ignore: internal registry label, never rendered (settings.test.tsx pins it)
 ];

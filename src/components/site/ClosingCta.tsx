@@ -11,7 +11,7 @@ export function ClosingCta({ source = 'page_closing' }: { source?: string } = {}
     <section aria-label={t('cta.aria')} className="pb-10 pt-6 lg:pb-14">
       <div className="sg-container">
         <div className="sg-hero sg-dark bite relative flex flex-col items-start gap-8 overflow-hidden p-8 py-14 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-16">
-          <Rings className="-left-64 -top-64 h-[40rem] w-[40rem]" />
+          <Rings className="-start-64 -top-64 h-[40rem] w-[40rem]" />
           <div className="relative">
             <p className="sg-h1 max-w-[12ch]">{t.rich('cta.heading', undefined, { hl: chunks => <span className="sg-hl">{chunks}</span> })}</p>
             <p className="mt-5 max-w-[48ch] text-lg text-white/80">

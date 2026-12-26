@@ -118,7 +118,7 @@ export default defineConfig({
           // (locale-site-<x>) both import. Left to Rollup they become a chunk named after one of them
           // (reviewed-*.js), which the service worker would precache for every English visitor. Named locale-*
           // they stay behind `globIgnores: **/assets/locale-*.js` below.
-          const lang = id.match(/[\\/]src[\\/]i18n[\\/]locales[\\/](es|de|pt-BR)[\\/](?:plans|reviewed)\.ts$/);
+          const lang = id.match(/[\\/]src[\\/]i18n[\\/]locales[\\/](es|de|pt-BR|zh-CN|hi|ar|fr|bn|id|ur)[\\/](?:plans|reviewed)\.ts$/);
           if (lang) return `locale-${lang[1]}-shared`;
           // Which node_modules chunk a library goes in is read off the module graph, see scripts/build/chunks.ts:
           // `vendor` is only what the entry needs, so a marketing page does not download recharts' dependencies,
