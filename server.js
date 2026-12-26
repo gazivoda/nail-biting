@@ -2768,7 +2768,7 @@ if (!existsSync(distPath)) {
     },
     '/compare/ai-detection-apps': {
       title: 'Best AI Apps to Stop Nail Biting: 2026 Comparison',
-      description: 'Every AI webcam app that detects nail biting in 2026 (Stop Biting, Hands Off, Nailed and SmartBehavior) compared on platforms, price and privacy.',
+      description: 'AI webcam apps that detect nail biting in 2026: Stop Biting, Hands Off, Nailed, SmartBehavior and five more, compared on platforms, price and privacy.',
       date: '2026-08-11',
     },
     // The two entries below carry `flag`: the handler below answers 404 (the branded, noindex
@@ -2846,12 +2846,17 @@ if (!existsSync(distPath)) {
     '@type': 'ItemList',
     name: 'AI Apps That Detect Nail Biting (2026)',
     itemListOrder: 'https://schema.org/ItemListUnordered',
-    numberOfItems: 4,
+    numberOfItems: 9,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Stop Biting', url: 'https://stopbiting.today/' },
       { '@type': 'ListItem', position: 2, name: 'Hands Off', url: 'https://handsoffapp.com/' },
       { '@type': 'ListItem', position: 3, name: 'Nailed', url: 'https://nailedapp.io/' },
       { '@type': 'ListItem', position: 4, name: 'SmartBehavior', url: 'https://smart-behavior.com/en/' },
+      { '@type': 'ListItem', position: 5, name: 'Awaira', url: 'https://awaira.app/' },
+      { '@type': 'ListItem', position: 6, name: 'BiteBye', url: 'https://bitebye.app/' },
+      { '@type': 'ListItem', position: 7, name: 'NoFingo', url: 'https://nofingo.com/' },
+      { '@type': 'ListItem', position: 8, name: 'HabitCam', url: 'https://habitcam.app/' },
+      { '@type': 'ListItem', position: 9, name: 'NailBiteMenu', url: 'https://stopbiting.today/compare/stop-biting-vs-nailbitemenu' },
     ],
   };
 

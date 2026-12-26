@@ -1022,7 +1022,7 @@ BLOG_POSTS.push({
   tag: 'Comparison',
   readingMinutes: 12,
   datePublished: '2026-04-19',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-26',
   ogImage: '/og/best-apps-to-stop-nail-biting.png',
   sections: [
     {
@@ -1103,6 +1103,9 @@ BLOG_POSTS.push({
     <tr><td><strong>BiteLess</strong> (Apple Watch)</td><td>Automatic alerts, per its listing</td><td>Apple Watch and iPhone, left wrist in the checked version</td><td>In-app $9.99/mo or $69.99/yr (US App Store, 8 Oct 2026)</td></tr>
     <tr><td><strong>Unbite</strong> (tap-logging tracker)</td><td>Tap logging of urges, episodes and triggers; camera detection not described</td><td>iPhone and iPad (iOS 16.4+)</td><td>Free download; premium subscription after a free trial, in-app purchases listed as Annual Full Access $17.99 and Weekly Full Access $2.99 (US App Store, 17 Nov 2026)</td></tr>
     <tr><td><strong>HabitCam</strong> (webcam app)</td><td>Local webcam detection, per its site</td><td>Windows and Linux computer with webcam</td><td>$19.99 launch lifetime price, regularly $39.99; 7-day trial (13 Oct 2026)</td></tr>
+    <tr><td><strong>Awaira</strong> (camera app)</td><td>Camera alert when a hand moves toward the face or head, per its site</td><td>Mac, Windows, Linux, Android, iPhone and a browser version</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted; 7-day trial (26 Dec 2026)</td></tr>
+    <tr><td><strong>BiteBye</strong> (webcam app)</td><td>Local webcam detection with a sound, flash or card, per its site</td><td>Mac or Windows computer with webcam</td><td>$19 one-time, shown as a launch price; 7-day trial (26 Dec 2026)</td></tr>
+    <tr><td><strong>NoFingo</strong> (webcam app)</td><td>On-device webcam detection, per its site</td><td>Mac with webcam; Windows waitlist</td><td>$30 one-time; 3-day trial (26 Dec 2026)</td></tr>
     <tr><td><strong>NailBiteMenu</strong> (Mac menu bar app)</td><td>On-device camera detection, per its README</td><td>Mac with camera</td><td>No price found; described as open source (13 Oct 2026)</td></tr>
   </tbody>
 </table>`,

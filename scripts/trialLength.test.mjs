@@ -48,6 +48,9 @@ const ALLOWED = [
   { file: 'src/data/comparePages.ts', text: '7-day free trial, no credit card; lifetime license', kind: 'competitor' },
   { file: 'src/data/comparePages.ts', text: 'with a 7-day trial. Stop Biting is a web app', kind: 'competitor' },
   { file: 'src/data/comparePages.ts', text: 'a 7-day free trial with no credit card. Launch prices', kind: 'competitor' },
+  // Awaira, BiteBye and NoFingo: their own trials (https://awaira.app/, https://bitebye.app/, https://nofingo.com/, read 26 Dec 2026).
+  { file: 'src/data/blogPosts.ts', text: '7-day trial (26 Dec 2026)', kind: 'competitor' },
+  { file: 'src/data/blogPosts.ts', text: '$30 one-time; 3-day trial (26 Dec 2026)', kind: 'competitor' },
 
   // Not about our trial.
   { file: 'src/data/blogPosts.ts', text: 'bit more than three days a week', kind: 'generic' },
