@@ -115,7 +115,40 @@ export function decorateEnglishHtml(html, requestPath, { states, files }) {
   const marker = `<meta name="sb-locales" content="${offered.join(' ')}">`;
   // Appended with no whitespace of their own, so taking the marker and the links out again gives back the page as it was.
   const links = hreflangSet(page, states, files).map(h => `<link rel="alternate" hreflang="${h.hreflang}" href="${h.href}">`).join('');
-  return html.replace('</head>', () => `${marker}${links}</head>`);
+  return withLanguageLinks(html.replace('</head>', () => `${marker}${links}</head>`), page, { states, files });
+}
+
+/** The label a language's own navigation gives one of its pages, or null when it does not list it. */
+const navLabelOf = (data, path) => data.nav?.find(([href]) => href === path)?.[1] ?? null;
+
+/**
+ * Plain links to the live translations of a page, inside the English page's <noscript> navigation. The switcher in the
+ * footer is drawn by React, so a crawler that runs no JavaScript (most AI crawlers) met no link to a localized page
+ * anywhere on the English site. Drafts are not linked: they are not there to be found.
+ */
+function withLanguageLinks(html, page, { states, files }) {
+  const items = liveLocales(states).flatMap(l => {
+    const path = files[l]?.paths[page];
+    const label = path && navLabelOf(files[l], path);
+    return label ? [`<li><a href="${escapeHtml(path)}" hreflang="${files[l].hreflang}" lang="${files[l].htmlLang}">${escapeHtml(label)}</a></li>`] : [];
+  });
+  const at = html.lastIndexOf('</nav></noscript>');
+  if (items.length === 0 || at < 0) return html;
+  return `${html.slice(0, at)}<h2>Other languages</h2><ul>${items.join('')}</ul>${html.slice(at)}`;
+}
+
+// ── llms.txt ─────────────────────────────────────────────────────────────────
+
+/** llms.txt with a section listing the pages of each live language (unchanged when none is live). */
+export function withLocaleLlmsTxt(text, { states, files }) {
+  const lines = liveLocales(states).flatMap(l => PAGES.flatMap(page => {
+    const path = files[l].paths[page];
+    const content = files[l].pages[page];
+    if (!path || !content?.title || !content.description) return [];
+    return [`- [${content.title.replace(/ \| Stop Biting$/, '')}](${ORIGIN}${path}): ${content.description}`];
+  }));
+  if (lines.length === 0) return text;
+  return `${text}${text.endsWith('\n') ? '' : '\n'}\n## Other languages\n\n${lines.join('\n')}\n`;
 }
 
 // ── sitemap ──────────────────────────────────────────────────────────────────

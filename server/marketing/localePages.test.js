@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import {
   LOCALE_CODES, decorateEnglishHtml, hreflangLinkTags, hreflangSet, liveLocales, loadLocaleFiles, localeState, localeStates,
   localizeSoftwareApplication, localizedNoscriptNav, localizedNotFound, resolveLocaleFile, schemaNodes, servedLocales,
-  withLocaleAlternates,
+  withLocaleAlternates, withLocaleLlmsTxt,
 } from './localePages.js';
 
 const flagsOf = (...on) => ({ isOn: name => on.includes(name) });
@@ -131,6 +131,27 @@ describe('the English page', () => {
     expect(out).toContain('hreflang="de" href="https://stopbiting.today/de/pricing"');
     expect(out).toContain('hreflang="x-default" href="https://stopbiting.today/pricing"');
     expect(out).not.toContain('hreflang="es"');   // the Spanish page is still a draft
+  });
+
+  it('links the live translations, and no draft, in the noscript navigation', () => {
+    const f = files({ de: file('de', { reviewed: true }) });
+    const states = localeStates(flagsOf('locale_de', 'locale_es'), f);
+    const page = html.replace('<body>', '<body><noscript><nav><ul></ul></nav></noscript>');
+    const out = decorateEnglishHtml(page, '/pricing', { files: f, states });
+    expect(out).toContain('<h2>Other languages</h2><ul><li><a href="/de/pricing" hreflang="de" lang="de">Precios</a></li></ul></nav></noscript>');
+    expect(out).not.toContain('href="/es/pricing"');
+  });
+});
+
+describe('llms.txt', () => {
+  const pages = { pricing: { title: 'Preise | Stop Biting', description: 'Was es kostet.' } };
+
+  it('lists the pages of a live language and leaves the file alone while there is none', () => {
+    const f = files({ de: file('de', { reviewed: true, pages }), es: file('es', { pages }) });
+    const states = localeStates(flagsOf('locale_de', 'locale_es'), f);
+    expect(withLocaleLlmsTxt('# x\n', { files: f, states }))
+      .toBe('# x\n\n## Other languages\n\n- [Preise](https://stopbiting.today/de/pricing): Was es kostet.\n');
+    expect(withLocaleLlmsTxt('# x\n', { files: f, states: localeStates(flagsOf('locale_es'), f) })).toBe('# x\n');
   });
 });
 

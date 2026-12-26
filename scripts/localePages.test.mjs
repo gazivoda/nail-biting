@@ -118,10 +118,11 @@ const hreflangs = html => [...html.matchAll(/<link rel="alternate" hreflang="([^
 const robotsMeta = html => [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map(m => m[1]);
 const urlOf = path => `${ORIGIN}${path}`;
 
-/** The English page with what a served language adds taken out again: the switcher marker and the hreflang links. */
+/** The English page with what a served language adds taken out again: the switcher marker, the hreflang links and the noscript links. */
 const withoutLocaleAdditions = html => html
   .replace(/<meta name="sb-locales" content="[^"]*">/, '')
-  .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '');
+  .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, '')
+  .replace(/<h2>Other languages<\/h2><ul>.*?<\/ul>/, '');
 
 describe.skipIf(!built)('localized pages, every flag off (production today)', () => {
   let srv;
@@ -304,6 +305,23 @@ describe.skipIf(!built)('localized pages, flag on and reviewed (live)', () => {
       expect(metaContent(html, 'name="sb-locales"'), p).toBe('es de pt-BR');
       expect(withoutLocaleAdditions(html) === baseline[p], `${p} is the English page, plus the marker and the links`).toBe(true);
     }
+  });
+
+  it('a crawler that runs no JavaScript finds a link to each translation on the English page', () => {
+    for (const p of PAGES) {
+      const nav = page[`en:${p}`].text.match(/<noscript><nav [\s\S]*?<\/nav><\/noscript>/)?.[0] ?? '';
+      for (const l of LOCALES) has(nav, `<a href="${FILES[l].paths[p]}" hreflang="${FILES[l].hreflang}"`, `${p} -> ${l}`);
+    }
+  });
+
+  it('llms.txt lists every localized page', async () => {
+    const { text } = await get(srv, '/llms.txt');
+    for (const l of LOCALES) for (const p of PAGES) has(text, `](${urlOf(FILES[l].paths[p])}): ${FILES[l].pages[p].description}`, `${l} ${p}`);
+  });
+
+  it('localized meta descriptions fit a search result (160 characters)', () => {
+    const long = LOCALES.flatMap(l => PAGES.filter(p => FILES[l].pages[p].description.length > 160).map(p => `${l} ${p}: ${FILES[l].pages[p].description.length}`));
+    expect(long).toEqual([]);
   });
 
   it('sitemap.xml lists every localized page with xhtml alternates, and gives the English page the same set', async () => {

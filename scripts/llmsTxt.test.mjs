@@ -16,6 +16,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOG_POSTS } from '../src/data/blogPosts.ts';
+import { DEFAULT_TRIAL_DAYS, trialCopy } from '../shared/plans.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ORIGIN = 'https://stopbiting.today';
@@ -39,6 +40,12 @@ describe('llms.txt blurbs', () => {
     const linkLines = llms.split('\n').filter(line => line.startsWith('- ['));
     expect(entries.length).toBe(linkLines.length);
     expect(entries.length).toBeGreaterThan(BLOG_POSTS.length);
+  });
+
+  // The pricing block is hand-written, and trialLength.test.mjs scans source files, not public/: the line kept
+  // the old length when the trial changed.
+  it('states the trial length the site gives', () => {
+    expect(llms.match(/^- Free trial: ([^,]+),/m)?.[1]).toBe(trialCopy(DEFAULT_TRIAL_DAYS).TRIAL_DAYS_TEXT);
   });
 
   it('lists every blog post once, and nothing else under /blog/', () => {

@@ -1,10 +1,10 @@
 {
   "/": {
-    "lastmod": "2026-10-27",
-    "fingerprint": "1a8cd214fc3ec2b5"
+    "lastmod": "2026-12-26",
+    "fingerprint": "26a195ea474bf6de"
   },
   "/blog": {
-    "lastmod": "2026-12-17",
+    "lastmod": "2026-12-26",
     "source": "newest article dateModified"
   },
   "/how-it-works": {
@@ -40,16 +40,16 @@
     "fingerprint": "f6c0819f88b46ef7"
   },
   "/compare/ai-detection-apps": {
-    "lastmod": "2026-12-04",
-    "fingerprint": "c84203d523c281ad"
+    "lastmod": "2026-12-26",
+    "fingerprint": "d104961ac0aa9df2"
   },
   "/compare/stop-biting-vs-hands-off": {
-    "lastmod": "2026-12-25",
-    "fingerprint": "68a263c432afc949"
+    "lastmod": "2026-12-26",
+    "fingerprint": "bf613b2801fbb633"
   },
   "/compare/stop-biting-vs-nailed": {
-    "lastmod": "2026-11-11",
-    "fingerprint": "258b164dfbc4a536"
+    "lastmod": "2026-12-26",
+    "fingerprint": "a7e1e408fbe1d119"
   },
   "/compare/stop-biting-vs-smartbehavior": {
     "lastmod": "2026-12-04",
@@ -72,12 +72,12 @@
     "fingerprint": "469b195d7df0ef83"
   },
   "/compare/stop-biting-vs-habitcam": {
-    "lastmod": "2026-10-27",
-    "fingerprint": "c9ca87f78a69ae8a"
+    "lastmod": "2026-12-26",
+    "fingerprint": "124eb5f0f44a7dfd"
   },
   "/compare/stop-biting-vs-nailbitemenu": {
-    "lastmod": "2026-10-27",
-    "fingerprint": "a910a4241b2ff59f"
+    "lastmod": "2026-12-26",
+    "fingerprint": "ce347914a5263c28"
   },
   "/solutions/for-desk-workers": {
     "lastmod": "2026-10-23",
@@ -100,8 +100,8 @@
     "fingerprint": "0c126f181e6f1aa1"
   },
   "/solutions/for-mac": {
-    "lastmod": "2026-12-25",
-    "fingerprint": "21c4603e43ab40a1"
+    "lastmod": "2026-12-26",
+    "fingerprint": "98d287b490fa7527"
   },
   "/solutions/for-windows": {
     "lastmod": "2026-12-25",
@@ -157,50 +157,50 @@
   },
   "/es": {
     "lastmod": "2026-12-26",
-    "fingerprint": "e1aa76c2e257c6c5"
+    "fingerprint": "ab417928e8bf4a3d"
   },
   "/es/how-it-works": {
     "lastmod": "2026-12-26",
-    "fingerprint": "d73b3095db81f57e"
+    "fingerprint": "0f52e03e25cf36d7"
   },
   "/es/pricing": {
     "lastmod": "2026-12-26",
-    "fingerprint": "c6f646bee74527d8"
+    "fingerprint": "4e6babf090240dd1"
   },
   "/es/about": {
     "lastmod": "2026-12-26",
-    "fingerprint": "27033b84b52d0b15"
+    "fingerprint": "a7a11f64c01a4139"
   },
   "/de": {
     "lastmod": "2026-12-26",
-    "fingerprint": "137a6d77a21b9c7d"
+    "fingerprint": "b9ff3e043bba9a98"
   },
   "/de/how-it-works": {
     "lastmod": "2026-12-26",
-    "fingerprint": "61d0856d6b4ab95c"
+    "fingerprint": "9354431201bb3757"
   },
   "/de/pricing": {
     "lastmod": "2026-12-26",
-    "fingerprint": "4a7ccab76c11802f"
+    "fingerprint": "519b16d51ac2d6e2"
   },
   "/de/about": {
     "lastmod": "2026-12-26",
-    "fingerprint": "cb7b4fa1a06e9c1d"
+    "fingerprint": "847d59290fd417af"
   },
   "/pt-br": {
     "lastmod": "2026-12-26",
-    "fingerprint": "94a2bb69f4260431"
+    "fingerprint": "818cdbcc5aa48492"
   },
   "/pt-br/how-it-works": {
     "lastmod": "2026-12-26",
-    "fingerprint": "2ca228a5bc1e51b0"
+    "fingerprint": "858306d727fb8247"
   },
   "/pt-br/pricing": {
     "lastmod": "2026-12-26",
-    "fingerprint": "d187971e4e129cd5"
+    "fingerprint": "9415c85e3ccba0fe"
   },
   "/pt-br/about": {
     "lastmod": "2026-12-26",
-    "fingerprint": "30a5c52c88636590"
+    "fingerprint": "c4881bcf94f9e280"
   }
 }

@@ -259,3 +259,5 @@ Read through the owner's Chrome, read-only; numbers and date ranges in `docs/seo
 **2026-12-26, correctness edit.** `/compare/ai-detection-apps`: description (`COMPARE_META`, mirrored in `public/llms.txt`) and h1 changed because "every" app and the four-app count were no longer true (Awaira, BiteBye and NoFingo exist). Meta title unchanged. Body-only: three table rows on `/blog/best-apps-to-stop-nail-biting`.
 
 **2026-12-26, correctness edit.** `/compare/stop-biting-vs-nailed`: title, h1 and description changed because Nailed is no longer free or Mac-only (web app free 30 min a day, then $2.99/mo, $24.99/yr, $49.99 one-time; Mac app $2.99). Not a CTR experiment.
+
+**2026-12-26, length edit.** Descriptions only, on `/es`, `/de`, `/pt-br`, `/es/how-it-works`, `/pt-br/how-it-works`, `/es/about` and `/de/about`: they ran to 163-222 characters and would be cut in results. The pages went live the same day, so there is no baseline and no evaluation.

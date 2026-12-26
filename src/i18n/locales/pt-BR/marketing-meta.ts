@@ -3,7 +3,7 @@ import type { messages as en } from '../../scopes/marketing-meta';
 
 export const messages: Record<keyof typeof en, string> = {
   'home.title': 'App para parar de roer as unhas | Stop Biting',
-  'home.description': 'Pare de roer as unhas com a sua webcam: uma IA no seu dispositivo toca um alarme assim que um dedo chega à sua boca. Nenhum dado da câmera é enviado enquanto funciona. Teste grátis de {trialDays, plural, one {# dia} other {# dias}}.',
+  'home.description': 'Pare de roer as unhas com a sua webcam: uma IA no seu dispositivo toca um alarme assim que um dedo chega à sua boca. Teste grátis de {trialDays, plural, one {# dia} other {# dias}}.',
 
   'pricing.title': 'Preços: {pMonthly}/mês ou {pYearlyShort}/ano | Stop Biting',
   'pricing.description': 'Preços do Stop Biting: teste grátis de {trialDays, plural, one {# dia} other {# dias}}, sem cartão. Depois, {pMonthly}/mês ou {pYearlyShort}/ano (cerca de {pMonthlyEq}/mês, economize {pSave}). Cancele quando quiser.',
@@ -17,7 +17,7 @@ export const messages: Record<keyof typeof en, string> = {
   'about.personDescription': 'Igor Gazivoda é o fundador do Stop Biting, um app com IA no dispositivo para detectar quando você rói as unhas, criado com MediaPipe e WebAssembly.',
 
   'how.title': 'Como a IA detecta quando você rói as unhas | Stop Biting',
-  'how.description': 'O Stop Biting usa MediaPipe e WebAssembly para detectar em tempo real quando você rói as unhas, no seu dispositivo. Nenhum dado da câmera é enviado enquanto ele funciona.',
+  'how.description': 'Stop Biting detecta em tempo real quando você rói as unhas, no seu dispositivo, com MediaPipe e WebAssembly. Nenhum dado da câmera é enviado enquanto funciona.',
   'how.name': 'Como a IA detecta quando você rói as unhas',
   'how.howtoName': 'Como usar o Stop Biting para detectar quando você rói as unhas',
   'how.howtoDescription': 'Configure em menos de 2 minutos, com a sua webcam, a IA que detecta em tempo real quando você rói as unhas.',

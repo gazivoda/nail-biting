@@ -33,7 +33,7 @@ import { heroShotPreloadTag } from './shared/heroShot.js';   // the home hero sc
 import { AUTHOR_DISCLOSURE, formatPostDate } from './shared/postHeader.js';   // the blog article header's date and author line: the same two BlogPost.tsx's header renders
 import {
   decorateEnglishHtml, liveLocales, loadLocaleFiles, localeStates, localizedNoscriptNav, registerLocalePages, servedLocales,
-  withLocaleAlternates,
+  withLocaleAlternates, withLocaleLlmsTxt,
 } from './server/marketing/localePages.js';   // WS12b: the localized marketing pages (Spanish, German, Brazilian Portuguese)
 
 // In Electron, env vars are injected by the main process via spawn().
@@ -2190,13 +2190,14 @@ if (!existsSync(distPath)) {
   const LLMS_FULL_PATH = join(distPath, 'llms-full.txt');
   // The Lifetime plan (LIFETIME.llmsTxt / .llmsFull) is the same kind of addition: a Lifetime bullet in the Pricing
   // block, and a Pricing section llms-full.txt never had, only while the plan is for sale.
-  if ((GATED_OPEN || LIFETIME.on) && existsSync(LLMS_TXT_PATH)) {
+  // The pages of each live language are listed the same way (server/marketing/localePages.js).
+  if ((GATED_OPEN || LIFETIME.on || liveLocales(LOCALE_STATES).length) && existsSync(LLMS_TXT_PATH)) {
     let llmsTxt = null;   // built on the first request: COMPARE_META (the descriptions) is declared further down
     app.get('/llms.txt', (_req, res) => {
-      llmsTxt ??= LIFETIME.llmsTxt(withGatedLlmsTxt(
+      llmsTxt ??= withLocaleLlmsTxt(LIFETIME.llmsTxt(withGatedLlmsTxt(
         readFileSync(LLMS_TXT_PATH, 'utf-8'),
         gatedLlmsTxtLines(GATED_CONTENT, path => COMPARE_META[path]),
-      ));
+      )), LOCALE_CTX);
       res.set('Cache-Control', 'public, max-age=0').type('text/plain; charset=utf-8').send(llmsTxt);
     });
   }

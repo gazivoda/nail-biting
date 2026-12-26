@@ -3,7 +3,7 @@ import type { messages as en } from '../../scopes/marketing-meta';
 
 export const messages: Record<keyof typeof en, string> = {
   'home.title': 'App para dejar de morderse las uñas | Stop Biting',
-  'home.description': 'Deja de morderte las uñas con tu cámara web: una IA en tu dispositivo hace sonar una alarma en cuanto un dedo llega a tu boca. No se envían datos de la cámara mientras funciona. Prueba gratuita de {trialDays, plural, one {# día} other {# días}}.',
+  'home.description': 'Deja de morderte las uñas con tu cámara web: una IA en tu dispositivo hace sonar una alarma en cuanto un dedo llega a tu boca. Prueba gratuita de {trialDays, plural, one {# día} other {# días}}.',
 
   'pricing.title': 'Precios: {pMonthly}/mes o {pYearlyShort}/año | Stop Biting',
   'pricing.description': 'Precios de Stop Biting: prueba gratuita de {trialDays, plural, one {# día} other {# días}}, sin tarjeta. Después, {pMonthly}/mes o {pYearlyShort}/año (unos {pMonthlyEq}/mes, ahorra un {pSave}). Cancela cuando quieras.',
@@ -12,12 +12,12 @@ export const messages: Record<keyof typeof en, string> = {
   'pricing.faqName': 'Preguntas sobre los precios de Stop Biting',
 
   'about.title': 'Acerca de Stop Biting | Creada por Igor Gazivoda',
-  'about.description': 'Creada por Igor Gazivoda, un desarrollador que se mordió las uñas durante 20 años. Detección con IA en tu dispositivo: no se envían datos de la cámara mientras funciona.',
+  'about.description': 'Creada por Igor Gazivoda, un desarrollador que se mordió las uñas 20 años. IA en tu dispositivo: no se envían datos de la cámara mientras funciona.',
   'about.name': 'Acerca de Stop Biting',
   'about.personDescription': 'Igor Gazivoda es el fundador de Stop Biting, una app con IA en el dispositivo para detectar cuándo te muerdes las uñas, creada con MediaPipe y WebAssembly.',
 
   'how.title': 'Cómo detecta la IA que te muerdes las uñas | Stop Biting',
-  'how.description': 'Stop Biting usa MediaPipe y WebAssembly para detectar en tiempo real cuándo te muerdes las uñas, en tu dispositivo. No se envían datos de la cámara mientras funciona.',
+  'how.description': 'Stop Biting detecta en tiempo real cuándo te muerdes las uñas, en tu dispositivo, con MediaPipe y WebAssembly. No envía datos de la cámara mientras funciona.',
   'how.name': 'Cómo detecta la IA que te muerdes las uñas',
   'how.howtoName': 'Cómo usar Stop Biting para detectar cuándo te muerdes las uñas',
   'how.howtoDescription': 'Configura en menos de 2 minutos, con tu cámara web, la IA que detecta en tiempo real cuándo te muerdes las uñas.',

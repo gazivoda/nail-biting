@@ -3,7 +3,7 @@ import type { messages as en } from '../../scopes/marketing-meta';
 
 export const messages: Record<keyof typeof en, string> = {
   'home.title': 'App gegen Nägelkauen mit Webcam-Alarm | Stop Biting',
-  'home.description': 'Hör mit der Webcam auf, an den Nägeln zu kauen: Eine KI auf deinem Gerät löst einen Alarm aus, sobald ein Finger deinen Mund erreicht. Solange sie läuft, werden keine Kameradaten gesendet. Kostenlose Testphase von {trialDays, plural, one {# Tag} other {# Tagen}}.',
+  'home.description': 'Hör mit der Webcam auf, an den Nägeln zu kauen: Eine KI auf deinem Gerät löst Alarm aus, sobald ein Finger den Mund erreicht. {trialDays, plural, one {# Tag} other {# Tage}} kostenlos testen.',
 
   'pricing.title': 'Preise: {pMonthly}/Monat oder {pYearlyShort}/Jahr | Stop Biting',
   'pricing.description': 'Preise von Stop Biting: kostenlose Testphase von {trialDays, plural, one {# Tag} other {# Tagen}}, ohne Karte. Danach {pMonthly}/Monat oder {pYearlyShort}/Jahr (rund {pMonthlyEq}/Monat, {pSave} sparen). Jederzeit kündbar.',
@@ -12,7 +12,7 @@ export const messages: Record<keyof typeof en, string> = {
   'pricing.faqName': 'Fragen zu den Preisen von Stop Biting',
 
   'about.title': 'Über Stop Biting | Entwickelt von Igor Gazivoda',
-  'about.description': 'Entwickelt von Igor Gazivoda, einem Entwickler, der 20 Jahre an den Nägeln kaute. KI-Erkennung auf dem Gerät: Solange sie läuft, werden keine Kameradaten gesendet.',
+  'about.description': 'Entwickelt von Igor Gazivoda, der 20 Jahre an den Nägeln kaute. KI-Erkennung auf dem Gerät: Solange sie läuft, werden keine Kameradaten gesendet.',
   'about.name': 'Über Stop Biting',
   'about.personDescription': 'Igor Gazivoda ist der Gründer von Stop Biting, einer App mit KI auf dem Gerät zur Erkennung von Nägelkauen, entwickelt mit MediaPipe und WebAssembly.',
 
