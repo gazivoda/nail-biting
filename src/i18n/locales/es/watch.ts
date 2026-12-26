@@ -48,7 +48,7 @@ export const messages: Record<keyof typeof en, string> = {
   'mini.status.idle': 'En espera',
   'mini.status.loading': 'Iniciando',
   'mini.status.watching': 'Vigilando',
-  'mini.status.alert': 'Se detectó morderse las uñas',
+  'mini.status.alert': 'Te estás mordiendo las uñas',
   'mini.status.error': 'No está funcionando',
   'mini.status.stopped': 'Detenido',
   'mini.resumeTitle': 'Reanudar la vigilancia',
