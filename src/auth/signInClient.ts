@@ -2,6 +2,7 @@
 // failed sign-ins, reading the emailed token out of the page address, and the
 // two calls to the emailed-link endpoints. Tested in node.
 
+import { getLocale } from '../i18n/core';
 import { t } from '../i18n/scopes/auth';
 
 export type SignInErrorCode =
@@ -92,13 +93,13 @@ export function takeMagicToken(win: Pick<Window, 'location' | 'history'> & { __s
 
 export type RequestLinkResult = { ok: true } | { ok: false; reason: SendFailure };
 
-export async function requestMagicLink(email: string, doFetch: typeof fetch = fetch): Promise<RequestLinkResult> {
+export async function requestMagicLink(email: string, doFetch: typeof fetch = fetch, locale: string = getLocale()): Promise<RequestLinkResult> {
   try {
     const res = await doFetch('/api/auth/magic-link/request', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, locale }), // the email is written in the language this page is shown in
     });
     if (res.ok) return { ok: true };
     if (res.status === 400) return { ok: false, reason: 'invalid_email' };

@@ -157,6 +157,22 @@ describe('the sign-in email', () => {
     }
   });
 
+  it('is written in the language of the sign-in page, and in English for anything else', () => {
+    const mail = locale => buildMagicLinkEmail({ appUrl: 'https://stopbiting.today', token: 'TOKEN123', locale });
+    const subjects = { de: /Anmeldelink/, es: /enlace de acceso/, 'pt-BR': /link de acesso/ };
+    for (const [locale, subject] of Object.entries(subjects)) {
+      const m = mail(locale);
+      expect(m.subject).toMatch(subject);
+      expect(m.html).toContain(`<html lang="${locale}">`);
+      for (const body of [m.html, m.text]) {
+        expect(body).toContain('https://stopbiting.today/signin#t=TOKEN123');
+        expect(body).toMatch(/15 minut/i);
+        expect(body).not.toMatch(/Sign in|expires in|undefined/);
+      }
+    }
+    for (const odd of [undefined, null, 'fr', '__proto__', 'constructor', { a: 1 }, '<b>']) expect(mail(odd)).toEqual(mail('en'));
+  });
+
   it('makes no privacy overclaims (house rule)', () => {
     const { html, text } = buildMagicLinkEmail({ appUrl: 'https://stopbiting.today', token: 'T' });
     expect(`${html} ${text}`).not.toMatch(/100% private|no cloud|zero network|nothing leaves/i);

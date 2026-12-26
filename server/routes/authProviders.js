@@ -5,7 +5,7 @@
 // A provider is also only offered once its environment variables are present.
 //
 //   GET  /auth/providers                    which of the three are usable now (booleans only; not under /api/, see below)
-//   POST /api/auth/magic-link/request       {email}  -> always {ok:true}; sends the link
+//   POST /api/auth/magic-link/request       {email, locale?}  -> always {ok:true}; sends the link
 //   POST /api/auth/magic-link/verify        {token}  -> starts the session   (JSON only)
 //   GET  /api/auth/apple                    redirect to Apple
 //   POST /auth/apple/callback               Apple's form_post return (NOT under /api/, see below); parks the result
@@ -179,7 +179,7 @@ export function registerAuthProviders(ctx, deps = {}) {
       try {
         // The Resend SDK does not throw on an API error (bad key, unverified sender
         // domain, rejected address): it returns { data: null, error }. Treat that as a failure.
-        const result = await ctx.sendEmail({ to: email, ...buildMagicLinkEmail({ appUrl: config.APP_URL, token }) });
+        const result = await ctx.sendEmail({ to: email, ...buildMagicLinkEmail({ appUrl: config.APP_URL, token, locale: req.body?.locale }) });
         if (result?.error) throw new Error(result.error.message || result.error.name || 'email provider error');
       } catch (err) {
         log('[auth] magic link email failed:', err?.message);

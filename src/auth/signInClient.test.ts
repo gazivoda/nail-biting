@@ -94,7 +94,7 @@ describe('requestMagicLink', () => {
     expect(seen!.url).toBe('/api/auth/magic-link/request');
     expect(seen!.init.method).toBe('POST');
     expect((seen!.init.headers as Record<string, string>)['content-type']).toBe('application/json');
-    expect(JSON.parse(seen!.init.body as string)).toEqual({ email: 'a@example.com' });
+    expect(JSON.parse(seen!.init.body as string)).toEqual({ email: 'a@example.com', locale: 'en' });
   });
   it('maps 400, 429, other failures and network errors', async () => {
     const f = (status: number) => (() => reply({}, status)) as unknown as typeof fetch;
