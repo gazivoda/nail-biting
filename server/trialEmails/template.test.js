@@ -19,8 +19,9 @@ describe('trial email copy', () => {
   });
 
   it('list prices; Lifetime only when on sale', () => {
-    expect(plansSentence(null)).toBe('The plans are $2.99 a month or $29 a year, and you can cancel anytime from the app settings.');
+    expect(plansSentence(null)).toBe('The plans are $2.99 a month or $29 a year, and you can cancel anytime from the app settings. If a plan is not for you, you can get a full refund within 14 days of your first payment.');
     expect(plansSentence('$99')).toContain('or $99 once for Lifetime');
+    expect(plansSentence('$99')).toContain('full refund within 14 days of your first payment');
   });
 
   it('the reminder gives the end date, the plans and a link to the app', () => {

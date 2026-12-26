@@ -48,6 +48,7 @@ export const messages: Record<keyof typeof en, string> = {
   'paywall.giftBuyGeneric': 'Comprar un regalo para otra persona',
   'paywall.secure': 'Pago seguro con Paddle',
   'paywall.cancel': 'Cancela cuando quieras en Ajustes',
+  'paywall.refund': 'Reembolso completo en los 14 días siguientes a tu primer pago',
   'paywall.noCamera': 'No se envían datos de la cámara mientras la detección está en marcha',
 
   'lifetime.once': 'una sola vez',

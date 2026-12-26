@@ -228,6 +228,7 @@ export function SentNotice({ email, cooldown, sending, error, onResend, onDiffer
       <p className="sg-small mt-2">
         {t.rich('sent.body', { email }, { b: c => <strong className="break-all text-[color:var(--sg-ink)]">{c}</strong> })}
       </p>
+      <p className="sg-small mt-2">{t('sent.device')}</p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <button
           type="button"

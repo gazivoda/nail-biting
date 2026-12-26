@@ -10,7 +10,7 @@ export const messages: Record<keyof typeof en, string> = {
   'finish.working': 'Iniciando sesión…',
 
   'intro.title': 'Inicia sesión o empieza tu prueba gratuita',
-  'intro.body': 'Elige cómo quieres iniciar sesión. ¿Primera vez por aquí? Las mismas opciones inician tu prueba. ¿Ya tienes una cuenta? Volverás a iniciar sesión.',
+  'intro.body': 'Elige cómo quieres iniciar sesión. ¿Primera vez por aquí? Las mismas opciones inician tu prueba gratuita, sin tarjeta. ¿Ya tienes una cuenta? Volverás a iniciar sesión.',
   'checking': 'Buscando más opciones…',
   'divider.or': 'o',
 
@@ -24,6 +24,7 @@ export const messages: Record<keyof typeof en, string> = {
   'email.sending': 'Enviando…',
   'sent.title': 'Revisa tu bandeja de entrada',
   'sent.body': 'Un enlace de acceso va de camino a <b>{email}</b>. Funciona una sola vez y caduca en 15 minutos. Si no ha llegado después de un par de minutos, revisa la carpeta de spam.',
+  'sent.device': 'Ábrelo en el ordenador que quieras usar: el enlace inicia la sesión en el dispositivo donde lo abras.',
   'sent.again': 'Enviar otro enlace',
   'sent.againWait': 'Enviar otro enlace ({seconds}s)',
   'sent.different': 'Usar otro correo',

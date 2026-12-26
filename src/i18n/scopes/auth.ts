@@ -13,7 +13,7 @@ export const messages = {
   'finish.working': 'Signing in…',
 
   'intro.title': 'Sign in or start your free trial',
-  'intro.body': 'Choose how you want to sign in. New here? The same options start your trial. Already have an account? You will be signed back in.',
+  'intro.body': 'Choose how you want to sign in. New here? The same options start your free trial, and no card is needed. Already have an account? You will be signed back in.',
   'checking': 'Checking for more options…',
   'divider.or': 'or',
 
@@ -29,6 +29,7 @@ export const messages = {
   'email.sending': 'Sending…',
   'sent.title': 'Check your inbox',
   'sent.body': 'A sign-in link is on its way to <b>{email}</b>. It works once and expires in 15 minutes. If it has not arrived after a couple of minutes, check your spam folder.',
+  'sent.device': 'Open it on the computer you want to use: the link signs in the device it is opened on.',
   'sent.again': 'Send another link',
   'sent.againWait': 'Send another link ({seconds}s)',
   'sent.different': 'Use a different email',

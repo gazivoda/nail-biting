@@ -59,6 +59,7 @@ export const messages = {
   'paywall.giftBuyGeneric': 'Buy a gift for someone else',
   'paywall.secure': 'Secure payment via Paddle',
   'paywall.cancel': 'Cancel anytime in Settings',
+  'paywall.refund': 'Full refund within 14 days of your first payment',
   'paywall.noCamera': 'No camera data is sent while it runs',
 
   // ── Lifetime and gift (LifetimePlate on the paywall, PlanExtras on /pricing) ──

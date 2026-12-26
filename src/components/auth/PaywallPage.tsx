@@ -288,6 +288,7 @@ export function PaywallPage({ onBack }: Props) {
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-10 text-xs text-stone-500 dark:text-stone-400">
           <div className="flex items-center gap-1.5"><Shield size={11} /><span>{t('paywall.secure')}</span></div>
           <div className="flex items-center gap-1.5"><Check size={11} /><span>{t('paywall.cancel')}</span></div>
+          <div className="flex items-center gap-1.5"><Check size={11} /><span>{t('paywall.refund')}</span></div>
           <div className="flex items-center gap-1.5"><Check size={11} /><span>{t('paywall.noCamera')}</span></div>
         </div>
 

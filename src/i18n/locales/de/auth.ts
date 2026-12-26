@@ -10,7 +10,7 @@ export const messages: Record<keyof typeof en, string> = {
   'finish.working': 'Anmeldung läuft…',
 
   'intro.title': 'Anmelden oder kostenlose Testphase starten',
-  'intro.body': 'Wähle, wie du dich anmelden möchtest. Neu hier? Mit denselben Optionen startest du deine Testphase. Schon ein Konto? Dann wirst du wieder angemeldet.',
+  'intro.body': 'Wähle, wie du dich anmelden möchtest. Neu hier? Mit denselben Optionen startest du deine kostenlose Testphase, ganz ohne Karte. Schon ein Konto? Dann wirst du wieder angemeldet.',
   'checking': 'Weitere Optionen werden geprüft…',
   'divider.or': 'oder',
 
@@ -24,6 +24,7 @@ export const messages: Record<keyof typeof en, string> = {
   'email.sending': 'Wird gesendet…',
   'sent.title': 'Schau in dein Postfach',
   'sent.body': 'Ein Anmeldelink ist unterwegs an <b>{email}</b>. Er funktioniert nur einmal und läuft in 15 Minuten ab. Wenn er nach ein paar Minuten nicht da ist, schau in deinem Spam-Ordner nach.',
+  'sent.device': 'Öffne ihn auf dem Computer, den du nutzen möchtest: Angemeldet wird das Gerät, auf dem du den Link öffnest.',
   'sent.again': 'Weiteren Link senden',
   'sent.againWait': 'Weiteren Link senden ({seconds}s)',
   'sent.different': 'Andere E-Mail-Adresse verwenden',

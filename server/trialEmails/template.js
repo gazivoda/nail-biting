@@ -4,7 +4,7 @@
 //
 // Same look as the other emails (cream page, forest ink, 28px card, pill button),
 // no images. Only approved facts: the list prices, the Lifetime plan when it is
-// on sale, and cancelling monthly or yearly from the app settings. No saving is
+// on sale, cancelling monthly or yearly from the app settings, and the published refund terms. No saving is
 // quoted, no outcome is promised, nothing medical.
 
 import { esc } from '../weeklyEmail/template.js';
@@ -30,11 +30,14 @@ export function formatTrialEnd(iso) {
     : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** The plans in one sentence. `lifetimeUsd` is a price label such as '$99', or null while the plan is off. */
+// The Refund Policy, section 3 (src/pages/RefundPage.tsx): first payment only, 14 days. Change both together.
+const REFUND_SENTENCE = ' If a plan is not for you, you can get a full refund within 14 days of your first payment.';
+
+/** The plans, and the refund. `lifetimeUsd` is a price label such as '$99', or null while the plan is off. */
 export function plansSentence(lifetimeUsd) {
   return lifetimeUsd
-    ? `The plans are $2.99 a month, $29 a year, or ${lifetimeUsd} once for Lifetime. Monthly and yearly can be cancelled anytime from the app settings.`
-    : 'The plans are $2.99 a month or $29 a year, and you can cancel anytime from the app settings.';
+    ? `The plans are $2.99 a month, $29 a year, or ${lifetimeUsd} once for Lifetime. Monthly and yearly can be cancelled anytime from the app settings.${REFUND_SENTENCE}`
+    : `The plans are $2.99 a month or $29 a year, and you can cancel anytime from the app settings.${REFUND_SENTENCE}`;
 }
 
 function paragraphs(lines) {

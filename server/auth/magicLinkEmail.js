@@ -48,7 +48,7 @@ export function buildMagicLinkEmail({ appUrl, token, ttlMinutes = 15 }) {
             <td style="background:#ffffff;border-radius:28px;border:1px solid #e5e1db;padding:40px 40px 32px;">
               <h1 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#0B2A1E;letter-spacing:-0.5px;">Sign in to Stop Biting</h1>
               <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#3F5249;">
-                Press the button on the next page to finish signing in. The link works once and expires in ${ttlMinutes} minutes.
+                Open this on the device where you want to use the app, then press the button on the next page to finish signing in. The link works once and expires in ${ttlMinutes} minutes.
               </p>
               <div style="margin:28px 0;text-align:center;">
                 <a href="${escapeHtml(url)}" style="display:inline-block;background:#0B2A1E;color:#F7F7F1;font-weight:600;font-size:15px;text-decoration:none;padding:14px 36px;border-radius:999px;">
