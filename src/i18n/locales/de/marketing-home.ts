@@ -14,7 +14,7 @@ export const messages: Record<keyof typeof en, string> = {
   'hero.note1': 'Gemacht für Laptop oder Desktop-Rechner mit Webcam.',
   'hero.note2': 'Die Erkennung läuft auf deinem Gerät und sendet keine Kameradaten, solange sie läuft. Melde dich mit {methods} an (öffnet sich in einem neuen Tab). Jederzeit kündbar.',
   'hero.sticker.trial': '{trialDays, plural, one {# Tag} other {# Tage}} gratis, ohne Karte',
-  'hero.sticker.privacy': 'Solange sie läuft, werden keine Kameradaten gesendet',
+  'hero.sticker.privacy': 'Sendet keine Kameradaten, solange sie läuft',
   'hero.shot.alt': 'Der Stop-Biting-Bildschirm „Überwachen“ mit großem Serienzähler, den heutigen Alarmen und Bissen und laufender Erkennung.',
   'hero.shot.caption': 'Der Bildschirm „Überwachen“ (die Aufnahme ist auf Englisch), mit Beispieldaten.',
 

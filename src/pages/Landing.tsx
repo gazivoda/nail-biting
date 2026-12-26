@@ -214,7 +214,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 // WebAssembly and no MediaPipe model.
                 <figure className="relative w-full">
                   <span className="sg-sticker sg-sticker-lime -left-3 -top-4 sm:-left-5">{t('hero.sticker.trial')}</span>
-                  <span className="sg-sticker sg-sticker-white bottom-14 -right-2 max-w-[10.5rem] text-center leading-tight max-sm:hidden sm:-right-4">{t('hero.sticker.privacy')}</span>
+                  <span className="sg-sticker sg-sticker-white bottom-10 -right-2 max-w-[13rem] !whitespace-normal !rounded-3xl text-center leading-tight max-sm:hidden sm:-right-4">{t('hero.sticker.privacy')}</span>
                   {/* src, srcSet and sizes come from shared/heroShot.js: server.js preloads the same candidates from the HTML. */}
                   <img
                     src={HERO_SHOT.src}
