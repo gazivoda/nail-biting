@@ -184,6 +184,9 @@ Notes:
 
 ## C. TLC Foundation (bfrb.org) — resource-listing inquiry
 
+> **Do not send (2026-12-27).** TLC announced it would wind down by the end of 2025 and pass its community to the
+> International OCD Foundation: https://www.bfrb.org/announcement. Its site is still up but nobody runs it.
+
 Context (verified August 2026): The TLC Foundation for Body-Focused Repetitive
 Behaviors is the major US nonprofit for BFRBs (serving the community since 1991). Its
 site has a Health Education Library, research library, blog, a support-group

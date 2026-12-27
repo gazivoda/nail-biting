@@ -37,7 +37,7 @@ export interface BlogPost {
  */
 export const MEDICAL_DISCLAIMER_SECTION: BlogSection = {
   heading: 'A note on medical advice',
-  body: `This article is for general information only and is not medical advice. Nail biting and related body-focused repetitive behaviours (BFRBs) can have medical and psychological dimensions that deserve individual attention. For diagnosis or treatment — of BFRBs, infections, or any condition discussed here — consult a qualified professional: a GP or dermatologist for physical symptoms, or a therapist experienced with BFRBs for the habit itself. The TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org) maintains a directory of BFRB-informed clinicians.`,
+  body: `This article is for general information only and is not medical advice. Nail biting and related body-focused repetitive behaviours (BFRBs) can have medical and psychological dimensions that deserve individual attention. For diagnosis or treatment — of BFRBs, infections, or any condition discussed here — consult a qualified professional: a GP or dermatologist for physical symptoms, or a therapist experienced with BFRBs for the habit itself. The International OCD Foundation’s directory (iocdf.org/find-help) lists therapists who treat OCD and related disorders; ask each one about their experience with BFRBs.`,
 };
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -224,7 +224,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tag: 'Parenting',
     readingMinutes: 6,
     datePublished: '2026-04-03',
-    dateModified: '2026-10-30',
+    dateModified: '2026-12-27',
     ogImage: '/og/nail-biting-in-children.png',
     sections: [
       {
@@ -255,7 +255,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: 'When is professional help appropriate for childhood nail biting?',
-        body: `When nail biting meets clinical thresholds — significant physical damage, marked distress, or co-occurring anxiety disorder — referral to a child psychologist or behavioural therapist experienced with body-focused repetitive behaviours is appropriate. The TLC Foundation for Body-Focused Repetitive Behaviors maintains a directory of BFRB-informed clinicians at bfrb.org. Habit reversal can be adapted for children; the one randomised trial in children and adolescents enrolled ages 6 to 17, so ask the clinician how they would adjust it for your child's age, as we have not found trial data that sets a minimum age.\n\nIt is also worth knowing that in one psychiatrically referred sample of children who bite their nails, ADHD was the most common co-occurring diagnosis (Ghanizadeh, 2008) — a reminder that persistent nail biting sometimes travels with conditions that deserve their own assessment.\n\nFor children with co-occurring OCD or anxiety disorder, treatment of the primary condition — typically CBT for childhood OCD/anxiety — often produces parallel reductions in nail biting without targeting the habit directly. Parents should avoid the common error of treating the nail biting as an isolated behaviour when it may be a symptom of a broader anxiety pattern that warrants its own assessment.`,
+        body: `When nail biting meets clinical thresholds — significant physical damage, marked distress, or co-occurring anxiety disorder — referral to a child psychologist or behavioural therapist experienced with body-focused repetitive behaviours is appropriate. The International OCD Foundation’s directory (iocdf.org/find-help) lists therapists who treat OCD and related disorders; ask each one about nail biting and about working with children. Habit reversal can be adapted for children; the one randomised trial in children and adolescents enrolled ages 6 to 17, so ask the clinician how they would adjust it for your child's age, as we have not found trial data that sets a minimum age.\n\nIt is also worth knowing that in one psychiatrically referred sample of children who bite their nails, ADHD was the most common co-occurring diagnosis (Ghanizadeh, 2008) — a reminder that persistent nail biting sometimes travels with conditions that deserve their own assessment.\n\nFor children with co-occurring OCD or anxiety disorder, treatment of the primary condition — typically CBT for childhood OCD/anxiety — often produces parallel reductions in nail biting without targeting the habit directly. Parents should avoid the common error of treating the nail biting as an isolated behaviour when it may be a symptom of a broader anxiety pattern that warrants its own assessment.`,
         html: `<p>Related guides: <a href="/blog/bfrb-guide">body-focused repetitive behaviours (BFRBs)</a>, <a href="/blog/nail-biting-adhd">nail biting and ADHD</a> and <a href="/blog/nail-biting-finding-a-therapist">how to find a therapist who treats nail biting</a>.</p><p><strong>Sources:</strong></p><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2435519/" target="_blank" rel="noopener noreferrer">Ghanizadeh A. Association of nail biting and psychiatric disorders in children and their parents in a psychiatrically referred sample of children. Child Adolesc Psychiatry Ment Health. 2008.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3082216/" target="_blank" rel="noopener noreferrer">Ghanizadeh A, Shekoohi H. Prevalence of nail biting and its association with mental health in a community sample of children. BMC Res Notes. 2011.</a></li><li><a href="https://www.bfrb.org/" target="_blank" rel="noopener noreferrer">The TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org)</a></li></ul>`,
       },
       {
@@ -369,7 +369,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tag: 'Clinical',
     readingMinutes: 4,
     datePublished: '2026-04-03',
-    dateModified: '2026-09-15',
+    dateModified: '2026-12-27',
     ogImage: '/og/nail-biting-ocd-connection.png',
     sections: [
       {
@@ -391,7 +391,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: 'Should I see a therapist about my nail biting?',
-        body: `A mental health evaluation is appropriate when nail biting causes: significant physical damage (infections, tooth damage, permanent nail changes); meaningful distress or shame; functional impairment (avoiding activities because of the habit); or when the habit fails to respond to self-help HRT approaches after 8–12 weeks of consistent effort.\n\nWhen seeking treatment, it is important to find a therapist with specific experience in BFRBs — not simply OCD treatment, as the approaches differ meaningfully. The TLC Foundation for Body-Focused Repetitive Behaviors maintains a therapist directory at bfrb.org. Telehealth has made BFRB-experienced therapists substantially more accessible, and HRT delivered via videoconference is increasingly common.`,
+        body: `A mental health evaluation is appropriate when nail biting causes: significant physical damage (infections, tooth damage, permanent nail changes); meaningful distress or shame; functional impairment (avoiding activities because of the habit); or when the habit fails to respond to self-help HRT approaches after 8–12 weeks of consistent effort.\n\nWhen seeking treatment, it is important to find a therapist with specific experience in BFRBs — not simply OCD treatment, as the approaches differ meaningfully. The International OCD Foundation’s directory (iocdf.org/find-help) covers OCD and related disorders, so ask each therapist about BFRBs in particular. Telehealth has made BFRB-experienced therapists substantially more accessible, and HRT delivered via videoconference is increasingly common.`,
         html: `<p><strong>Sources:</strong></p><ul><li><a href="https://www.bfrb.org/" target="_blank" rel="noopener noreferrer">The TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org)</a></li></ul>`,
       },
       {
@@ -588,7 +588,7 @@ const ADDITIONAL_POSTS: BlogPost[] = [
     tag: 'Treatment',
     readingMinutes: 5,
     datePublished: '2026-04-07',
-    dateModified: '2026-10-30',
+    dateModified: '2026-12-27',
     ogImage: '/og/stopping-nail-biting-for-good.png',
     sections: [
       {
@@ -616,7 +616,7 @@ const ADDITIONAL_POSTS: BlogPost[] = [
       },
       {
         heading: 'When should you seek professional support?',
-        body: `Self-guided habit reversal has some support: a 2025 review of randomised trials of self-help and internet-based tools for body-focused repetitive behaviours in adults found that self-guided habit reversal and decoupling consistently reduced symptoms and improved quality of life, while noting that therapist-guided treatment may offer more personalised, comprehensive care (Murase and colleagues). Professional support is appropriate when: self-directed efforts have failed after two or more sincere 8-week attempts; the habit is causing significant physical damage (infections, dental damage, permanent nail changes); nail biting is accompanied by significant anxiety, depression, or other body-focused repetitive behaviours; or when the shame and distress associated with the habit is itself impairing quality of life.\n\nTherapists with specific BFRB training, rather than generalist CBT therapists, are generally the better fit, because BFRB treatment differs meaningfully from standard CBT protocols. The TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org) maintains a directory of BFRB-informed clinicians, and telehealth delivery of HRT is increasingly available, making geographic barriers less relevant.`,
+        body: `Self-guided habit reversal has some support: a 2025 review of randomised trials of self-help and internet-based tools for body-focused repetitive behaviours in adults found that self-guided habit reversal and decoupling consistently reduced symptoms and improved quality of life, while noting that therapist-guided treatment may offer more personalised, comprehensive care (Murase and colleagues). Professional support is appropriate when: self-directed efforts have failed after two or more sincere 8-week attempts; the habit is causing significant physical damage (infections, dental damage, permanent nail changes); nail biting is accompanied by significant anxiety, depression, or other body-focused repetitive behaviours; or when the shame and distress associated with the habit is itself impairing quality of life.\n\nTherapists with specific BFRB training, rather than generalist CBT therapists, are generally the better fit, because BFRB treatment differs meaningfully from standard CBT protocols. The International OCD Foundation’s directory (iocdf.org/find-help) lists therapists for OCD and related disorders, so ask about BFRB experience, and telehealth delivery of HRT is increasingly available, making geographic barriers less relevant.`,
         html: `<p>See <a href="/blog/nail-biting-finding-a-therapist">how to find a therapist who treats nail biting</a> and <a href="/blog/online-therapy-nail-biting">online therapy for nail biting</a>.</p><p><strong>Source for this section:</strong></p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/40102374/" target="_blank" rel="noopener noreferrer">Murase EM, Raygani S, Murase JE. Narrative Review of Internet-Based Self-Help Tools for Body-Focused Repetitive Behaviors: Recommendations for Clinical Practice. Dermatol Ther (Heidelb). 2025;15(4):811-818.</a></li></ul>`,
       },
       {
@@ -2058,7 +2058,7 @@ BLOG_POSTS.push({
   title: 'Stop Nail Biting in 30 Days: A Week-by-Week Plan',
   description: 'We found no published data pinning down which weeks of practice give the steepest drop, so 30 days is a review point, not a finish line. The plan, week by week.',
   tag: 'Treatment',
-  readingMinutes: 4,
+  readingMinutes: 6,
   datePublished: '2026-05-12',
   dateModified: '2026-09-15',
   ogImage: '/og/nail-biting-30-day-plan.png',
@@ -5422,7 +5422,7 @@ BLOG_POSTS.push(
     seoTitle: 'Nail Biting, Jaw Pain and TMJ Problems',
     description: 'In 240 adolescents, nail biting was significantly associated with TMD signs and symptoms (p = 0.001). Cross-sectional, so it cannot show biting came first.',
     tag: 'Health',
-    readingMinutes: 3,
+    readingMinutes: 5,
     datePublished: '2026-07-24',
     dateModified: '2026-09-16',
     ogImage: '/og/nail-biting-jaw-pain-tmj.png',
@@ -5734,7 +5734,7 @@ BLOG_POSTS.push(
     tag: 'Clinical',
     readingMinutes: 3,
     datePublished: '2026-07-24',
-    dateModified: '2026-09-16',
+    dateModified: '2026-12-27',
     ogImage: '/og/nail-biting-finding-a-therapist.png',
     sections: [
       {
@@ -5753,7 +5753,8 @@ BLOG_POSTS.push(
       },
       {
         heading: 'Where to look',
-        body: `A few starting points tend to be more productive than a general directory search.\n\nThe TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org) maintains resources and directories oriented specifically at this cluster, and is the most targeted starting point for most people. Professional bodies for cognitive and behavioural therapies in your country typically publish searchable registers where you can filter by specialism. Anxiety and OCD-focused clinics frequently have staff experienced with BFRBs, since the populations overlap.\n\nIf you are working through a public health system or an employer scheme, it is worth asking explicitly about BFRB experience when you are referred, rather than accepting the first allocation and discovering the mismatch three sessions in. If none of this turns out to be reachable, that is a documented problem rather than a personal failing: among people enrolling in one internet-based BFRB self-help trial, 82% cited location, 79.7% cited time and 62.4% cited a lack of outpatient healthcare options as reasons for going online instead.`,
+        body: `A few starting points tend to be more productive than a general directory search.\n\nStart with the International OCD Foundation. Its directory lists over 2,000 therapists and prescribers for OCD and related disorders around the world, and you can search it by location. It is not specific to BFRBs, so ask about them. The TLC Foundation, which used to be the main BFRB organisation, announced that it would wind down by the end of 2025. Its older provider list was still online on 27 December 2026, but check that a listing is current before you rely on it. Professional bodies for cognitive and behavioural therapies in your country typically publish searchable registers where you can filter by specialism. Anxiety and OCD-focused clinics frequently have staff experienced with BFRBs, since the populations overlap.\n\nIf you are working through a public health system or an employer scheme, it is worth asking explicitly about BFRB experience when you are referred, rather than accepting the first allocation and discovering the mismatch three sessions in. If none of this turns out to be reachable, that is a documented problem rather than a personal failing: among people enrolling in one internet-based BFRB self-help trial, 82% cited location, 79.7% cited time and 62.4% cited a lack of outpatient healthcare options as reasons for going online instead.`,
+        html: `<p><strong>Sources for the directories:</strong></p><ul><li><a href="https://iocdf.org/ocd-finding-help/" target="_blank" rel="noopener noreferrer">International OCD Foundation. How do I find help?</a> Read 27 December 2026.</li><li><a href="https://www.bfrb.org/announcement" target="_blank" rel="noopener noreferrer">TLC Foundation for BFRBs. An announcement from the TLC Foundation.</a> Read 27 December 2026.</li></ul>`,
       },
       {
         heading: 'Questions worth asking before booking',
@@ -5787,7 +5788,7 @@ BLOG_POSTS.push(
     tag: 'Treatment',
     readingMinutes: 3,
     datePublished: '2026-07-24',
-    dateModified: '2026-09-15',
+    dateModified: '2026-12-27',
     ogImage: '/og/nail-biting-support-groups.png',
     sections: [
       {
@@ -5798,11 +5799,13 @@ BLOG_POSTS.push(
         heading: 'What is out there',
         body: `The landscape is broader than most people expect once you look beyond nail biting specifically.`,
         list: [
-          'The TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org), which is the main organisation in this area, running conferences, support resources, and directories covering nail biting alongside hair pulling and skin picking.',
+          'The International OCD Foundation (iocdf.org), which now has a section for body-focused repetitive behaviours and links to an online BFRB community on HealthUnlocked. Its directory lists peer support groups.',
+          'A volunteer-run Discord community, set up when the TLC Foundation closed. TLC was the main BFRB organisation for 35 years and announced that it would wind down by the end of 2025, so older articles that send you to its groups or conference are out of date.',
           'Online communities on general platforms, where nail biting and BFRB-focused forums have active membership. These are the most accessible option and the most variable in quality.',
           'Structured group therapy for BFRBs, offered by some clinics, which is closer to treatment than to peer support. Reviews of self-help for BFRBs consistently note that therapist-guided versions of these techniques are likely to yield better outcomes than self-guided ones, which is the reasoning for preferring it where it is available.',
           'Habit-focused accountability arrangements that are not condition-specific — a partner, a friend, or a small group working on any behaviour change at the same time.',
         ],
+        html: `<p><strong>Sources for this section:</strong></p><ul><li><a href="https://iocdf.org/about-ocd/related-disorders/body-focused-repetitive-behaviors/" target="_blank" rel="noopener noreferrer">International OCD Foundation. Body-Focused Repetitive Behaviors.</a> Read 27 December 2026.</li><li><a href="https://www.bfrb.org/announcement" target="_blank" rel="noopener noreferrer">TLC Foundation for BFRBs. An announcement from the TLC Foundation.</a> Read 27 December 2026.</li></ul>`,
       },
       {
         heading: 'The patterns that reliably backfire',
@@ -6121,13 +6124,17 @@ BLOG_POSTS.push(
     slug: 'nail-biting-finger-tape',
     title: 'Tape, Plasters and Finger Covers for Nail Biting',
     seoTitle: 'Finger Tape for Nail Biting: How to Use It',
-    description: 'No study we found has tested finger tape for nail biting. What a 2022 review says about barriers, how tape differs from bitter polish, and how to use it.',
+    description: 'Which tape to use for nail biting, how to put it on, when to change it and when not to use it. Plus what the research says: no study we found has tested tape.',
     tag: 'Products',
     readingMinutes: 3,
     datePublished: '2026-07-24',
-    dateModified: '2026-12-04',
+    dateModified: '2026-12-27',
     ogImage: '/og/nail-biting-finger-tape.png',
     sections: [
+      {
+        heading: 'How do you use tape to stop nail biting?',
+        body: `Wrap a strip of paper surgical tape around the tip of each finger you bite, covering the nail and the skin at its sides, and put on a fresh strip each day. Leave it off overnight, and never tape over skin that is red, swollen, painful or broken. The tape gets in the way of the bite, and touching it can tell you that your hand has gone to your mouth.\n\nTape is a cheap thing to try, not a proven one. No study we found has tested it for nail biting, and the steps here are practical suggestions rather than tested instructions.`,
+      },
       {
         heading: 'Is finger tape a practical barrier against nail biting?',
         body: `No study we found has tested finger tape, plasters or finger covers as a way to stop nail biting. On 30 October 2026 we searched PubMed for "nail biting" with tape and got four results. Two were pinworm papers that use adhesive tape to collect eggs from the skin. The other two, a 2022 case report of three patients (Cohen) and a 2017 review (Singal and Daulatabad), mention tape only for habit-tic nail deformity, a groove caused by rubbing the nail fold, not for biting. Searches pairing nail biting with plaster, bandage and gloves found 0, 1 and 1 results. The bandage result is that 2017 review; the gloves result is a study of hand-to-mouth contact in workers.\n\nThe 2022 review by Lee and Lipner says that gloves or bandages around the fingers "are physical barriers that make biting more difficult", but that patients may find them unacceptable because they can interfere with daily activities, reduce sensation in the fingers and add to embarrassment in social settings. It reports no results for tape. The American Academy of Dermatology’s tips for stopping nail biting also suggest that you "cover your nails with tape or wear gloves to prevent biting", as advice rather than a tested treatment. Tape can be put on only the fingers you choose, which covers less of the hand than a glove. Whether that makes it easier to keep wearing has not been tested, and how tape suits work, typing or all-day wear differs from person to person.`,
@@ -6138,23 +6145,26 @@ BLOG_POSTS.push(
         body: `Bitter polish is meant to work through aversion: you bite, it tastes unpleasant, and the association is supposed to build. Tape is meant to work through interruption: the texture is wrong, the sensation is unexpected, and the sequence is supposed to stall before the bite lands.\n\nThat is a difference in timing, not a measured difference in results. Interruption would come at the start of the sequence, while aversion arrives once the biting has begun. This is a mechanistic argument, and we found no study that compares the two for tape.\n\nTape may also make episodes noticeable. Encountering the tape marks the moment, and a marked moment can be counted, which you cannot do for episodes you miss entirely. That is a possibility, not a tested effect.`,
       },
       {
-        heading: 'Practical guidance',
-        body: `Some specifics that make the difference between this working for a week and working for two months.`,
+        heading: 'Which tape should you use, and how?',
+        body: `These are practical suggestions. We found no study comparing kinds of tape for this.`,
         list: [
-          'Cover the nail and the immediate nail fold, since a lot of people target the skin at the sides as much as the nail plate itself.',
-          'Micropore or paper surgical tape is generally more comfortable for all-day wear than fabric plasters and is less conspicuous. Fabric plasters give a more distinct texture, which some people find more interrupting.',
-          'Change it daily and let the skin breathe overnight. Continuous occlusion softens skin and can worsen the tissue you are trying to protect.',
+          'Cover the nail and the skin at its sides, especially if you bite the skin too.',
+          'Paper surgical tape, such as Micropore, is thin and less noticeable. A fabric plaster has a rougher texture that is harder to ignore. Try both and keep the one you leave on.',
+          'Wrap it loosely. If the fingertip throbs, goes numb or changes colour, take the tape off.',
+          'Change it every day, and whenever it gets wet. Leave it off overnight, because skin kept covered and damp turns soft.',
           'Do not tape over anything that looks infected — a red, swollen, painful nail fold needs attention rather than covering.',
-          'If you have adhesive sensitivity, silicone-based tapes are gentler.',
+          'If the tape makes your skin itch or turn red, stop using it and ask a pharmacist about other tapes.',
+          'Do not use tape on a baby or toddler, who could pull it off and choke on it.',
         ],
       },
       {
-        heading: 'The failure mode to watch for',
-        body: `The predictable one is that you take the tape off. Not deliberately, usually — you pick at the edge, then peel it, then bite. For some people the tape becomes a new picking target rather than a barrier, which is a genuinely counterproductive outcome and worth noticing early if it happens.\n\nIf that is your pattern, tape is probably not your method, and something that cannot be dismantled by idle fingers will serve you better.`,
+        heading: 'What if you keep peeling the tape off?',
+        body: `The obvious one is that you take the tape off: you pick at the edge, then peel it, then bite. The tape can become something new to pick at, so watch for that in the first few days.\n\nIf that is your pattern, tape is probably not your method. Gloves at home, or something that works on noticing the movement instead of blocking it, may suit you better.`,
       },
       {
         heading: 'Using it as part of something larger',
-        body: `As with all barrier methods, tape prevents the behaviour without weakening the habit. The cue fires, the urge occurs, the hand still travels, and the pathway is maintained. Remove the tape and the habit is unchanged.\n\nThe way to get more out of it is to treat the taped period as protected time for the actual work: letting damaged tissue heal so there are fewer physical triggers, practising a competing response each time you notice the reach, and tracking how often the reach happens so you have a baseline. Barriers are most valuable when they are buying time for something else to take effect, rather than standing in for it.`,
+        body: `Tape blocks the bite, but your hand still goes to your mouth. So the habit may well come back when the tape comes off.\n\nUse the taped days to work on the movement itself. Each time you feel tape on your lips, put your hand down and hold something for a minute, then make a mark on paper. That gives you a count, so you can see whether it is changing.`,
+        html: `<p>The <a href="/tools/nail-biting-tracker-printable">free printable 30-day tracker</a> has a box for each day. The hand-down step is a competing response, explained in the <a href="/blog/habit-reversal-training-guide">habit reversal training guide</a>. If you bite mostly at a computer, our app watches through the webcam and sounds an alarm when a hand reaches your mouth: <a href="/#live-demo">try the 60-second demo</a>, no account needed.</p>`,
       },
       {
         heading: `Related reading`,
@@ -6817,7 +6827,7 @@ BLOG_POSTS.push({
   seoTitle: 'Is Nail Biting a Form of Self-Harm?',
   description: `By the usual definitions, no: nail biting is a body-focused repetitive behavior. What the TLC Foundation and a 1,523-person study say about the difference.`,
   tag: 'Psychology',
-  readingMinutes: 3,
+  readingMinutes: 5,
   datePublished: '2026-10-08',
   dateModified: '2026-11-09',
   ogImage: '/og/is-nail-biting-self-harm.png',

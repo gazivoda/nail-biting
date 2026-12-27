@@ -42,7 +42,7 @@ Decision rule: if a rule is ambiguous or unreadable, ask the mods by modmail and
 4. No sockpuppets, no friend-accounts, no "asking for a friend", no upvote requests, no incentivized replies (consistent with `outreach-templates.md` hard bans).
 5. Links: never in a title. In comments only when someone asks for a tool or the thread is explicitly asking for recommendations; one link, once, with disclosure.
 6. No imagery of hands near mouths or biting. If a visual is allowed, use only a real screenshot of the app UI (settings, status screen, stats). No stock photos, no drawings of the habit.
-7. No medical claims. Point to professional help and the TLC Foundation for BFRBs when relevant.
+7. No medical claims. Point to professional help and the International OCD Foundation (iocdf.org/find-help) when relevant.
 
 ### 1.3 Phased plan (indicative, not a campaign)
 
@@ -80,7 +80,7 @@ Body:
 >
 > Things it can NOT do, because I would rather you know before wasting time:
 > - It only works at a computer with a webcam. If you bite on the train, in bed on your phone, or in meetings away from a desk, it will not catch you there (a phone can only log a bite by hand).
-> - It is not therapy and not a medical treatment. If biting is hurting you, a professional who knows BFRBs (the TLC Foundation lists some) is the better route; this is at most a prompt, not a fix.
+> - It is not therapy and not a medical treatment. If biting is hurting you, a professional who knows BFRBs (the International OCD Foundation lists therapists for OCD and related disorders) is the better route; this is at most a prompt, not a fix.
 > - It is paid after a 7-day free trial (no card needed). I know that is a barrier and I would not blame anyone for passing.
 > - Alarms do not suit everyone. Some people find a startle response unhelpful. If shame or anxiety make it worse for you, stop.
 >

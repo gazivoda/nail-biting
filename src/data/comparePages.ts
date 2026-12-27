@@ -33,7 +33,7 @@ export interface PageContent {
  */
 const MEDICAL_DISCLAIMER_SECTION = {
   heading: 'A note on medical advice',
-  body: `This article is for general information only and is not medical advice. Nail biting and related body-focused repetitive behaviours (BFRBs) can have medical and psychological dimensions that deserve individual attention. For diagnosis or treatment — of BFRBs, infections, or any condition discussed here — consult a qualified professional: a GP or dermatologist for physical symptoms, or a therapist experienced with BFRBs for the habit itself. The TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org) maintains a directory of BFRB-informed clinicians.`,
+  body: `This article is for general information only and is not medical advice. Nail biting and related body-focused repetitive behaviours (BFRBs) can have medical and psychological dimensions that deserve individual attention. For diagnosis or treatment — of BFRBs, infections, or any condition discussed here — consult a qualified professional: a GP or dermatologist for physical symptoms, or a therapist experienced with BFRBs for the habit itself. The International OCD Foundation’s directory (iocdf.org/find-help) lists therapists who treat OCD and related disorders; ask each one about their experience with BFRBs.`,
 };
 
 function getBitterPolishContent(): PageContent {

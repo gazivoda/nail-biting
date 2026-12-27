@@ -91,7 +91,7 @@ export const EDITORIAL_POLICY = {
     },
     {
       heading: 'Health topics carry a standing disclaimer',
-      content: `Articles that touch on infection, medication, supplements, children, pregnancy or mental health end with a note saying they are general information rather than medical advice, and pointing readers to the TLC Foundation for Body-Focused Repetitive Behaviors directory of BFRB-informed clinicians. All nine comparison pages carry the same note.`,
+      content: `Articles that touch on infection, medication, supplements, children, pregnancy or mental health end with a note saying they are general information rather than medical advice, and pointing readers to the International OCD Foundation’s directory of therapists. All nine comparison pages carry the same note.`,
     },
     {
       heading: 'How claims are sourced',
