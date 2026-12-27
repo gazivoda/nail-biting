@@ -243,4 +243,13 @@ export const PRODUCT_LINKS: Record<string, ProductLink> = {
   'stop-nail-biting-challenge': { href: '/how-it-works', label: 'How Stop Biting detects nail biting on your device' },
   'nail-biting-new-years-resolution': { href: '/how-it-works', label: 'How Stop Biting detects nail biting on your device' },
   'nail-biting-screen-time': { href: '/how-it-works', label: 'How Stop Biting detects nail biting on your device' },
+  'swallowing-nail-polish-biting': { href: '/compare/bitter-polish-alternative', label: 'Stop Biting vs bitter nail polish' },
+  'acrylics-to-stop-nail-biting': { href: '/compare/bitter-polish-alternative', label: 'Stop Biting vs bitter nail polish' },
+  'nail-biting-gel-manicure': { href: '/compare/bitter-polish-alternative', label: 'Stop Biting vs bitter nail polish' },
+  'press-on-nails-to-stop-nail-biting': { href: '/compare/bitter-polish-alternative', label: 'Stop Biting vs bitter nail polish' },
+  'grow-nails-after-nail-biting': { href: '/how-it-works', label: 'How Stop Biting detects nail biting on your device' },
+  'nail-biting-short-nails-trimming': { href: '/how-it-works', label: 'How Stop Biting detects nail biting on your device' },
+  'nail-biting-relapse': { href: '/how-it-works', label: 'How Stop Biting detects nail biting on your device' },
+  'how-long-to-stop-nail-biting': { href: '/how-it-works', label: 'How Stop Biting detects nail biting on your device' },
+  'nail-biting-finding-a-therapist': { href: '/solutions/for-therapists', label: 'Free nail biting resources for therapists' },
 };

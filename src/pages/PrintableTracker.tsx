@@ -70,6 +70,10 @@ export function PrintableTracker() {
                   Or <a href="/#live-demo" onClick={() => track('demo_link_click', 'printable_tracker')} className="sg-link">try the 60 second demo</a> first, no account.
                 </p>
               </div>
+              <p className="sg-body mt-3">
+                Do you treat nail biting? See the{' '}
+                <a className="sg-link" href="/solutions/for-therapists">free resources for therapists</a>.
+              </p>
             </section>
           </div>
 

@@ -3773,7 +3773,7 @@ BLOG_POSTS.push({
     {
       heading: `Related reading`,
       body: ``,
-      html: `<ul><li><a href="/blog/online-therapy-nail-biting">Online therapy for nail biting: what the studies show</a></li></ul>`,
+      html: `<ul><li><a href="/blog/online-therapy-nail-biting">Online therapy for nail biting: what the studies show</a></li><li><a href="/solutions/for-therapists">Free nail biting resources for therapists</a></li></ul>`,
     },
     MEDICAL_DISCLAIMER_SECTION,
   ],
@@ -5768,7 +5768,7 @@ BLOG_POSTS.push(
       {
         heading: 'Making the sessions count',
         body: `Therapy for this is largely a structured programme rather than an open conversation, and the between-session work carries much of the effect.\n\nThe single most useful thing you can bring is accurate frequency data — how often, when, in what context, doing what. The persistent obstacle is that self-report systematically undercounts and skews toward the memorable episodes, which are usually the emotional ones rather than the typical ones. We have not found a study that quantifies how large that shortfall is.\n\nWhich is where automated detection has an obvious role independent of any product claim: it produces an objective baseline and an objective trend, so both you and your therapist are working from what actually happened rather than what you remember happening.`,
-        html: `<p><strong>Sources:</strong></p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/12590622/" target="_blank" rel="noopener noreferrer">Twohig MP, Woods DW, Marcks BA, Teng EJ. Evaluating the efficacy of habit reversal: comparison with a placebo control. J Clin Psychiatry. 2003;64(1):40–48.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/21549664/" target="_blank" rel="noopener noreferrer">Bate KS, Malouff JM, Thorsteinsson ET, Bhullar N. The efficacy of habit reversal therapy for tics, habit disorders, and stuttering: a meta-analytic review. Clin Psychol Rev. 2011;31(5):865–871.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11971070/" target="_blank" rel="noopener noreferrer">Murase EM, Raygani S, Murase JE. Narrative Review of Internet-Based Self-Help Tools for Body-Focused Repetitive Behaviors: Recommendations for Clinical Practice. Dermatol Ther (Heidelb). 2025;15(4):811–818.</a></li></ul>`,
+        html: `<p>To show your therapist what is available, share our <a href="/solutions/for-therapists">free resources for therapists</a>, which include a printable log.</p><p><strong>Sources:</strong></p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/12590622/" target="_blank" rel="noopener noreferrer">Twohig MP, Woods DW, Marcks BA, Teng EJ. Evaluating the efficacy of habit reversal: comparison with a placebo control. J Clin Psychiatry. 2003;64(1):40–48.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/21549664/" target="_blank" rel="noopener noreferrer">Bate KS, Malouff JM, Thorsteinsson ET, Bhullar N. The efficacy of habit reversal therapy for tics, habit disorders, and stuttering: a meta-analytic review. Clin Psychol Rev. 2011;31(5):865–871.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11971070/" target="_blank" rel="noopener noreferrer">Murase EM, Raygani S, Murase JE. Narrative Review of Internet-Based Self-Help Tools for Body-Focused Repetitive Behaviors: Recommendations for Clinical Practice. Dermatol Ther (Heidelb). 2025;15(4):811–818.</a></li></ul>`,
       },
       {
         heading: `Related reading`,

@@ -1178,6 +1178,7 @@ if (!existsSync(distPath)) {
     ['/solutions/for-remote-workers', 'Stop nail biting working from home'],
     ['/solutions/for-mac', 'Stop nail biting on a Mac'],
     ['/solutions/for-windows', 'Stop nail biting on Windows'],
+    ['/solutions/for-therapists', 'Free resources for therapists'],
     ['/editorial-policy', 'Editorial policy and corrections'],
     ['/privacy', 'Privacy policy'],
     ['/terms-and-conditions', 'Terms of service'],
@@ -2706,6 +2707,11 @@ if (!existsSync(distPath)) {
       title: 'Stop Nail Biting on Windows | Stop Biting',
       description: `Stop Biting runs on Windows in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. ${TRIAL_HYPHEN} free trial.`,
     },
+    '/solutions/for-therapists': {
+      title: 'Free Nail Biting Resources for Therapists | Stop Biting',
+      description: 'A free printable nail biting log and sourced guides to give clients, plus what a webcam alarm can and cannot do between sessions. No sign-up for the log.',
+      date: '2026-12-27',
+    },
     // Competitor comparison pages. All competitor facts in the page bodies
     // (src/data/comparePages.ts) were verified against the competitors' own
     // sites on 2026-08-11 — see the FACT-CHECK LOG comment there. `date` is the
@@ -3104,7 +3110,8 @@ if (!existsSync(distPath)) {
       '<section><h2>What a paper log can and cannot do</h2>' +
       '<p>A paper log only records what you notice, and much nail biting happens without noticing. If you work at a computer, ' +
       'Stop Biting watches through your webcam and sounds an alarm the moment your hand reaches your mouth, so the catches are logged for you. ' +
-      'It detects nail biting only, and only in front of your webcam. A log is a way to notice a habit, not a treatment.</p></section>');
+      'It detects nail biting only, and only in front of your webcam. A log is a way to notice a habit, not a treatment.</p>' +
+      '<p>Do you treat nail biting? See the <a href="/solutions/for-therapists">free resources for therapists</a>.</p></section>');
     sendHtml(res, injectNoscriptNav(injected), 200, pageLastmod(path));
   });
 

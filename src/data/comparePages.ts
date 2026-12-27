@@ -1439,6 +1439,60 @@ function getVsHabitAwareContent(): PageContent {
   };
 }
 
+function getTherapistsContent(): PageContent {
+  return {
+    title: 'Free Nail Biting Resources for Therapists',
+    subtitle: 'A printable self-monitoring sheet, sourced reading for clients, and a plain account of what a webcam alarm can and cannot do',
+    intro: 'If you treat nail biting, the free material here is a one-page 30-day self-monitoring sheet and guides that cite their sources. Both can go to clients without a sign-up. The page also describes Stop Biting, the paid app we make, so you can judge whether it suits a particular client. It is written by the developer, who is not a clinician. The app has not been tested in a study and is not a treatment.',
+    sections: [
+      {
+        heading: 'Is there a free nail biting log I can give to clients?',
+        body: 'Yes. It is a single US Letter page covering 30 days. For each day, the client tallies the times they noticed a hand at the mouth, ticks what was going on (stress, deep focus, boredom or something else), and ticks whether they used a competing response. You can print it and hand it out at no cost.\n\nLike any paper log, it records only what the client notices.',
+        html: '<p><a href="/tools/nail-biting-tracker-printable">Open the printable 30-day nail biting tracker</a>.</p>',
+      },
+      {
+        heading: 'Which guides can I share with a client?',
+        body: 'These are the ones closest to what happens in sessions. Each lists its sources, and says so where we found no study.',
+        html: '<ul><li><a href="/blog/habit-reversal-training-guide">Habit reversal training, step by step</a></li>' +
+          '<li><a href="/blog/nail-biting-trigger-mapping">Mapping triggers</a></li>' +
+          '<li><a href="/blog/nail-biting-stimulus-control">Stimulus control: changing the setting</a></li>' +
+          '<li><a href="/blog/nail-biting-shame-self-compassion">Shame and self-compassion</a></li>' +
+          '<li><a href="/blog/nail-biting-relapse">What to do after a relapse</a></li>' +
+          '<li><a href="/blog/nail-biting-reward-chart-children">Reward charts for children</a></li></ul>',
+      },
+      {
+        heading: 'What does the webcam alarm do between sessions?',
+        body: 'It sounds an alarm when the client’s hand reaches their mouth while they are at a computer. The aim is to bring an automatic movement to their attention as it happens, which is close to the purpose of awareness training. What they do next, such as a competing response, is up to them and you.\n\nEach alarm is saved with its time, and the client can tag what set it off. That gives you both something concrete to look at, for the hours spent at that computer only.',
+        html: '<p>You can try it yourself first: <a href="/#live-demo">the 60-second demo</a> needs no account. <a href="/how-it-works">How the detection works</a> covers the technical side.</p>',
+      },
+      {
+        heading: 'What are its limits?',
+        body: 'It only sees what the webcam sees, so it does nothing in the car, on the sofa or in bed. It responds to a hand near the mouth, so resting a chin on a hand can set it off, and it will miss some biting. We have not measured its accuracy and publish no figure for it.\n\nIt may be a poor fit for someone who finds alarms distressing, whose biting is mostly deliberate, or who does not want a camera on. No study has tested it.',
+      },
+      {
+        heading: 'What happens to a client’s data?',
+        body: 'Detection runs on the client’s device. No camera data is sent while it runs. Signing in, payments and website analytics do use the network, and the privacy policy lists what is collected. We do not offer a clinician account, and you cannot see a client’s log unless they show it to you.',
+        html: '<p>Read the <a href="/privacy">privacy policy</a> before recommending it.</p>',
+      },
+      faqSection(
+        'Short answers to what clinicians are likely to ask.',
+        [
+          ['Is Stop Biting evidence-based?', 'The app itself has not been studied. It is built around awareness, one part of habit reversal training, and that evidence belongs to the training, not to the app.'],
+          ['What does it cost a client?', `The log and the guides are free. The app has a ${TRIAL_HYPHEN} free trial with no credit card, then $2.99/month or $29/year.`],
+          ['Can I link to this page or tell you about a mistake?', 'Yes to both. Write to hello@stopbiting.today, and we correct errors in the open under our editorial policy.'],
+        ],
+      ),
+      MEDICAL_DISCLAIMER_SECTION,
+    ],
+    relatedPosts: [
+      { href: '/tools/nail-biting-tracker-printable', label: 'Printable 30-day nail biting tracker' },
+      { href: '/blog/nail-biting-app-vs-therapy', label: 'Nail biting app or therapy: how they differ' },
+      { href: '/blog/nail-biting-finding-a-therapist', label: 'Finding a therapist for nail biting' },
+      { href: '/editorial-policy', label: 'Who writes this site and how it is sourced' },
+    ],
+  };
+}
+
 export const PAGE_MAP: Record<string, () => PageContent> = {
   '/compare/bitter-polish-alternative': getBitterPolishContent,
   '/compare/habit-tracking-apps': getHabitTrackingContent,
@@ -1459,6 +1513,7 @@ export const PAGE_MAP: Record<string, () => PageContent> = {
   '/solutions/for-remote-workers': getRemoteWorkersContent,
   '/solutions/for-mac': getMacContent,
   '/solutions/for-windows': getWindowsContent,
+  '/solutions/for-therapists': getTherapistsContent,
 };
 
 // The page-building helpers, for src/data/competitorPages.ts. A trailing export
