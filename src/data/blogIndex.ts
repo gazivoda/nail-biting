@@ -253,11 +253,11 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   {
     slug: "nail-biting-hypnosis",
     title: "Does Hypnotherapy for Nail Biting Work? What the Research Actually Shows",
-    description: "Hypnotherapy for nail biting has no large controlled trials, only case reports and uncontrolled series. What that supports, and what has better evidence.",
+    description: "Hypnosis for nail biting has little evidence: one published study followed three people, and one partly relapsed. What it can add, and what has better support.",
     tag: "Treatment",
     readingMinutes: 4,
     datePublished: "2026-04-21",
-    dateModified: "2026-09-15",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nac-nail-biting",
