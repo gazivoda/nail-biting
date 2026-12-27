@@ -29,6 +29,7 @@ import { TRIAL_HYPHEN, TRIAL_MS, describeDays, lifetimePriceUsd, referralCreditD
 import { precompressed } from './server/static/precompressed.js';   // the build's .br copies of scripts, styles and detector files
 import { FOREVER, detectorCacheControl } from './server/static/detectorCache.js';
 import { DETECTOR_DIRS, mediapipeRev } from './shared/mediapipeRev.js';
+import { NAIL_GROWTH_CHART, NAIL_GROWTH_CHART_ANSWER } from './shared/nailGrowthChart.js';   // the growth chart NailGrowthCalculator.tsx also renders
 import { heroShotPreloadTag } from './shared/heroShot.js';   // the home hero screenshot's preload: one constant with the <img> in Landing.tsx
 import { AUTHOR_DISCLOSURE, formatPostDate } from './shared/postHeader.js';   // the blog article header's date and author line: the same two BlogPost.tsx's header renders
 import {
@@ -2987,9 +2988,9 @@ if (!existsSync(distPath)) {
   app.get('/tools/nail-growth-timeline-calculator', (_req, res) => {
     if (!indexHtml) return res.sendFile(indexPath, HTML_SENDFILE_OPTS);
     const path = '/tools/nail-growth-timeline-calculator';
-    const description = 'Free calculator: how long to grow nails back, from the average rates in a 22-person study: 3.47 mm a month for fingernails, 1.62 for toenails.';
+    const description = 'Fingernails grow about 1.6 mm in two weeks and 3.5 mm a month, toenails about half that. See the chart, or enter a length to get your own estimate.';
     let injected = injectMeta(indexHtml, {
-      title: 'Nail Growth Timeline Calculator: How Long to Regrow Nails',
+      title: 'Nail Growth Chart and Calculator: How Long to Regrow Nails',
       description,
       canonical: `https://stopbiting.today${path}`,
       ogImage: 'https://stopbiting.today/og/tools-nail-growth-timeline-calculator.png',
@@ -3023,6 +3024,10 @@ if (!existsSync(distPath)) {
       '<h1>How long will it take to grow your nails back?</h1>' +
       '<p class="article-summary">A free calculator: enter how much nail you want to grow, in millimetres, and it divides the length by the average growth rate ' +
       'measured in one published study. It is an estimate, not a promise.</p>' +
+      `<section><h2>How much do nails grow in a week, two weeks or a month?</h2><p>${NAIL_GROWTH_CHART_ANSWER}</p>` +
+      '<table><thead><tr><th>Time</th><th>Fingernail</th><th>Toenail</th></tr></thead><tbody>' +
+      NAIL_GROWTH_CHART.map(r => `<tr><td>${r.period}</td><td>${r.fingernail}</td><td>${r.toenail}</td></tr>`).join('') +
+      '</tbody></table></section>' +
       '<section><h2>Where does the rate come from?</h2>' +
       '<p>A study of 22 healthy young adults in the United States who marked their nails and measured the distance one to three months later: ' +
       '3.47 mm a month for fingernails and 1.62 mm a month for toenails (Yaemsiri et al., 2010). It is a small sample of young, healthy people, ' +

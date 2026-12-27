@@ -8,6 +8,7 @@ import { ShareButton } from '../components/site/ShareButton';
 import { buildShareUrl, cleanChoiceParam, cleanNumberParam } from '../utils/shareLink';
 import { track } from '../utils/track';
 import { FINGERNAIL_MM_PER_MONTH, TOENAIL_MM_PER_MONTH, monthsToGrow, type NailKind } from '../utils/nailGrowth';
+import { NAIL_GROWTH_CHART, NAIL_GROWTH_CHART_ANSWER } from '../../shared/nailGrowthChart.js';
 import { TRIAL_HYPHEN } from '../../shared/plans.js';
 
 // /tools/nail-growth-timeline-calculator. The server (server.js) injects the head
@@ -109,6 +110,29 @@ export function NailGrowthCalculator() {
             </div>
           </div>
         </div>
+
+        <section className="mt-16 max-w-2xl" aria-labelledby="growth-chart">
+          <h2 id="growth-chart" className="sg-h3">How much do nails grow in a week, two weeks or a month?</h2>
+          <p className="sg-body mt-3">{NAIL_GROWTH_CHART_ANSWER}</p>
+          <table className="mt-6 w-full border-collapse text-left text-[color:var(--sg-ink)]">
+            <thead>
+              <tr className="border-b border-[color:var(--sg-rule)]">
+                <th scope="col" className="py-3 pr-4">Time</th>
+                <th scope="col" className="py-3 pr-4">Fingernail</th>
+                <th scope="col" className="py-3">Toenail</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NAIL_GROWTH_CHART.map(row => (
+                <tr key={row.period} className="border-b border-[color:var(--sg-rule)]">
+                  <th scope="row" className="py-3 pr-4 font-normal">{row.period}</th>
+                  <td className="py-3 pr-4 tabular-nums">{row.fingernail}</td>
+                  <td className="py-3 tabular-nums">{row.toenail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
         <section className="mt-16 max-w-2xl" aria-labelledby="growth-notes">
           <h2 id="growth-notes" className="sg-h3">Where the rate comes from, and what it leaves out</h2>
