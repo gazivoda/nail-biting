@@ -5,3 +5,7 @@
 // this folder; docs/agents/ws12b-notes.md lists the steps. It lives in its own file so the marketing chunk can read
 // it without pulling in the app's whole catalog; locales/ur/index.ts re-exports it.
 export const reviewed = false;
+
+// Igor chose on 2026-12-27 to publish this language without a native reader. `reviewed` stays false because nobody has
+// read it; this makes the marketing pages indexable while the flag is on. The app's language picker still says draft.
+export const publishedUnreviewed = true;
