@@ -3,7 +3,7 @@
 **2026-12-26: seven more languages, eleven in all.** Chinese (`zh-CN`), Hindi (`hi`), Arabic (`ar`), French (`fr`), Bengali (`bn`), Indonesian (`id`) and
 Urdu (`ur`) were added so that the app covers the ten most spoken languages (Ethnologue 2026, total speakers; Russian is number 11 and is not included).
 Same rules as the first three: machine drafts, `reviewed = false`, one flag each (`locale_zh_cn`, `locale_hi`, `locale_ar`, `locale_fr`, `locale_bn`,
-`locale_id`, `locale_ur`), all off by default. What is new for them:
+`locale_id`, `locale_ur`), on by default for the live site since 2026-12-27 (Igor's choice). What is new for them:
 
 - **Right to left (ar, ur).** `LOCALE_INFO` has `dir: 'rtl'`; `core.ts` sets `<html dir>` and the server writes it on localized pages. Use logical Tailwind
   classes (`ms-`, `pe-`, `start-`, `text-start`), not `ml-`, `pr-`, `left-`, `text-left`. Things that must not flip (charts, the camera, prices) stay `dir="ltr"`.

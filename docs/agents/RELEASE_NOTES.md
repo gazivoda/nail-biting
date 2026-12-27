@@ -142,7 +142,7 @@ screens now goes through a small translation layer (`src/i18n/`), with machine-d
 their device and the browser language is never read. Dates, numbers and money follow the language. Lint rules and tests fail any English
 that is not translated. Marketing pages, the blog, legal pages, the 28 coaching lessons, server-rendered pages and emails stay English.
 **Seven more languages (2026-12-26)**: Chinese, Hindi, Arabic, French, Bengali, Indonesian and Urdu, for the app and the four marketing pages, each behind its own
-`locale_*` flag, all off. Machine drafts. See the top of `docs/agents/ws12a-notes.md`.
+`locale_*` flag, on for the live site since 2026-12-27. Machine drafts. See the top of `docs/agents/ws12a-notes.md`.
 
 **WS12b, Localized core marketing pages** (`docs/agents/ws12b-notes.md`). The home page, /how-it-works, /pricing and /about, with their header, footer,
 closing call to action, trial button, pricing section, FAQ, contact form, demo text and 404 page, in Spanish, German and Brazilian Portuguese at `/es`, `/de` and
