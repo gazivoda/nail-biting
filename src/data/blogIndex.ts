@@ -210,7 +210,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     title: "Apps and Tools to Stop Nail Biting: What Each Does",
     description: "Compare nail biting apps, bitter polish, wrist sensors and trackers by what they do, where they work and their limits. Includes our own app, with disclosure.",
     tag: "Comparison",
-    readingMinutes: 12,
+    readingMinutes: 14,
     datePublished: "2026-04-19",
     dateModified: "2026-12-27",
   },
