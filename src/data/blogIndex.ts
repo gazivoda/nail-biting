@@ -554,7 +554,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Psychology",
     readingMinutes: 3,
     datePublished: "2026-07-16",
-    dateModified: "2026-09-15",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-immune-system",

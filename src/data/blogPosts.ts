@@ -2912,16 +2912,27 @@ BLOG_POSTS.push({
   tag: 'Psychology',
   readingMinutes: 3,
   datePublished: '2026-07-16',
-  dateModified: '2026-09-15',
+  dateModified: '2026-12-27',
   ogImage: '/og/nail-biting-new-years-resolution.png',
   sections: [
+    {
+      heading: `How do you make "stop biting my nails" a resolution you can keep?`,
+      body: `Resolve to do one small thing each time you catch yourself, not to never bite again. Much nail biting is automatic, so the first job is to notice it. Four weeks give you enough of a record to see what is working:`,
+      list: [
+        'January 1 to 7: notice only. Log each time you catch your hand at your mouth and what you were doing. Do not try to stop yet.',
+        'January 8 to 14: add one response. When you catch yourself, press your palms flat on the desk or make a gentle fist for one minute.',
+        'January 15 to 21: look at your log, pick the two or three situations that come up most, and prepare for each one.',
+        'January 22 to 31: carry on, and expect a bad day. Note what set it off and continue. It does not end the resolution.',
+      ],
+      html: `<p>Print the <a href="/tools/nail-biting-tracker-printable">free 30-day tracker</a> before you start, or read the <a href="/blog/nail-biting-30-day-plan">full 30-day plan</a>, which lists the studies behind it. If you bite mostly at a computer, a webcam alarm can do the noticing: <a href="/#live-demo">try the 60 second demo</a>, no account needed.</p>`,
+    },
     {
       heading: `Why is nail biting such a common resolution?`,
       body: `"Stop biting my nails" shows up on New Year's resolution lists year after year for the same reason many habit-related resolutions do: it's a behaviour people are consciously unhappy with, feels theoretically simple to control ("I just need to not do it"), and has a clear, visible marker of success (nails growing out). Unlike more abstract goals, it seems like something you should just be able to decide to stop.\n\nThat apparent simplicity is exactly what sets people up to fail. Nail biting isn't primarily a decision-making problem, which means a resolution built entirely around deciding to stop is targeting the wrong mechanism from day one.`,
     },
     {
       heading: `Why willpower-based resolutions fail specifically for BFRBs`,
-      body: `New Year's resolutions typically rely on motivation and conscious commitment sustained through sheer intention — which works reasonably well for behaviours that are already under conscious control (deciding to go to the gym, deciding to save money) but works poorly for automatic habits like nail biting, where the behaviour frequently occurs before conscious awareness catches up — in a survey of 339 medical students, 92.2% of nail biters described their own behaviour as automatic.\n\nMotivation is also highest on January 1st and predictably fades over subsequent weeks — a well-documented pattern across resolution research generally. For a habit that requires consistent practice over 4–8 weeks to meaningfully change, a resolution strategy that depends on peak motivation lasting that long is working against the natural trajectory of resolution follow-through.`,
+      body: `New Year's resolutions typically rely on motivation and conscious commitment sustained through sheer intention — which works reasonably well for behaviours that are already under conscious control (deciding to go to the gym, deciding to save money) but works poorly for automatic habits like nail biting, where the behaviour frequently occurs before conscious awareness catches up — in a survey of 339 medical students, 92.2% of nail biters described their own behaviour as automatic.\n\nMotivation also tends to be highest on January 1 and to fade in the weeks after. A habit like this needs steady practice for weeks, so a plan that only works while you feel motivated is likely to run out before the habit does.`,
     },
     {
       heading: `Reframing the goal: process, not outcome`,
@@ -2929,11 +2940,11 @@ BLOG_POSTS.push({
     },
     {
       heading: `Setting up a resolution that can actually work`,
-      body: `A resolution structured around the actual mechanics of habit change looks different from a typical New Year's resolution. It starts with a observation period rather than an immediate behaviour change — a week of simply noticing and logging episodes before attempting to alter anything, building the awareness that later steps depend on. It commits to one specific competing response chosen in advance, rather than a vague intention to "just stop." And it includes some form of external support — a detection tool, an accountability partner, a habit-tracking app — rather than relying on unaided self-monitoring, which is precisely the weak point that sinks most self-directed attempts.`,
+      body: `A resolution structured around the actual mechanics of habit change looks different from a typical New Year's resolution. It starts with an observation period rather than an immediate behaviour change — a week of simply noticing and logging episodes before attempting to alter anything, building the awareness that later steps depend on. It commits to one specific competing response chosen in advance, rather than a vague intention to "just stop." And it includes some form of external support — a detection tool, an accountability partner, a habit-tracking app — rather than relying on unaided self-monitoring, which is precisely the weak point that sinks most self-directed attempts.`,
     },
     {
-      heading: `A realistic first-30-days framework`,
-      body: `Week one: observe and log every episode without trying to change anything yet — this builds the awareness the rest of the plan depends on. Week two: introduce a single, specific competing response for episodes you catch. Week three: use your first two weeks of data to identify your top two or three trigger contexts, and set up a small preemptive step for each (an alarm during work hours, a fidget object during evening TV). Week four: continue, and expect — without discouragement — that a bad week will happen; the plan is to notice it and continue, not to treat it as a resolution broken.`,
+      heading: `What if you slip in the second week?`,
+      body: `Carry on with the plan that day. A slip tells you which situation you have not prepared for yet, so write it down and add it to your list. Starting again from day one throws away the record you have built, and that record is the useful part.`,
       html: `<p><strong>Sources:</strong></p><ul><li><a href="https://medicaljournalssweden.se/actadv/article/view/6260" target="_blank" rel="noopener noreferrer">Pacan P, Grzesiak M, Reich A, Kantorska-Janiec M, Szepietowski JC. Onychophagia and onychotillomania: prevalence, clinical picture and comorbidities. Acta Derm Venereol. 2014;94(1):67–71.</a></li></ul>`,
     },
     {
