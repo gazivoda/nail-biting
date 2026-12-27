@@ -101,7 +101,7 @@ const COMPARE = [
   '/compare/stop-biting-vs-habitaware', '/compare/stop-biting-vs-nailkeeper', '/compare/stop-biting-vs-biteless',
   '/compare/stop-biting-vs-habitcam', '/compare/stop-biting-vs-nailbitemenu', '/compare/stop-biting-vs-pavlok', '/compare/ai-detection-apps',
 ];
-const SOLUTIONS = ['/solutions/for-students', '/solutions/for-remote-workers', '/solutions/for-mac', '/solutions/for-windows'];
+const SOLUTIONS = ['/solutions/for-students', '/solutions/for-remote-workers', '/solutions/for-mac', '/solutions/for-windows', '/solutions/for-therapists'];
 const POSTS = ['/blog/stop-biting-vs-mavala-stop', '/blog/best-apps-to-stop-nail-biting'];
 const PAGES = [...COMPARE, ...SOLUTIONS, ...POSTS];
 
@@ -140,6 +140,7 @@ const WORDING = [
   ['/solutions/for-remote-workers', 'A {{T}} free trial with no credit card, then $2.99/month or $29/year.', 'A {{T}} free trial with no credit card, then $2.99/month, $29/year or $99 once.'],
   ['/solutions/for-mac', 'There is a {{T}} free trial with no credit card, then $2.99/month or $29/year.', 'There is a {{T}} free trial with no credit card, then $2.99/month, $29/year or $99 once.'],
   ['/solutions/for-windows', 'There is a {{T}} free trial with no credit card, then $2.99/month or $29/year.', 'There is a {{T}} free trial with no credit card, then $2.99/month, $29/year or $99 once.'],
+  ['/solutions/for-therapists', 'The app has a {{T}} free trial with no credit card, then $2.99/month or $29/year.', 'The app has a {{T}} free trial with no credit card, then $2.99/month, $29/year or $99 once.'],
   ['/blog/stop-biting-vs-mavala-stop', 'Price — Stop Biting: $2.99/month or $29/year with {{T}} free trial.', 'Price — Stop Biting: $2.99/month, $29/year or $99 once with {{T}} free trial.'],
   ['/blog/best-apps-to-stop-nail-biting', 'Stop Biting costs $2.99/month or $29/year after a free {{T}} trial', 'Stop Biting costs $2.99/month, $29/year or $99 once after a free {{T}} trial'],
 ].map(row => row.map(cell => cell.replaceAll('{{T}}', TRIAL_HYPHEN)));

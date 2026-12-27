@@ -13,7 +13,7 @@ const PRICE_PAGES = [
   '/compare/stop-biting-vs-habitaware', '/compare/stop-biting-vs-nailkeeper', '/compare/stop-biting-vs-biteless',
   '/compare/stop-biting-vs-habitcam', '/compare/stop-biting-vs-nailbitemenu', '/compare/stop-biting-vs-pavlok',
   '/compare/ai-detection-apps', '/solutions/for-students', '/solutions/for-remote-workers', '/solutions/for-mac',
-  '/solutions/for-windows',
+  '/solutions/for-windows', '/solutions/for-therapists',
 ];
 
 /** The page as the browser draws it when the server's marker lists `marker` (nothing: no marker, every flag off). */
