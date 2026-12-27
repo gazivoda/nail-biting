@@ -55,6 +55,7 @@ Key facts:
 - [Stop Nail Biting Working From Home: Laptops, Calls and Home Offices](https://stopbiting.today/solutions/for-remote-workers): Remote work means long focused stretches, idle hands and nobody watching. Stop Biting sounds an alarm the moment your hand reaches your mouth.
 - [Stop Nail Biting on a Mac: Webcam Detection in Your Browser](https://stopbiting.today/solutions/for-mac): Stop Biting runs on a Mac in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. 7-day free trial.
 - [Stop Nail Biting on Windows: Webcam Detection in Your Browser](https://stopbiting.today/solutions/for-windows): Stop Biting runs on Windows in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. 7-day free trial.
+- [Free Nail Biting Resources for Therapists](https://stopbiting.today/solutions/for-therapists): A free printable nail biting log and sourced guides to give clients, plus what a webcam alarm can and cannot do between sessions. No sign-up for the log.
 - [Privacy Policy](https://stopbiting.today/privacy): Stop Biting processes your webcam feed on-device. No camera data is sent while it runs. Read our full privacy policy.
 - [Full content](https://stopbiting.today/llms-full.txt): Complete article text of every guide and comparison page, generated from the same source the site renders
 
