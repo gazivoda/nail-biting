@@ -105,6 +105,7 @@ What keeps the system from looking like any other wellness template:
   top of every content page (How it works, About, Blog index and posts, Compare and
   Solutions, both calculators, legal pages). Breadcrumb, h1 and lede go inside; mark one
   word of the h1 with `sg-hl`.
+  Full-width pages use `sg-h1-md`; pages in the narrow reading column (posts, Compare, legal) use `sg-h2`.
 - `ClosingCta`: the closing call to action. `SiteFooter` renders it on every marketing
   page; the homepage passes `cta={false}` because it has its own.
 - `SiteFooter`: a deep rounded-top block with the oversized "Stop biting." wordmark.

@@ -96,7 +96,7 @@ export default function PhoneView({ onUpgrade, onNavigate }: {
       className="mx-auto w-full max-w-md pb-[calc(2rem+env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-[max(1.25rem,env(safe-area-inset-top))]"
     >
       <header className="mb-5">
-        <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-stone-900 dark:text-stone-100">
+        <h1 className="font-display text-[2.25rem] font-extrabold leading-[1] tracking-[-0.045em] text-stone-900 dark:text-stone-100">
           {firstName
             ? t.rich('home.greeting.named', { part, name: firstName }, GREETING_TAGS)
             : t.rich('home.greeting.anon', { part }, GREETING_TAGS)}

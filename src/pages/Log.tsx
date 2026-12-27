@@ -403,23 +403,23 @@ export function Log({ onGoToWatch }: { onGoToWatch?: () => void }) {
                       return (
                         <div
                           key={inc.id}
-                          className="group flex items-center gap-3 px-5 py-2.5"
+                          className="group flex flex-wrap items-center gap-x-2 px-4 py-2.5 sm:gap-x-3 sm:px-5"
                         >
                           {/* Time and tag together on the left, actions in
                               their own group on the right: hidden actions
                               used to push every tag to a different x. */}
-                          <span className="w-20 flex-shrink-0 font-mono text-[13px] font-semibold text-stone-600 dark:text-stone-300 tabular-nums">{formatTime(inc.timestamp)}</span>
+                          <span className="min-w-[4.5rem] flex-shrink-0 whitespace-nowrap font-mono sm:min-w-20 text-[13px] font-semibold text-stone-600 dark:text-stone-300 tabular-nums">{formatTime(inc.timestamp)}</span>
                           <span className={`inline-flex items-center gap-1 text-[13px] font-semibold px-3 py-1 rounded-full border ${tagColor}`}>
                             {inc.tag === 'auto-detected' && bite && <Check size={12} aria-hidden="true" />}
                             {tagLabel}
                           </span>
-                          <div className="ms-auto flex items-center gap-1">
+                          <div className="ms-auto flex items-center whitespace-nowrap sm:gap-1">
                             {isPendingAlarm(inc) && (
                               <button
                                 onClick={() => confirmIncident(inc.id)}
                                 aria-label={t('row.confirmAria', { time: formatTime(inc.timestamp) })}
                                 title={t('row.confirmTitle')}
-                                className="lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 flex min-h-11 items-center gap-1 px-2 text-xs text-amber-800 dark:text-amber-400 hover:text-alert-600 dark:hover:text-alert-400 transition-all duration-150 font-medium"
+                                className="lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 flex min-h-11 items-center gap-1 px-1.5 sm:px-2 text-xs text-amber-800 dark:text-amber-400 hover:text-alert-600 dark:hover:text-alert-400 transition-all duration-150 font-medium"
                               >
                                 <CheckCircle size={13} />
                                 <span>{t('tag.bite')}</span>
@@ -440,7 +440,7 @@ export function Log({ onGoToWatch }: { onGoToWatch?: () => void }) {
                                 onClick={() => markNotABite(inc.id)}
                                 aria-label={t('row.notABiteAria', { time: formatTime(inc.timestamp) })}
                                 title={t('row.notABiteTitle')}
-                                className="lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 flex min-h-11 items-center gap-1 px-2 text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 transition-all duration-150"
+                                className="lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 flex min-h-11 items-center gap-1 px-1.5 sm:px-2 text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 transition-all duration-150"
                               >
                                 {t('tag.notABite')}
                               </button>
@@ -448,7 +448,7 @@ export function Log({ onGoToWatch }: { onGoToWatch?: () => void }) {
                             <button
                               onClick={() => removeEntry(inc)}
                               aria-label={t('row.deleteAria', { time: formatTime(inc.timestamp) })}
-                              className="lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 flex min-h-11 min-w-11 items-center justify-center text-stone-500 dark:text-stone-400 hover:text-alert-600 dark:hover:text-alert-400 transition-all duration-150"
+                              className="lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 -me-2 flex min-h-11 min-w-11 sm:me-0 items-center justify-center text-stone-500 dark:text-stone-400 hover:text-alert-600 dark:hover:text-alert-400 transition-all duration-150"
                             >
                               <Trash2 size={14} />
                             </button>

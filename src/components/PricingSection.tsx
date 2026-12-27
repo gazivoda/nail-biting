@@ -73,7 +73,7 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
   const localized = hasAll(regional, [PRICE_IDS.monthly, PRICE_IDS.yearly]);
   // WS9 (flag lifetime_plan): the Lifetime plan is the third card of the same row. Off, the section is what it was.
   const lifetimeOn = useLifetimeOn();
-  const priceLine = lifetimeOn ? 'mt-5 flex flex-wrap items-baseline gap-x-1.5' : 'mt-5 flex items-baseline gap-1.5';
+  const priceLine = lifetimeOn ? 'sg-price mt-5 flex flex-wrap items-baseline gap-x-1.5' : 'sg-price mt-5 flex items-baseline gap-1.5';
   // The headline names the third plan while its card is shown, as the crawler article does (English; shared/flagCopy.js
   // `lifetimeHeadline`). Off, or in another language, the catalog message is what it was.
   const { locale } = useLocale();
@@ -96,7 +96,7 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
 
       <div className={lifetimeOn ? 'mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3' : 'mt-12 grid max-w-4xl gap-6 md:grid-cols-2'}>
         {/* ── Yearly: recommended ─────────────────────────────────────── */}
-        <div className="sg-plate sg-dark relative flex flex-col !border-transparent !bg-[color:var(--sg-deep)] p-7 sm:p-9">
+        <div className="sg-plate sg-dark relative flex flex-col !border-transparent !bg-[color:var(--sg-deep)] p-7 sm:p-8">
           <p className="absolute -top-3.5 start-7 rounded-full bg-[color:var(--sg-signal)] px-3 py-1 text-[0.8125rem] font-bold text-[color:var(--sg-deep)]">
             {localized ? t('pricing.badge.localized') : t('pricing.badge.save')}
           </p>

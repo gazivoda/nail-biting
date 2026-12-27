@@ -51,14 +51,14 @@ function Row({ row, cells, max }: { row: number; cells: readonly number[]; max: 
   const day = weekdayShort(row);
   return (
     <>
-      <span className="self-center pe-2 text-xs font-medium text-stone-600 dark:text-stone-300">{day}</span>
+      <span className="self-center pe-2 text-xs font-medium leading-4 text-stone-600 dark:text-stone-300">{day}</span>
       {HOURS.map(h => {
         const n = cells[row * 24 + h];
         return (
           <span
             key={h}
             title={t('heat.cell', { day, hour: hourLabel(h), count: countPhrase('bites', n) })}
-            className={`aspect-square rounded-[3px] ${n === 0 ? 'bg-stone-100 dark:bg-ink-fill' : 'bg-forest-500 dark:bg-lime-300'}`}
+            className={`h-4 rounded-[3px] sm:aspect-square sm:h-auto ${n === 0 ? 'bg-stone-100 dark:bg-ink-fill' : 'bg-forest-500 dark:bg-lime-300'}`}
             style={n === 0 ? undefined : { opacity: 0.25 + 0.75 * (n / max) }}
           />
         );

@@ -3156,8 +3156,7 @@ if (!existsSync(distPath)) {
       font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    header { border-bottom: 1px solid var(--rule); }
-    .bar, main { max-width: 64rem; margin: 0 auto; padding: 0 20px; }
+    .bar, main { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
     .bar { display: flex; align-items: center; gap: 10px; min-height: 64px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink);
       text-decoration: none; font-family: 'Bricolage Grotesque', Geist, sans-serif; font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }

@@ -3,7 +3,7 @@
 
 import { InsightCard } from './InsightCard';
 
-export function RateCard({ title, rate, sentence, empty }: {
+export function RateCard({ title, rate, sentence, empty, className }: {
   title: string;
   /** 0..1, or null when there is nothing to measure yet. */
   rate: number | null;
@@ -11,9 +11,10 @@ export function RateCard({ title, rate, sentence, empty }: {
   sentence: string | null;
   /** Shown when `rate` is null. */
   empty: string;
+  className?: string;
 }) {
   return (
-    <InsightCard title={title}>
+    <InsightCard title={title} className={className}>
       {rate === null ? (
         <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">{empty}</p>
       ) : (
