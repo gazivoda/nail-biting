@@ -1171,13 +1171,13 @@ if (!existsSync(distPath)) {
     ['/compare/stop-biting-vs-biteless', 'Stop Biting vs BiteLess'],
     ['/compare/stop-biting-vs-habitcam', 'Stop Biting vs HabitCam'],
     ['/compare/stop-biting-vs-nailbitemenu', 'Stop Biting vs NailBiteMenu'],
-    ['/solutions/for-desk-workers', 'Stop nail biting at your desk'],
+    ['/solutions/for-desk-workers', 'App to stop nail biting while you work'],
     ['/solutions/for-adhd', 'Nail biting and ADHD'],
     ['/solutions/for-gamers', 'Stop nail biting while gaming'],
     ['/solutions/for-students', 'Stop nail biting as a student'],
     ['/solutions/for-remote-workers', 'Stop nail biting working from home'],
     ['/solutions/for-mac', 'Stop nail biting on a Mac'],
-    ['/solutions/for-windows', 'Stop nail biting on Windows'],
+    ['/solutions/for-windows', 'Nail biting app for Windows'],
     ['/solutions/for-therapists', 'Free resources for therapists'],
     ['/editorial-policy', 'Editorial policy and corrections'],
     ['/privacy', 'Privacy policy'],
@@ -2672,20 +2672,15 @@ if (!existsSync(distPath)) {
       description: 'A manual log only records the episodes you notice. Stop Biting logs what the camera sees: after 7 days, your real frequency.',
     },
     '/solutions/for-desk-workers': {
-      title: 'Stop Nail Biting at Your Desk | Stop Biting',
-      // "catches every episode" survived the pass that softened the coverage
-      // claims. The body is explicit that webcam detection covers only "the
-      // time you spend in front of the camera" — "a large share of the habit"
-      // for a desk worker, not all of it.
-      description: 'Desk workers bite during deep focus, when self-monitoring goes offline. Stop Biting watches your webcam locally and alarms as your hand nears your mouth.',
+      title: 'App to Stop Nail Biting While You Work | Stop Biting',
+      description: 'For nail biting at a computer, a webcam app does the noticing for you. How it compares with polish and wrist sensors at a desk, and when to skip it.',
+      date: '2026-12-27',
     },
     '/solutions/for-adhd': {
-      title: 'Nail Biting and ADHD: AI Detection That Works | Stop Biting',
-      // The body names three mechanisms and attributes the awareness gap to
-      // executive function and hyperfocus, not to dopamine-seeking, which it
-      // says reinforces the habit. "Nearly impossible" also overstates the
-      // body's "reduce awareness" — a clinical claim this page does not make.
-      description: 'Executive function gaps, dopamine-seeking and hyperfocus each make ADHD nail biting harder to stop. Real-time AI detection externalises the awareness step.',
+      title: 'Nail Biting and ADHD: An Alarm That Notices | Stop Biting',
+      // Names no mechanism on purpose: the page has no source for one.
+      description: 'What studies say about nail biting and ADHD, and how a webcam alarm can do the noticing for you while you work. Limits included. Free 60-second demo.',
+      date: '2026-12-27',
     },
     '/solutions/for-gamers': {
       title: 'Stop Nail Biting While Gaming | Stop Biting',
@@ -2704,8 +2699,9 @@ if (!existsSync(distPath)) {
       description: `Stop Biting runs on a Mac in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. ${TRIAL_HYPHEN} free trial.`,
     },
     '/solutions/for-windows': {
-      title: 'Stop Nail Biting on Windows | Stop Biting',
-      description: `Stop Biting runs on Windows in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. ${TRIAL_HYPHEN} free trial.`,
+      title: 'Nail Biting App for Windows, No Install | Stop Biting',
+      description: `Stop Biting runs on Windows in a browser tab and sounds an alarm as your hand reaches your mouth. See how seven other Windows apps compare. ${TRIAL_HYPHEN} free trial.`,
+      date: '2026-12-27',
     },
     '/solutions/for-therapists': {
       title: 'Free Nail Biting Resources for Therapists | Stop Biting',
@@ -2769,8 +2765,8 @@ if (!existsSync(distPath)) {
     },
     '/compare/ai-detection-apps': {
       title: 'Best AI Apps to Stop Nail Biting: 2026 Comparison',
-      description: 'AI webcam apps that detect nail biting in 2026: Stop Biting, Hands Off, Nailed, SmartBehavior and five more, compared on platforms, price and privacy.',
-      date: '2026-08-11',
+      description: 'AI webcam apps that detect nail biting in 2026: Stop Biting, Hands Off, Nailed, SmartBehavior and six more, compared on platforms, price and privacy.',
+      date: '2026-12-27',
     },
     // The two entries below carry `flag`: the handler below answers 404 (the branded, noindex
     // page) until that flag is on, and sitemap.xml / the noscript nav list them only then. Their

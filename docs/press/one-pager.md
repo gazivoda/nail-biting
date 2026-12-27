@@ -22,7 +22,7 @@ medical treatment.
 | Needs | A computer with a webcam and a modern browser | Landing page note "Made for a laptop or desktop with a webcam" |
 | How it detects | Google MediaPipe Hand Landmarker, 21 hand landmarks, runs in the browser (WebAssembly); checks five times a second, needs three consecutive frames, alarm about 0.6 seconds after the hand approaches the mouth | /how-it-works |
 | Privacy | Detection runs on the device and no camera data is sent while it runs. Sign-in is with Google and the site uses Google Analytics, so do not write "no data is collected" | Landing page, /privacy |
-| Price | 3 days free, no card, then $2.99/month or $29/year | Landing page offer line, /pricing |
+| Price | 7 days free, no card, then $2.99/month or $29/year | Landing page offer line, /pricing |
 | Refunds | A full refund can be requested within 14 days of the first payment | /refund-policy |
 | Founder | Igor Gazivoda, developer, bit his nails for over 20 years | /about |
 | Contact | hello@stopbiting.today | Refund policy, contact form |

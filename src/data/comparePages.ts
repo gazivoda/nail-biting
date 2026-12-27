@@ -152,95 +152,116 @@ function getHabitTrackingContent(): PageContent {
 }
 
 function getDeskWorkersContent(): PageContent {
+  // Rewritten 2026-12-27: the earlier version explained desk biting with uncited brain mechanisms and an uncited
+  // "20 to 60 seconds" urge length. Every figure below is in the linked review. Keep it that way.
   return {
-    title: 'Stop Nail Biting at Your Desk',
-    // "solves it" outran the body, which says detection covers "the hours where
-    // a large share of the habit lives" — the time in front of the camera, not
-    // the whole habit. The verb the body actually uses is "interrupts".
-    subtitle: 'Why desk workers bite during deep focus, and how webcam detection interrupts it',
-    intro: 'To stop nail biting at your desk, let your webcam do the noticing: Stop Biting fires an alarm as your hand approaches your mouth, and you answer it by pressing both palms flat on the desk for 60 seconds — long enough for the urge to pass, which typically takes 20–60 seconds. Desk workers have a specific problem: the mental states that make work productive are the same states that make nail biting invisible. Deep focus, meeting fatigue, and long keyboard sessions are among the highest-risk contexts for the habit.',
+    title: 'An App to Stop Biting Your Nails While You Work',
+    subtitle: 'What works at a desk, what does not, and how a webcam alarm catches the biting you do not notice',
+    intro: `For nail biting at a computer, the closest fit is a webcam app, because it notices your hand while your attention is on the work. Stop Biting is one: it runs in a browser tab on Mac or Windows, sounds an alarm when your hand reaches your mouth, and needs no install. It is our product, so this page also says when something else suits you better. There is a ${TRIAL_HYPHEN} free trial with no credit card.`,
     sections: [
       {
-        heading: 'Why do I bite my nails while working at a computer?',
-        body: 'Because deep focus occupies the prefrontal cortex, self-monitoring goes offline, and the habit runs automatically and invisibly — for minutes at a time — during your most productive moments.\n\nThe prefrontal cortex handles two things simultaneously: your work task and your self-monitoring (the ability to notice your own behavior). When you\'re in deep focus — debugging code, writing a difficult email, analyzing data — your prefrontal cortex is fully occupied with the task.\n\nSelf-monitoring goes offline. The basal ganglia, which stores and executes automatic habits, operates without inhibition. The result: nail biting runs automatically, invisibly, for minutes at a time. You don\'t notice until the damage is done.\n\nThis is why desk workers who bite report that their worst biting happens during their most productive moments.',
+        heading: 'Which tools work while you are at a computer?',
+        body: 'It depends on whether the tool has to be noticed by you, or does the noticing. If you often find out afterwards that you have been biting, pick one that does the noticing.',
+        html: '<table><thead><tr><th>Tool</th><th>What it does at a desk</th><th>Where it falls short</th></tr></thead><tbody>' +
+          '<tr><td>Webcam app</td><td>Sounds or shows an alert when a hand reaches your mouth</td><td>Does nothing away from the computer, and can alert when you rest your chin on your hand</td></tr>' +
+          '<tr><td>Wrist sensor</td><td>Vibrates on the movement, at the desk and away from it</td><td>You have to buy and wear it, and it covers the hand it is on</td></tr>' +
+          '<tr><td>Bitter polish</td><td>Tastes bad once the nail is in your mouth</td><td>Acts after the bite starts, and needs putting on again</td></tr>' +
+          '<tr><td>Paper log or tracker app</td><td>Shows you when and where you bite</td><td>Records only what you notice</td></tr>' +
+          '</tbody></table><p>Several webcam apps exist. We compare <a href="/compare/ai-detection-apps">ten of them on platform, price and privacy</a>, including a free one.</p>',
       },
       {
-        heading: 'How does a webcam app stop nail biting at your desk?',
-        body: 'It supplies the awareness self-monitoring couldn\'t: the app watches your existing webcam locally and fires an audible alarm the moment it detects your hand approaching your mouth.\n\nIf you work at a computer, you already have everything you need for AI-assisted habit detection. Stop Biting runs in a browser tab using your existing webcam.\n\nDetection runs on your device, no camera data is sent while it runs, and an audible alarm fires when it detects your hand approaching your mouth. The alarm interrupts the automatic habit chain at the exact moment of occurrence, creating the awareness window that self-monitoring couldn\'t provide.\n\nFor desk workers, Stop Biting covers the hours where a large share of the habit lives — the time spent in front of a computer.',
+        heading: 'Why do I bite my nails while working?',
+        body: 'Being alone and doing hard mental work both seem to matter. In a study of 40 student nail biters, they bit most when left alone, 6.48 times on average, and next most while doing maths problems, 3.15 times. In conversation it fell to 0.25. A desk job often combines the first two.\n\nFor some people the biting is automatic: a 2022 review says it can happen without notice during activities such as reading or waiting. That is why deciding to stop often does not help at a desk. You cannot act on something you have not noticed.',
+        html: `<p><strong>Source for this section:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></p>`,
       },
       {
-        heading: 'What should you do when the alarm fires at your desk?',
-        body: 'Press both palms flat on the desk and hold for 60 seconds — physically incompatible with biting, no equipment needed, and it doesn\'t interrupt typing.\n\nWhen the alarm fires, you need a competing response — a behavior physically incompatible with nail biting that you can execute without interrupting your work.\n\nThe most effective competing response for desk work: pressing both palms flat on the desk and holding for 60 seconds. It provides strong proprioceptive input, is physically incompatible with biting, requires no equipment, and doesn\'t interrupt typing or focus. Hold it while the urge passes (typically 20–60 seconds).\n\nAlternatives: interlacing fingers and pressing together under the desk (invisible on camera), gripping a pen, or keeping a resistance ball accessible on the desk.',
-        html: '<table><thead><tr><th>Competing response</th><th>Why it fits desk work</th><th>Equipment</th></tr></thead><tbody>' +
-          '<tr><td>Both palms flat on the desk, held for 60 seconds</td><td>Strong proprioceptive input, physically incompatible with biting, and doesn’t interrupt typing or focus</td><td>None</td></tr>' +
-          '<tr><td>Fingers interlaced and pressed together under the desk</td><td>Same physical incompatibility, and invisible on camera during video calls</td><td>None</td></tr>' +
-          '<tr><td>Gripping a pen, or a resistance ball kept within reach</td><td>Occupies the hand at the desk while the urge passes</td><td>A pen or resistance ball</td></tr>' +
-          '</tbody></table>',
+        heading: 'How does Stop Biting work during a workday?',
+        body: 'You open it in a browser tab, allow the camera and start detection. Then you go back to work with the tab open. When a fingertip stays close to your mouth, it sounds an alarm, and the time is saved so you can see which hours are worst.\n\nDetection runs on your device. No camera data is sent while it runs. There is nothing to install, which helps on a work laptop where you cannot add software. Check your employer’s rules on camera use first.',
+        html: '<p>You can <a href="/#live-demo">try the detector for 60 seconds</a> without an account. What it costs is on the <a href="/pricing">pricing page</a>. Setup by computer: <a href="/solutions/for-windows">Windows</a> or <a href="/solutions/for-mac">Mac</a>.</p>',
+      },
+      {
+        heading: 'What should you do when the alarm goes off?',
+        body: 'Do something with your hands that makes biting impossible, and hold it for about a minute. This is called a competing response, and it is one part of habit reversal training. In a trial of 30 adults, that training led to 22% longer nails, against 3% for a comparison group that only talked about their habit. The training was tested, not our app.',
+        html: '<table><thead><tr><th>Competing response</th><th>When it suits</th></tr></thead><tbody>' +
+          '<tr><td>Both palms flat on the desk</td><td>Reading or thinking</td></tr>' +
+          '<tr><td>Fingers interlaced under the desk</td><td>Video calls, because nobody sees it</td></tr>' +
+          '<tr><td>Holding a pen or a stress ball</td><td>Calls and long documents</td></tr>' +
+          `</tbody></table><p><strong>Source for this section:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></p>`,
+      },
+      {
+        heading: 'When is a webcam app the wrong choice?',
+        body: 'If most of your biting happens on the sofa, in the car or in bed, a webcam will miss it. A wrist sensor or a phone app fits better. The same goes if you do not want a camera on while you work, or if a sudden sound would make your day harder. We have not measured how often our detection is right, and no study has tested the app.',
+        html: '<p>See <a href="/compare/stop-biting-vs-habitaware">wrist sensor or webcam</a> for the closest alternative.</p>',
       },
       faqSection(
-        'Short answers to the questions desk workers ask most, each one restating what the sections above explain in full.',
+        'Short answers, each from the sections above.',
         [
-          ['Where does most desk-worker nail biting happen?', 'During deep focus — debugging code, writing a difficult email, analyzing data — when the prefrontal cortex is fully occupied by the task and self-monitoring is offline.'],
-          ['Does Stop Biting work on a work laptop?', 'It runs in a browser tab, with no install, using the webcam already on the machine.'],
+          ['What is the best app to stop biting nails while working?', 'For biting that happens at a computer, a webcam app, because it notices the movement for you. Which one depends on your computer, your budget and whether you want other habits covered.'],
+          ['Does Stop Biting work on a work laptop?', 'It runs in a browser tab with no install, using the webcam already in the laptop. Your employer may have rules about camera use, so check first.'],
           ['Is my webcam footage sent anywhere?', 'No. Detection runs on your device, and no camera data is sent while it runs.'],
-          ['How do I stop biting during video calls?', 'Interlace your fingers and press them together under the desk: the same physical incompatibility as the palm press, and invisible on camera. Hold it while the urge passes, typically 20–60 seconds.'],
+          ['Can I use it during video calls?', 'It depends on whether your browser and call software can share the camera, so test it before a meeting that matters.'],
         ],
       ),
-      verificationSection('This page was last reviewed on 10 September 2026. It names no competitor product and quotes no vendor, so there is nothing here to check against a vendor site: the competing responses described are standard habit reversal techniques, not proprietary features. Where we do compare Stop Biting to named products — on our comparison pages — every competitor detail is re-verified against that vendor’s own site quarterly and dated on the page.'),
+      verificationSection('This page was last reviewed on 27 December 2026. The study figures are quoted from the 2022 review by Lee and Lipner, which is free to read. It names no competitor product; our comparison pages do, with the date each detail was checked.', ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/']),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
+      { href: '/compare/ai-detection-apps', label: 'Webcam apps that detect nail biting, compared' },
       { href: '/blog/nail-biting-laptop-working-from-home', label: 'Nail biting while working from home: the complete guide' },
       { href: '/blog/nail-biting-at-work-meetings', label: 'How to stop nail biting at work and in meetings' },
-      { href: '/blog/nail-biting-habit-tracking', label: 'Why tracking your biting data changes treatment outcomes' },
       { href: '/how-it-works', label: 'How Stop Biting\'s detection works' },
     ],
   };
 }
 
 function getAdhdContent(): PageContent {
+  // Rewritten 2026-12-27: dopamine, hyperfocus and medication-rebound claims had no source and are gone. Do not
+  // bring them back without one.
   return {
-    title: 'Nail Biting and ADHD: AI Detection That Works With Your Brain',
-    subtitle: 'Why standard approaches fail for ADHD nail biters, and what actually helps',
-    intro: 'ADHD makes nail biting harder to stop in three specific ways: executive function gaps reduce awareness, dopamine-seeking reinforces the habit, and hyperfocus states deplete self-monitoring most severely. Real-time AI detection compensates for exactly these gaps: the camera catches episodes independently of your attention state, so the only step left is running the competing response — which for ADHD often works better as sensory input, a textured fidget or chewing gum, than as physical incompatibility alone.',
+    title: 'Nail Biting and ADHD: Let Something Else Do the Noticing',
+    subtitle: 'What research says about ADHD and nail biting, and how to set up an alarm that does not rely on you remembering',
+    intro: `If you have ADHD and keep finding out afterwards that you have been biting, use a tool that notices for you. Stop Biting watches through your webcam while you are at a computer and sounds an alarm when your hand reaches your mouth, so you do not have to remember to check yourself. It has not been tested in people with ADHD, and it does nothing away from the computer. There is a ${TRIAL_HYPHEN} free trial with no credit card.`,
     sections: [
       {
-        heading: 'Why is nail biting harder to stop with ADHD?',
-        body: 'The core challenge with nail biting is awareness: most episodes happen automatically, below conscious attention. ADHD adds three layers on top of this.\n\nFirst, executive function deficits. Stopping an automatic behavior requires noticing it, deciding to do something different, and maintaining that decision. Working memory, inhibitory control, and cognitive flexibility — all impaired in ADHD — handle this process. Standard HRT requires all three to work consistently.\n\nSecond, dopamine seeking. ADHD involves dysregulation of the dopamine system, creating chronic understimulation. Nail biting delivers a reliable proprioceptive dopamine bump — genuinely useful for an understimulated ADHD brain. This makes the habit more reinforced, not less.\n\nThird, the hyperfocus problem. ADHD hyperfocus states produce the deepest awareness gaps of any context. During hyperfocus, self-monitoring essentially shuts down — which is when the most biting occurs.',
+        heading: 'Is nail biting linked to ADHD?',
+        body: 'They often appear together in clinic studies, but that is not proof that one causes the other. Among 63 children who bit their nails and had been referred to a psychiatric clinic, 74.6% had ADHD. The study had no group of children without nail biting to compare with, and clinic patients are not typical of everyone.\n\nA 2026 study looked at 250 children aged 8 to 12 who all had ADHD. The 100 who bit their nails had higher anxiety and depression scores than the 150 who did not, but their hyperactivity scores were no different. So worry may matter as much as restlessness. We found no comparable study in adults.',
+        html: `<p><strong>Sources for this section:</strong></p><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2435519/" target="_blank" rel="noopener noreferrer">Ghanizadeh A. Association of nail biting and psychiatric disorders in children and their parents in a psychiatrically referred sample of children. Child Adolesc Psychiatry Ment Health. 2008.</a></li><li><a href="https://www.researchsquare.com/article/rs-10132371" target="_blank" rel="noopener noreferrer">Devecioğlu and Öksüzoğlu. Nail Biting in Children With ADHD: Exploring Its Clinical Correlates, Psychiatric Comorbidities and Association With Other Body-focused Repetitive Behaviors. 2026.</a> Preprint read 27 December 2026; the page says the final version is in BMC Psychology.</li></ul>`,
       },
       {
-        heading: 'Why doesn\'t willpower work for ADHD nail biting?',
-        body: 'Willpower requires sustained inhibitory control — exactly the executive function most impaired by ADHD. Approaches that depend on "just notice and stop" ask for the cognitive resource ADHD makes least available.\n\nBitter polish fails for a related reason: it requires the awareness that ADHD depletes. You have to notice your hand is in your mouth to taste the polish. During hyperfocus, you don\'t notice. The polish is irrelevant.\n\nHRT works better for ADHD — but only when the awareness component is externalized. Self-awareness training, which works in neurotypical people, is insufficient when the awareness gap is neurological rather than attentional.',
-        html: '<table><thead><tr><th>ADHD factor</th><th>Why willpower and bitter polish fall short</th><th>What externalised detection changes</th></tr></thead><tbody>' +
-          '<tr><td>Executive function — working memory, inhibitory control, cognitive flexibility</td><td>“Just notice and stop” asks for all three at once, and these are the resources ADHD makes least available</td><td>The alarm supplies the noticing, so the only step left is running the competing response</td></tr>' +
-          '<tr><td>Dopamine seeking</td><td>Stopping the behaviour removes the proprioceptive stimulation it was providing, with nothing in its place</td><td>The competing response can be sensory-matched — a textured fidget, chewing gum — rather than generic palm pressing</td></tr>' +
-          '<tr><td>Hyperfocus</td><td>Self-monitoring goes offline, so the polish is never tasted and the episode is never noticed</td><td>The camera catches episodes independently of your attention state</td></tr>' +
-          '</tbody></table>',
+        heading: 'Why might an alarm suit someone with ADHD?',
+        body: 'Most methods for nail biting start by asking you to notice each time it happens. That is a lot to ask of someone who finds it hard to keep track of several things at once. An alarm from outside takes over that one step. This is our reasoning, not a tested result.\n\nThe rest is still yours. When it sounds, you put your hand somewhere else and carry on.',
       },
       {
-        heading: 'How does AI detection help ADHD nail biters?',
-        body: 'Stop Biting\'s AI detection externalizes the awareness component. Instead of relying on your attention to catch biting episodes, the camera and MediaPipe model catch them for you — independent of your attention state.\n\nFor ADHD users, this is the critical difference. The alarm fires during hyperfocus when self-monitoring is offline. It fires later in the day, in the window many people taking stimulant medication describe as their hardest. It fires during the specific states where ADHD makes the habit hardest to catch.\n\nThe competing response can then be designed for ADHD specifically: sensory-matching options (textured fidgets, chewing gum) that address the dopamine-seeking function the biting is serving, rather than generic palm pressing.',
+        heading: 'How do you set it up?',
+        body: 'Keep it simple enough that you will still be doing it next week.',
+        html: '<ol><li>Open the app at the start of a work or study session, before you get absorbed.</li><li>Set the alarm loud enough to hear over your headphones.</li><li>Put one thing to hold next to the keyboard, such as a fidget, a pen or a stress ball. When the alarm sounds, pick it up for about a minute.</li><li>After a week, look at which hours have the most alarms and start there.</li></ol><p><a href="/#live-demo">Try the 60-second demo</a> first. It needs no account.</p>',
       },
       {
-        heading: 'How should ADHD users set up nail biting detection?',
-        body: 'Run Stop Biting during your main work sessions — this is typically when ADHD users are most at risk (hyperfocus states, working without breaks). Keep the alarm loud enough to break through headphones if you use them.\n\nFor the competing response, ADHD users often do better with sensory input rather than physical incompatibility alone: a mesh fidget ring on the dominant hand, chewing gum during work sessions, or a rough-textured stress ball within reach. These address the sensory-seeking function.\n\nTrack which times of day show the most incidents. Many ADHD users report the late afternoon as their hardest window, particularly if they take stimulant medication earlier in the day — but treat that as a common pattern to check against your own log, not a rule. Preparing a specific competing response before your own peak period works better than trying to improvise one in the moment.',
+        heading: 'Is fidgeting instead of biting a good swap?',
+        body: 'It is a reasonable one to try. In a UC Davis study of 70 adults with ADHD, people did better on thinking tasks when they fidgeted. That study was about fidgeting in general. It did not test swapping nail biting for a fidget toy.',
+        html: `<p><strong>Source for this section:</strong> <a href="https://health.ucdavis.edu/mind-institute/news/headlines/does-fidgeting-help-people-with-adhd-focus-/2024/10" target="_blank" rel="noopener noreferrer">UC Davis Health. Does fidgeting help people with ADHD focus? October 2024.</a></p>`,
+      },
+      {
+        heading: 'When will this not help?',
+        body: 'An alarm is a poor fit if sudden sounds throw you off, if you mostly bite away from a screen, or if you will switch it off after two days. A wrist sensor covers more of the day. If biting is causing pain, infection or distress, or if anxiety is part of it, talk to a clinician. Do not change ADHD medication because of nail biting without asking whoever prescribes it.',
+        html: '<p>Compare: <a href="/compare/stop-biting-vs-habitaware">wrist sensor or webcam</a>, and <a href="/compare/ai-detection-apps">all the webcam apps we found</a>.</p>',
       },
       faqSection(
-        'Short answers to the questions ADHD nail biters ask most. Each restates what the sections above set out in full, and none of it is medical advice.',
+        'Short answers, each from the sections above. None of it is medical advice.',
         [
-          ['Why is nail biting worse during hyperfocus?', 'ADHD hyperfocus states produce the deepest awareness gaps of any context: self-monitoring essentially shuts down, which is when the most biting occurs.'],
-          ['Does bitter nail polish work if you have ADHD?', 'It requires the awareness ADHD depletes — you have to notice your hand is in your mouth to taste it. During hyperfocus you don’t notice, so the polish is irrelevant.'],
-          ['Does habit reversal training work for ADHD?', 'It works better for ADHD, but only when the awareness component is externalised. Self-awareness training that works in neurotypical people is insufficient when the awareness gap is neurological rather than attentional.'],
-          ['What competing response works best for ADHD?', 'Sensory input rather than physical incompatibility alone: a mesh fidget ring on the dominant hand, chewing gum during work sessions, or a rough-textured stress ball within reach.'],
+          ['Is nail biting a sign of ADHD?', 'Not on its own. Many people bite their nails and do not have ADHD. Studies in clinics find the two together often, which is not the same as one being a sign of the other.'],
+          ['Does habit reversal training work for people with ADHD?', 'It has been tested for nail biting in general. We found no trial of it for nail biting in people with ADHD.'],
+          ['Does bitter nail polish work if you have ADHD?', 'We found no study on that. Bitter polish only acts once the nail is in your mouth, so it does not help you notice sooner.'],
+          ['What should I do when the alarm sounds?', 'Pick up something to hold, or press your palms flat on the desk, for about a minute.'],
         ],
       ),
-      verificationSection('This page was last reviewed on 10 September 2026. It refers to bitter polish as a general category rather than to any named product, so it carries no vendor pricing or feature claims to verify. The medication-rebound timing described above is presented as a pattern ADHD users commonly report and something to check against your own incident log — not as a pharmacological finding, and not as a substitute for advice from the clinician who prescribes your medication.'),
+      verificationSection('This page was last reviewed on 27 December 2026, when we removed explanations about brain chemistry and medication timing that had no source.', ['https://pmc.ncbi.nlm.nih.gov/articles/PMC2435519/', 'https://www.researchsquare.com/article/rs-10132371']),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
       { href: '/blog/nail-biting-adhd', label: 'Nail biting and ADHD: the complete guide' },
       { href: '/blog/nail-biting-stimming', label: 'Is nail biting stimming? ADHD and sensory regulation' },
-      { href: '/blog/nail-biting-habit-tracking', label: 'Why tracking changes treatment for ADHD biters' },
+      { href: '/solutions/for-desk-workers', label: 'An app to stop biting your nails while you work' },
       { href: '/how-it-works', label: 'How Stop Biting\'s detection works' },
     ],
   };
@@ -443,7 +464,7 @@ function getMacContent(): PageContent {
 
 function getWindowsContent(): PageContent {
   return {
-    title: 'Stop Nail Biting on Windows: Webcam Detection in Your Browser',
+    title: 'Nail Biting App for Windows: No Install, Runs in Your Browser',
     subtitle: 'A Windows laptop or desktop with a webcam is all this needs: how on-device detection works in a browser tab, and where it stops',
     intro: `Stop Biting runs on Windows in a browser tab, with no install: you allow the camera, keep the tab open while you work, and an alarm sounds the moment your hand reaches your mouth. Most Windows laptops have a built-in webcam; a desktop PC usually needs an external one. Detection runs on your device and no camera data is sent anywhere while it runs, which you can check in your browser’s network monitor. There is a ${TRIAL_HYPHEN} free trial with no credit card, then $2.99/month or $29/year.`,
     sections: [
@@ -461,6 +482,19 @@ function getWindowsContent(): PageContent {
         html: '<p>See <a href="/compare/stop-biting-vs-hands-off">Stop Biting vs Hands Off</a> and <a href="/compare/ai-detection-apps">every AI nail biting detection app compared</a>.</p>',
       },
       {
+        heading: 'Which other nail biting apps work on Windows?',
+        body: 'Seven others do, going by each vendor’s own pages. We have not tested them. If you want a free sound reminder and nothing else, try Nonyxa Steady. If you would rather pay once than subscribe, look at BiteBye, HabitCam or Awaira. If you want other habits covered too, look at Hands Off, Awaira or SmartBehavior.',
+        html: '<table><thead><tr><th>App</th><th>How it runs on Windows</th><th>Price</th><th>Checked</th></tr></thead><tbody>' +
+          '<tr><td>Awaira</td><td>Windows app or browser version</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted prices</td><td>26 December 2026</td></tr>' +
+          '<tr><td>BiteBye</td><td>Installed app, Windows 10 and 11</td><td>$19 one-time, shown as a launch price</td><td>26 December 2026</td></tr>' +
+          '<tr><td>HabitCam</td><td>Installed app</td><td>$19.99 one-time at launch, regularly $39.99</td><td>13 October 2026</td></tr>' +
+          '<tr><td>Hands Off</td><td>Installed app</td><td>€2.99/mo</td><td>27 December 2026</td></tr>' +
+          '<tr><td>Nailed</td><td>In the browser</td><td>Free for 30 minutes a day, then $2.99/mo, $24.99/yr or $49.99 one-time</td><td>26 December 2026</td></tr>' +
+          '<tr><td>Nonyxa Steady</td><td>In the browser, no sign-in, no saved history</td><td>Free</td><td>27 December 2026</td></tr>' +
+          '<tr><td>SmartBehavior</td><td>Microsoft Store app</td><td>Not published on its website</td><td>27 December 2026</td></tr>' +
+          '</tbody></table><p>Trials, privacy and tracking are in the <a href="/compare/ai-detection-apps">full comparison</a>.</p>',
+      },
+      {
         heading: 'Where does webcam detection stop working?',
         body: 'It only sees what the camera sees. It will not catch biting on your phone, in a meeting room without your PC or away from the desk. If a video call is using your camera, whether the two can share it depends on your browser and call software, so test it before relying on it.',
       },
@@ -473,7 +507,7 @@ function getWindowsContent(): PageContent {
           ['What does it cost?', `A ${TRIAL_HYPHEN} free trial with no credit card, then $2.99/month or $29/year.`],
         ],
       ),
-      verificationSection('This page was last reviewed on 6 October 2026. It describes the browser version only. It names competitors only to link to the pages where their details are checked against their own sites, and makes no claim about them here.'),
+      verificationSection('This page was last reviewed on 27 December 2026. The table of other apps uses details we read on each vendor’s own site or store listing on the date in its row, and the comparison page links to those sources. Prices change, so confirm before buying.'),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
@@ -999,12 +1033,12 @@ function getVsSmartBehaviorContent(): PageContent {
 function getAiDetectionAppsContent(): PageContent {
   return {
     title: 'AI Apps That Detect Nail Biting, Compared',
-    subtitle: 'Four apps compared in detail and five more in brief. All use on-device AI to catch nail biting in real time. Here’s the honest head-to-head, including where ours loses.',
-    intro: 'Real-time AI nail biting detection went from one app to a real category. This page compares four products in detail that watch for hand-to-mouth movement through a camera and interrupt the habit as it happens — Stop Biting ($2.99/month or $29/year), Hands Off (€2.99/month), Nailed (web app free for 30 minutes a day, then $2.99/month) and SmartBehavior (no price on its website; $4.99 on its US App Store listing). All four process video on-device. Five more webcam apps, including Awaira, BiteBye and NoFingo, are in a shorter table below. Our per-app pages go deeper on each match-up. Disclosure: Stop Biting is our product. Every claim about the three main competitors was re-verified against the vendors’ own websites and app store listings on 26 December 2026 (Nailed) and 27 December 2026 (Hands Off and SmartBehavior), and we’ve noted honestly where each alternative beats us.',
+    subtitle: 'Four apps compared in detail and six more in brief. All use on-device AI to catch nail biting in real time. Here’s the honest head-to-head, including where ours loses.',
+    intro: 'Real-time AI nail biting detection went from one app to a real category. This page compares four products in detail that watch for hand-to-mouth movement through a camera and interrupt the habit as it happens — Stop Biting ($2.99/month or $29/year), Hands Off (€2.99/month), Nailed (web app free for 30 minutes a day, then $2.99/month) and SmartBehavior (no price on its website; $4.99 on its US App Store listing). All four process video on-device. Six more webcam apps, including Awaira, BiteBye and the free Nonyxa Steady, are in a shorter table below. Our per-app pages go deeper on each match-up. Disclosure: Stop Biting is our product. Every claim about the three main competitors was re-verified against the vendors’ own websites and app store listings on 26 December 2026 (Nailed) and 27 December 2026 (Hands Off and SmartBehavior), and we’ve noted honestly where each alternative beats us.',
     sections: [
       {
         heading: 'Which apps detect nail biting in real time?',
-        body: 'We compare four in detail: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device. Five more are in the next table: Awaira, BiteBye, NoFingo, HabitCam and NailBiteMenu.\n\nThe details in this first table were re-verified against each vendor’s public website, and their app store listings where those exist: Nailed on 26 December 2026, Hands Off and SmartBehavior on 27 December 2026. Pricing and features change — confirm before buying.',
+        body: 'We compare four in detail: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device. Six more are in the next table: Awaira, BiteBye, Nonyxa Steady, NoFingo, HabitCam and NailBiteMenu.\n\nThe details in this first table were re-verified against each vendor’s public website, and their app store listings where those exist: Nailed on 26 December 2026, Hands Off and SmartBehavior on 27 December 2026. Pricing and features change — confirm before buying.',
         html: '<table><thead><tr><th></th><th>Stop Biting</th><th>Hands Off</th><th>Nailed</th><th>SmartBehavior</th></tr></thead><tbody>' +
           '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>Mac, Windows</td><td>Web app on Windows, Mac or Linux; separate Mac app for macOS 13+ on Apple M1 or later</td><td>iOS, Android, Windows; iPad app also runs on Apple Silicon Macs</td></tr>' +
           '<tr><td>Behaviors</td><td>Nail biting</td><td>Five BFRBs (nail biting, skin picking, brow/lash pulling, ear picking, nose picking listed)</td><td>Nail biting</td><td>Nail biting, skin picking, hair pulling, other BFRBs</td></tr>' +
@@ -1016,14 +1050,15 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'What other webcam apps detect nail biting?',
-        body: 'Five more came up in our later checks. We read each vendor’s own page on the date in the table and have not tested the apps. Several cost less over time than our subscription if you want a single payment.\n\nAwaira covers the most devices and also has a browser version. BiteBye is the lowest one-time price here that we found for both Mac and Windows. NoFingo has a Mac app, with Windows on a waitlist. HabitCam covers Windows and Linux. NailBiteMenu is an open-source Mac app.',
+        body: 'Six more came up in our later checks. We read each vendor’s own page on the date in the table and have not tested the apps. Several cost less over time than our subscription if you want a single payment.\n\nAwaira covers the most devices and also has a browser version. BiteBye is the lowest one-time price here that we found for both Mac and Windows. Nonyxa Steady is free, runs in the browser and needs no sign-in; it plays a sound and keeps no history. NoFingo has a Mac app, with Windows on a waitlist. HabitCam covers Windows and Linux. NailBiteMenu is an open-source Mac app.',
         html: '<table><thead><tr><th>App</th><th>Platforms</th><th>Behaviors</th><th>Price</th><th>Free trial</th><th>Checked</th></tr></thead><tbody>' +
           '<tr><td><a href="https://awaira.app/" target="_blank" rel="noopener noreferrer">Awaira</a></td><td>Mac, Windows, Linux, Android, iPhone and a browser version</td><td>Hair pulling, skin picking, nail biting and other BFRBs</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted prices; iPhone sold separately</td><td>7 days</td><td>26 December 2026</td></tr>' +
           '<tr><td><a href="https://bitebye.app/" target="_blank" rel="noopener noreferrer">BiteBye</a></td><td>Mac, Windows 10 and 11</td><td>Nail biting</td><td>$19 one-time, shown as a launch price</td><td>7 days, no card</td><td>26 December 2026</td></tr>' +
+          '<tr><td><a href="https://nonyxa.com/tools/steady/" target="_blank" rel="noopener noreferrer">Nonyxa Steady</a></td><td>Computer browser with a webcam; a separate iPhone app has its own version</td><td>Fingertips near the mouth</td><td>Free in the browser</td><td>Not needed</td><td>27 December 2026</td></tr>' +
           '<tr><td><a href="https://nofingo.com/" target="_blank" rel="noopener noreferrer">NoFingo</a></td><td>Mac; Windows waitlist</td><td>Nail biting</td><td>$30 one-time</td><td>3 days</td><td>26 December 2026</td></tr>' +
           '<tr><td><a href="/compare/stop-biting-vs-habitcam">HabitCam</a></td><td>Windows, Linux</td><td>Hair pulling, skin picking, nail biting</td><td>$19.99 one-time at launch, regularly $39.99</td><td>7 days</td><td>13 October 2026</td></tr>' +
           '<tr><td><a href="/compare/stop-biting-vs-nailbitemenu">NailBiteMenu</a></td><td>macOS 15.6 or later</td><td>Nail biting</td><td>No price found; open source</td><td>Not stated</td><td>13 October 2026</td></tr>' +
-          '</tbody></table><p>All five say the video is processed on your own device.</p>',
+          '</tbody></table><p>All six say the video is processed on your own device.</p>',
       },
       {
         heading: 'Why do AI detectors work when willpower and bitter polish don’t?',
@@ -1031,7 +1066,7 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'Which app is best for nail biting at a computer?',
-        body: `Stop Biting — our app, so read this row knowing that. It runs as a no-install PWA in a web browser, on Mac or Windows. Of the other apps on this page, Nailed and Awaira also have browser versions. Detection uses MediaPipe hand and face models in WebAssembly, fully on-device, with no camera data sent during detection. It tracks bite-free streaks and a timestamped incident history, and pairs the detector with over 100 science-backed guides on habit reversal.\n\nPricing is published: $2.99/month or $29/year (~$2.42/month), with a ${TRIAL_HYPHEN} free trial and no credit card.\n\nHonest limits: it detects nail biting only, and there’s no native phone app — on mobile it runs as a web app, not an installed detector.`,
+        body: `Stop Biting — our app, so read this row knowing that. It runs as a no-install PWA in a web browser, on Mac or Windows. Of the other apps on this page, Nailed, Awaira and Nonyxa Steady also run in a browser. Detection uses MediaPipe hand and face models in WebAssembly, fully on-device, with no camera data sent during detection. It tracks bite-free streaks and a timestamped incident history, and pairs the detector with over 100 science-backed guides on habit reversal.\n\nPricing is published: $2.99/month or $29/year (~$2.42/month), with a ${TRIAL_HYPHEN} free trial and no credit card.\n\nHonest limits: it detects nail biting only, and there’s no native phone app — on mobile it runs as a web app, not an installed detector.`,
       },
       {
         heading: 'Which app is best for multiple BFRBs on desktop?',
@@ -1039,7 +1074,7 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'Which app is best if you only want a simple alert?',
-        body: 'Nailed (nailedapp.io) is a minimal detector that comes as a web app and as a Mac menu bar app. It uses the same MediaPipe-via-WebAssembly approach as Stop Biting, on-device, and its site says neither app has analytics. When it detects biting, it flashes the screen red with an optional beep.\n\nThe web app needs no account and is free for 30 minutes a day; all-day use is $2.99/month, $24.99/year or $49.99 one-time. The Mac app is a separate $2.99 on the US Mac App Store and needs macOS 13 or later on an Apple M1 Mac or newer. We found no streaks or incident history described on its site. If you want a cheap alert and nothing around it, this is the one to try. See our full Stop Biting vs Nailed comparison.',
+        body: 'Nailed (nailedapp.io) is a minimal detector that comes as a web app and as a Mac menu bar app. It uses the same MediaPipe-via-WebAssembly approach as Stop Biting, on-device, and its site says neither app has analytics. When it detects biting, it flashes the screen red with an optional beep.\n\nThe web app needs no account and is free for 30 minutes a day; all-day use is $2.99/month, $24.99/year or $49.99 one-time. The Mac app is a separate $2.99 on the US Mac App Store and needs macOS 13 or later on an Apple M1 Mac or newer. We found no streaks or incident history described on its site. If you want a flash on the screen as well as a sound, this is the one to try.\n\nNonyxa Steady is simpler still: a free sound reminder in the browser, with no account and no daily limit named on its page (27 December 2026). It does not save your sessions. See our full Stop Biting vs Nailed comparison.',
       },
       {
         heading: 'Which app is best for phone-based detection?',
@@ -1047,18 +1082,18 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'How do I choose between these nail biting apps?',
-        body: 'Match the app to where your habit lives, not to feature counts.\n\nBite mainly at a computer, want tracking and a method around the alarm: Stop Biting — and the free trial needs no card, so testing it costs nothing.\n\nMultiple BFRBs (skin picking, brow pulling, ear picking) at a desktop: Hands Off or Awaira.\n\nOne payment instead of a subscription, on Mac or Windows: BiteBye or Awaira.\n\nJust an alert, for as little as possible: Nailed, free for 30 minutes a day in its web app.\n\nBite mainly away from the computer, want it on your phone: SmartBehavior or Awaira.\n\nWhichever you pick, the mechanism is the same evidence-aligned idea: automate the awareness that habit reversal training requires and the habit itself suppresses.',
+        body: 'Match the app to where your habit lives, not to feature counts.\n\nBite mainly at a computer, want tracking and a method around the alarm: Stop Biting — and the free trial needs no card, so testing it costs nothing.\n\nMultiple BFRBs (skin picking, brow pulling, ear picking) at a desktop: Hands Off or Awaira.\n\nOne payment instead of a subscription, on Mac or Windows: BiteBye or Awaira.\n\nJust an alert, for as little as possible: Nonyxa Steady, free in the browser, or Nailed, free for 30 minutes a day in its web app.\n\nBite mainly away from the computer, want it on your phone: SmartBehavior or Awaira.\n\nWhichever you pick, the mechanism is the same evidence-aligned idea: automate the awareness that habit reversal training requires and the habit itself suppresses.',
       },
       faqSection(
         'These answers rest on our checks of the vendors’ own websites and app store listings on 26 and 27 December 2026; answers that depend on another check name its date.',
         [
-          ['Are there any free nail biting detection apps?', `Nailed’s web app is free for 30 minutes a day (checked on 26 December 2026). NailBiteMenu is an open-source Mac app with no price on its pages (checked on 13 October 2026). Stop Biting has a ${TRIAL_HYPHEN} free trial that needs no credit card.`],
+          ['Are there any free nail biting detection apps?', `Yes. Nonyxa Steady is a free sound reminder in the browser, with no sign-in and no saved history (checked on 27 December 2026). Nailed’s web app is free for 30 minutes a day (checked on 26 December 2026). NailBiteMenu is an open-source Mac app with no price on its pages (checked on 13 October 2026). Stop Biting has a ${TRIAL_HYPHEN} free trial that needs no credit card.`],
           ['Do these apps upload your camera feed?', 'No. The four main apps process video on-device: Stop Biting and Nailed run MediaPipe models in WebAssembly, Hands Off states all processing is local, and SmartBehavior states it works 100% offline.'],
           ['Which of them detect more than nail biting?', 'Hands Off lists five BFRBs — nail biting, skin picking, brow or lash pulling, ear picking and nose picking — and SmartBehavior covers nail biting, skin picking, hair pulling and other BFRBs. Awaira covers hair pulling, skin picking and nail biting (checked 26 December 2026). Stop Biting and Nailed detect nail biting.'],
           ['Is there a nail biting detection app for iPhone or Android?', 'SmartBehavior has native iOS and Android apps, and so does Awaira (checked 26 December 2026). Stop Biting runs on a phone as a web app rather than an installed detector.'],
         ],
       ),
-      verificationSection('Every competitor claim in the first table was re-verified on 10 September 2026 against handsoffapp.com, nailedapp.io, smart-behavior.com and the App Store listings those sites link to, and Hands Off and SmartBehavior were read again on 27 December 2026 with nothing changed. Three of the corrections the September pass produced went against us, and they are worth naming: Hands Off ships a statistics tracker and lists a fifth behaviour, ear picking, that we had left out; Nailed’s App Store listing describes nail-biting tracking, which this page previously denied it; and SmartBehavior’s iPad app runs on Apple Silicon Macs, which we had presented as a gap. Nailed was checked again on 26 December 2026 and had changed: it was free and Mac-only in November, and now has a paid web app with 30 free minutes a day and a $2.99 Mac app. SmartBehavior’s US App Store price was checked again on 17 November 2026 and had moved from $0.99 to $4.99. On 26 December 2026 we added the second table and corrected lines that had gone out of date: we are no longer the only one with a browser version, and SmartBehavior is no longer the only one with phone apps. We re-check quarterly rather than writing a comparison once and leaving it to rot, and we date it here so you can judge how current it is. Prices and features change — confirm on the vendor’s own site before buying.', ['https://handsoffapp.com', 'https://nailedapp.io', 'https://smart-behavior.com', 'https://awaira.app', 'https://bitebye.app', 'https://nofingo.com']),
+      verificationSection('Every competitor claim in the first table was re-verified on 10 September 2026 against handsoffapp.com, nailedapp.io, smart-behavior.com and the App Store listings those sites link to, and Hands Off and SmartBehavior were read again on 27 December 2026 with nothing changed. Three of the corrections the September pass produced went against us, and they are worth naming: Hands Off ships a statistics tracker and lists a fifth behaviour, ear picking, that we had left out; Nailed’s App Store listing describes nail-biting tracking, which this page previously denied it; and SmartBehavior’s iPad app runs on Apple Silicon Macs, which we had presented as a gap. Nailed was checked again on 26 December 2026 and had changed: it was free and Mac-only in November, and now has a paid web app with 30 free minutes a day and a $2.99 Mac app. SmartBehavior’s US App Store price was checked again on 17 November 2026 and had moved from $0.99 to $4.99. On 26 December 2026 we added the second table and corrected lines that had gone out of date: we are no longer the only one with a browser version, and SmartBehavior is no longer the only one with phone apps. On 27 December 2026 we added Nonyxa Steady, which is free and which we had missed. We re-check quarterly rather than writing a comparison once and leaving it to rot, and we date it here so you can judge how current it is. Prices and features change — confirm on the vendor’s own site before buying.', ['https://handsoffapp.com', 'https://nailedapp.io', 'https://smart-behavior.com', 'https://awaira.app', 'https://bitebye.app', 'https://nofingo.com', 'https://nonyxa.com/tools/steady/']),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [

@@ -833,7 +833,7 @@ const ADDITIONAL_POSTS: BlogPost[] = [
     tag: 'Treatment',
     readingMinutes: 6,
     datePublished: '2026-04-07',
-    dateModified: '2026-11-10',
+    dateModified: '2026-12-27',
     ogImage: '/og/bitter-nail-polish-review.png',
     sections: [
       {
@@ -863,7 +863,7 @@ const ADDITIONAL_POSTS: BlogPost[] = [
       {
         heading: `Where to go next`,
         body: ``,
-        html: `<p>Bitter polish is a mild aversion. For the other common version of that idea, see <a href="/blog/rubber-band-snap-nail-biting">does snapping a rubber band stop nail biting</a>.</p>`,
+        html: `<p>Two buying questions come up often: <a href="/blog/raylex-pen-nail-biting">what the Raylex pen is and what its maker claims</a>, and <a href="/blog/free-vs-paid-ways-to-stop-nail-biting">what paying adds over the free ways to stop</a>.</p><p>Bitter polish is a mild aversion. For the other common version of that idea, see <a href="/blog/rubber-band-snap-nail-biting">does snapping a rubber band stop nail biting</a>.</p>`,
       },
       {
         heading: `Related reading`,
@@ -1022,7 +1022,7 @@ BLOG_POSTS.push({
   tag: 'Comparison',
   readingMinutes: 12,
   datePublished: '2026-04-19',
-  dateModified: '2026-12-26',
+  dateModified: '2026-12-27',
   ogImage: '/og/best-apps-to-stop-nail-biting.png',
   sections: [
     {
@@ -1105,6 +1105,7 @@ BLOG_POSTS.push({
     <tr><td><strong>HabitCam</strong> (webcam app)</td><td>Local webcam detection, per its site</td><td>Windows and Linux computer with webcam</td><td>$19.99 launch lifetime price, regularly $39.99; 7-day trial (13 Oct 2026)</td></tr>
     <tr><td><strong>Awaira</strong> (camera app)</td><td>Camera alert when a hand moves toward the face or head, per its site</td><td>Mac, Windows, Linux, Android, iPhone and a browser version</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted; 7-day trial (26 Dec 2026)</td></tr>
     <tr><td><strong>BiteBye</strong> (webcam app)</td><td>Local webcam detection with a sound, flash or card, per its site</td><td>Mac or Windows computer with webcam</td><td>$19 one-time, shown as a launch price; 7-day trial (26 Dec 2026)</td></tr>
+    <tr><td><strong>Nonyxa Steady</strong> (webcam reminder)</td><td>Local webcam detection of fingertips near the mouth, with a sound, per its page</td><td>Computer browser with webcam</td><td>Free, no sign-in, no saved history (27 Dec 2026)</td></tr>
     <tr><td><strong>NoFingo</strong> (webcam app)</td><td>On-device webcam detection, per its site</td><td>Mac with webcam; Windows waitlist</td><td>$30 one-time; 3-day trial (26 Dec 2026)</td></tr>
     <tr><td><strong>NailBiteMenu</strong> (Mac menu bar app)</td><td>On-device camera detection, per its README</td><td>Mac with camera</td><td>No price found; described as open source (13 Oct 2026)</td></tr>
   </tbody>
@@ -1113,12 +1114,12 @@ BLOG_POSTS.push({
     {
       heading: 'How to choose a tool for your routine',
       body: `If you want an alert during desk work, test a camera app in your actual lighting and posture. Check for alerts during ordinary activities as well as missed hand-to-mouth movements. If you mainly bite away from a computer, a desktop webcam app will not cover that time.\n\nIf your goal is to see nail growth, a photo tracker may be the closer fit. If you want to record triggers or practise a response, a manual tracker may be enough for that job. A wearable, bitter polish or a physical barrier involves different costs and practical limits.\n\nChoose based on the job and context, then review whether the tool is useful to you. We have not established the fastest or most effective combination of these products, or that combining them improves outcomes.`,
-      html: `<p>An app is one component, not the method. For the method it plugs into, start with <a href="/blog/how-to-stop-nail-biting">how to stop nail biting</a>, then read the <a href="/blog/habit-reversal-training-guide">habit reversal training guide</a> for the full protocol walkthrough. To compare Stop Biting directly against bitter polish, see the <a href="/compare/bitter-polish-alternative">bitter polish alternative comparison</a>.</p><p>See also: <a href="/compare/habit-tracking-apps">habit tracking apps compared</a>, and <a href="/compare/ai-detection-apps">AI detection apps compared</a> if you want the camera-based options side by side.</p>`,
+      html: `<p>If you pick a webcam app, good placement decides how well it works: see <a href="/blog/nail-biting-camera-setup">camera setup for nail biting detection</a>. Closer looks at two phone options: <a href="/compare/stop-biting-vs-smartbehavior">Stop Biting vs SmartBehavior</a> and <a href="/compare/stop-biting-vs-nailkeeper">Stop Biting vs NailKeeper</a>.</p><p>An app is one component, not the method. For the method it plugs into, start with <a href="/blog/how-to-stop-nail-biting">how to stop nail biting</a>, then read the <a href="/blog/habit-reversal-training-guide">habit reversal training guide</a> for the full protocol walkthrough. To compare Stop Biting directly against bitter polish, see the <a href="/compare/bitter-polish-alternative">bitter polish alternative comparison</a>.</p><p>See also: <a href="/compare/habit-tracking-apps">habit tracking apps compared</a>, and <a href="/compare/ai-detection-apps">AI detection apps compared</a> if you want the camera-based options side by side.</p>`,
     },
     {
       heading: 'Frequently asked questions',
       body: `Answers to the questions people ask most about these tools.`,
-      html: `<h3>Are there any free apps to stop nail biting?</h3><p>Nailed's web app is free for 30 minutes a day (its site, 26 December 2026); all-day use is paid. NailKeeper's earlier listing showed a free download with in-app purchases. Stop Biting offers a free ${TRIAL_HYPHEN} trial, then costs $2.99/month or $29/year; the trial is not a permanent free plan.</p><h3>Do nail biting apps actually work?</h3><p>An app's features do not establish its clinical effectiveness. A camera alert can prompt awareness, and a tracker can record what you enter, but the HRT trial cited here tested a treatment package rather than these apps. We have not run a trial of Stop Biting or established that it outperforms the alternatives.</p><h3>What is the fastest combination to reduce biting?</h3><p>We do not have comparative evidence identifying a fastest combination. Start with where biting happens and what support you need. If biting causes injury or significant distress, ask a clinician about an appropriate treatment plan.</p><p><strong>HRT evidence:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/12590622/" target="_blank" rel="noopener noreferrer">Twohig MP, Woods DW, Marcks BA, Teng EJ. Evaluating the efficacy of habit reversal: comparison with a placebo control. J Clin Psychiatry. 2003;64(1):40–48.</a> Thirty adults were randomized to HRT or a conversation placebo; this was not a trial of any app named here.</p>`,
+      html: `<h3>Are there any free apps to stop nail biting?</h3><p>Nonyxa Steady is a free webcam reminder that runs in a computer browser, with no sign-in and no saved history (its page, 27 December 2026). Nailed's web app is free for 30 minutes a day (its site, 26 December 2026); all-day use is paid. NailKeeper's earlier listing showed a free download with in-app purchases. Stop Biting offers a free ${TRIAL_HYPHEN} trial, then costs $2.99/month or $29/year; the trial is not a permanent free plan.</p><h3>Do nail biting apps actually work?</h3><p>An app's features do not establish its clinical effectiveness. A camera alert can prompt awareness, and a tracker can record what you enter, but the HRT trial cited here tested a treatment package rather than these apps. We have not run a trial of Stop Biting or established that it outperforms the alternatives.</p><h3>What is the fastest combination to reduce biting?</h3><p>We do not have comparative evidence identifying a fastest combination. Start with where biting happens and what support you need. If biting causes injury or significant distress, ask a clinician about an appropriate treatment plan.</p><p><strong>HRT evidence:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/12590622/" target="_blank" rel="noopener noreferrer">Twohig MP, Woods DW, Marcks BA, Teng EJ. Evaluating the efficacy of habit reversal: comparison with a placebo control. J Clin Psychiatry. 2003;64(1):40–48.</a> Thirty adults were randomized to HRT or a conversation placebo; this was not a trial of any app named here.</p>`,
     },
     {
       heading: `Where to go next`,
@@ -1180,39 +1181,56 @@ BLOG_POSTS.push({
 
 BLOG_POSTS.push({
   slug: 'nail-biting-adhd',
-  title: 'Nail Biting and ADHD: Why the Habit Is Harder to Stop, and What Actually Helps',
+  title: 'Nail Biting and ADHD: What the Research Says, and What Helps',
   seoTitle: 'Nail Biting and ADHD: What Actually Helps',
-  description: 'In a psychiatrically referred sample of nail-biting children, 74.6% also had ADHD, the most common co-occurring diagnosis. Why the habit resists and what helps.',
+  description: 'Nail biting and ADHD often appear together: 74.6% of nail biters in one clinic study had it. What that does and does not prove, and what helps.',
   tag: 'Psychology',
-  readingMinutes: 6,
+  readingMinutes: 4,
   datePublished: '2026-04-21',
-  dateModified: '2026-09-16',
+  dateModified: '2026-12-27',
   ogImage: '/og/nail-biting-adhd.png',
+  // Rewritten 2026-12-27. The dopamine, hyperfocus, "rebound window" and 8 to 12 week claims had no source. Do not restore
+  // them without one.
   sections: [
     {
-      heading: 'Why is nail biting so common with ADHD?',
-      body: `Research consistently finds that nail biting and ADHD travel together. The clearest data comes from a psychiatrically referred sample of children who bite their nails: ADHD was the single most common co-occurring diagnosis, present in 74.6% of the nail-biting children studied (Ghanizadeh, 2008). Comparable adult prevalence studies are thinner, but clinicians working with ADHD consistently report elevated rates of nail biting and other body-focused repetitive behaviors (BFRBs) in this group.\n\nThe connection isn't coincidental. ADHD affects the exact neural systems that determine whether an automatic habit can be noticed, interrupted, and redirected — which is precisely what stopping nail biting requires. Nail biting sits at the intersection of several ADHD-specific challenges in a way that makes it one of the most persistently resistant habits for this group.`,
+      heading: 'Is nail biting linked to ADHD?',
+      body: `Yes, the two often appear together, but nobody has shown that ADHD causes nail biting. The figure quoted most comes from a 2008 study of 63 children who bit their nails and had been referred to a psychiatric clinic: 74.6% of them had ADHD, the most common diagnosis in the group (Ghanizadeh, 2008).\n\nRead that number with care. The study had no comparison group of children who did not bite their nails, the sample was small, and children at a psychiatric clinic are not typical of all children. It does not mean that 3 in 4 nail biters have ADHD. We looked for a similar study in adults and did not find one.`,
     },
     {
-      heading: 'Three reasons ADHD makes the habit harder to stop',
-      body: `The core challenge with nail biting is awareness: most episodes happen below conscious attention. For neurotypical people, awareness training closes this gap reasonably well. For people with ADHD, three additional factors compound the problem.\n\nFirst, executive function deficits. Stopping any automatic behavior requires noticing it, deciding to do something different, and maintaining that decision. Executive function — working memory, inhibitory control, and cognitive flexibility — handles this process. ADHD impairs all three. The awareness that "I'm biting right now" may arrive, but the inhibitory control step (actually stopping) requires sustained effort that competes with whatever else the brain is doing.\n\nSecond, dopamine seeking. ADHD involves dysregulation of the dopamine system, which means the brain is chronically seeking more stimulation than its baseline provides. Nail biting, like other repetitive sensory behaviors, delivers a small, reliable dopamine bump. The nail-to-mouth action provides oral proprioceptive feedback plus the minor tension release that keeps the loop running. For an understimulated ADHD brain, this is genuinely useful — which is why the habit is so difficult to give up without a replacement that serves the same function.\n\nThird, the focus state problem. Nail biting is most common during deep concentration, which is also when ADHD brains are most absorbed and self-monitoring is lowest. The habit is paradoxically running most actively during the mental states where ADHD produces its best work — hyperfocus — when the last thing the brain wants is an interruption.`,
+      heading: 'What does the newest research say?',
+      body: `A 2026 study compared 100 children with ADHD who bit their nails with 150 children with ADHD who did not, all aged 8 to 12. The nail biters had higher anxiety and depression scores, and more of them had an anxiety disorder. Their hyperactivity scores were not different. Parents actually reported more attention problems in the group that did not bite.\n\nSo within ADHD, nail biting tracked with worry more than with restlessness. The authors warn against reading this as cause and effect. The children who bit their nails also had higher rates of thumb sucking, lip or cheek biting and teeth grinding.`,
+      html: `<p>If worry is a big part of it for you, start with <a href="/blog/stress-and-nail-biting">nail biting, stress and anxiety</a>.</p>`,
     },
     {
-      heading: 'Is nail biting in ADHD considered stimming?',
-      body: `Stimming — self-stimulatory behavior — is typically associated with autism, but it's well-documented in ADHD too. The mechanism is the same: repetitive sensory input that regulates arousal level, either by increasing it (when understimulated) or dampening it (when overloaded).\n\nNail biting fits the stimming profile in ADHD: it provides consistent proprioceptive and oral motor input, it occurs without conscious intention, it increases during states of mental arousal or stress, and it often accompanies hyperfocus. Many people with ADHD describe it as helping them concentrate — which is functionally accurate. The sensory input is genuinely helping regulate their arousal to the task at hand.\n\nThis is important for treatment because it means the habit isn't just bad behavior — it's filling a neurological function. Simply removing it without providing an adequate replacement creates a stimulation deficit that drives the behavior back. The replacement needs to provide comparable sensory input.`,
+      heading: 'Why can the habit be hard to stop with ADHD?',
+      body: `Most nail biting methods begin with noticing. You have to catch your hand on the way up, stop, and do something else, many times a day. A 2022 dermatology review says that for some people the biting is automatic and happens without notice, during activities such as reading or waiting.\n\nADHD involves trouble with sustained attention, so a method that depends on watching yourself all day asks for exactly what is hard. That is our reasoning from the two facts above. We did not find a study that tested it.`,
     },
     {
-      heading: 'What actually works for ADHD nail biters',
-      body: `Habit Reversal Training (HRT) remains the evidence-based first line for nail biting regardless of ADHD status, but it requires specific adaptations for ADHD brains.\n\nThe biggest adaptation is external cuing. Standard HRT relies heavily on self-monitoring: noticing when the habit fires and manually applying a competing response. For people with ADHD, this self-monitoring is exactly the thing that's hardest to maintain. External alerts — something that catches the habit moment from outside — compensate for the executive function gap. A real-time detection system that fires an alert at the exact moment hand-to-mouth behavior is detected does this mechanistically, independent of the person's attention state.\n\nThe competing response also needs to be chosen more carefully. Because nail biting serves a sensory function for ADHD brains, the replacement needs to provide comparable input. Oral motor alternatives (chewing gum, mints, textured lip balm), tactile fidgets (mesh fidget rings, textured balls), or proprioceptive input (pressing palms flat, fist clenching) work better than purely neutral alternatives like sitting on hands, because they partially satisfy the sensory need that drove the biting.\n\nMedication context matters too. Many people with ADHD report that their nail biting is worse when stimulant medication has worn off — the "rebound" window where dopamine levels drop back below baseline. This is a high-risk period that warrants extra awareness and competing response preparation.`,
+      heading: 'Is nail biting a form of stimming in ADHD?',
+      body: `It can feel like one. Stimming means repeating a movement or sensation because it calms you or keeps you alert, and some people with ADHD describe nail biting that way. We found no study that settles whether it does the same job.\n\nThere is evidence that moving can help. In a UC Davis study of 70 adults with ADHD, people did better on thinking tasks when they fidgeted, and the effect grew the longer a task lasted. That study looked at fidgeting in general, not at nail biting. It is still a good reason to swap biting for another movement instead of trying to sit still.`,
+      html: `<p>More on this: <a href="/blog/nail-biting-stimming">is nail biting stimming?</a></p>`,
     },
     {
-      heading: "Does ADHD medication help nail biting?",
-      body: `Stimulant medication doesn't directly target nail biting, but it can help indirectly by improving the executive function that makes self-monitoring and inhibitory control possible. Some adults with ADHD report meaningful reduction in nail biting frequency when optimally medicated, particularly for the episodes that occur during low-arousal states.\n\nThe benefit is inconsistent and shouldn't be relied upon as the primary intervention. There are also people who find their biting increases on stimulants — the increased mental activation can intensify sensory seeking behavior in some individuals. Observing your own pattern (does biting increase or decrease when medicated, and at which point in the dose cycle?) is more useful than expecting a particular outcome.\n\nFor ADHD nail biters who aren't on medication, the core principle remains: solve the awareness gap first. Without catching the habit in the moment, nothing else works reliably. External detection fills this gap in a way that manual self-monitoring generally can't sustain.`,
+      heading: 'What helps with nail biting if you have ADHD?',
+      body: `Habit reversal training is the best tested approach for nail biting in general. In a trial of 30 adults it led to 22% longer nails, against 3% in the comparison group. We found no trial of it for nail biting in people with ADHD, so these are sensible adjustments and not proven ones.`,
+      list: [
+        'Let something else do the noticing. A webcam alarm, a wrist sensor or a person nearby can tell you when your hand goes up.',
+        'Keep one thing to hold where you bite most, such as a fidget, a pen or a stress ball. Pick it up when you are alerted and hold it for about a minute.',
+        'Remove the trigger you can see. File rough edges and trim hangnails, so there is less to pick at.',
+        'Start with one place, such as your desk, before you try to cover the whole day.',
+        'Expect to drop it and start again. A missed day does not undo the days before it.',
+      ],
+      html: `<p>The full method is in the <a href="/blog/habit-reversal-training-guide">habit reversal training guide</a>. If you bite mostly at a computer, <a href="/solutions/for-adhd">our webcam alarm setup for ADHD</a> covers that part, and says when it is the wrong tool. You can <a href="/#live-demo">try it for 60 seconds</a> without an account.</p>`,
     },
     {
-      heading: 'Practical starting point for ADHD nail biters',
-      body: `If you have ADHD and have found standard nail biting advice unhelpful, here's a realistic starting approach. First, acknowledge that willpower isn't the problem — the issue is an awareness and inhibitory control gap that's neurological, not motivational. Second, choose a competing response that provides real sensory input: chewing gum and fidget rings have the best fit for most ADHD profiles. Third, prioritize external cuing over self-monitoring: an AI detection tool or even a wristband worn as a physical reminder is more reliable than trying to catch yourself consciously.\n\nExpect the timeline to be longer than the 4–8 weeks often cited in HRT literature — executive function differences make consistency harder, so give it 8–12 weeks before judging. Lapses don't mean failure; they mean the competing response isn't yet automatic enough. Each interrupted episode is neurological progress even when it doesn't feel like it.`,
-      html: `<p>If you have ADHD and want the practical version of all this, we keep an <a href="/solutions/for-adhd">ADHD-specific guide to quitting nail biting</a> that covers the same ground as a plan rather than an explanation.</p><p><strong>Sources:</strong></p><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2435519/" target="_blank" rel="noopener noreferrer">Ghanizadeh A. Association of nail biting and psychiatric disorders in children and their parents in a psychiatrically referred sample of children. Child Adolesc Psychiatry Ment Health. 2008.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/21549664/" target="_blank" rel="noopener noreferrer">Bate KS, et al. The efficacy of habit reversal therapy for tics, habit disorders, and stuttering: a meta-analytic review. Clin Psychol Rev. 2011.</a></li><li><a href="https://www.bfrb.org/" target="_blank" rel="noopener noreferrer">The TLC Foundation for Body-Focused Repetitive Behaviors (bfrb.org)</a></li></ul><p><em>This article is general information, not medical advice. Questions about ADHD or its medication belong with your prescribing clinician.</em></p>`,
+      heading: 'Does ADHD medication stop nail biting?',
+      body: `We found no trial that tested ADHD medication for nail biting, so nobody can promise that it will help or make it worse. If your biting changed after you started, stopped or adjusted a medicine, write down when it happens for a week and take that to whoever prescribes it. Do not change a dose because of nail biting on your own.`,
+      html: `<p>A <a href="/tools/nail-biting-tracker-printable">free printable log</a> makes that week easier. For other medicines, see <a href="/blog/nail-biting-medication">medication and nail biting</a>.</p>`,
+    },
+    {
+      heading: 'When should you ask for help?',
+      body: `Talk to a doctor or therapist if biting causes bleeding, infection, pain or distress, or if anxiety or low mood is part of it. In the 2026 study those were what set the nail biters apart, and they can be treated in their own right. If you suspect ADHD, nail biting alone is not a sign of it, but trouble with attention that affects daily life is worth an assessment.`,
+      html: `<p><strong>Sources:</strong></p><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2435519/" target="_blank" rel="noopener noreferrer">Ghanizadeh A. Association of nail biting and psychiatric disorders in children and their parents in a psychiatrically referred sample of children. Child Adolesc Psychiatry Ment Health. 2008.</a></li><li><a href="https://www.researchsquare.com/article/rs-10132371" target="_blank" rel="noopener noreferrer">Devecioğlu and Öksüzoğlu. Nail Biting in Children With ADHD: Exploring Its Clinical Correlates, Psychiatric Comorbidities and Association With Other Body-focused Repetitive Behaviors. 2026.</a> We read the preprint; its page says the final version is in BMC Psychology.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022.</a></li><li><a href="https://health.ucdavis.edu/mind-institute/news/headlines/does-fidgeting-help-people-with-adhd-focus-/2024/10" target="_blank" rel="noopener noreferrer">UC Davis Health. Does fidgeting help people with ADHD focus? October 2024.</a></li></ul><p><em>This article is general information, not medical advice. Questions about ADHD or its medication belong with your prescribing clinician.</em></p>`,
     },
   ],
 });
@@ -1561,7 +1579,7 @@ BLOG_POSTS.push({
   tag: 'Health',
   readingMinutes: 4,
   datePublished: '2026-04-21',
-  dateModified: '2026-10-23',
+  dateModified: '2026-12-27',
   ogImage: '/og/grow-nails-after-nail-biting.png',
   sections: [
     {
@@ -1598,7 +1616,7 @@ BLOG_POSTS.push({
     {
       heading: `Related reading`,
       body: ``,
-      html: `<ul><li><a href="/tools/nail-growth-timeline-calculator">Nail growth timeline calculator</a></li><li><a href="/blog/nail-biting-nail-ridges-grooves">Ridges and grooves in bitten nails: habit-tic, Beau's lines or something else?</a></li><li><a href="/blog/nail-biting-short-nails-trimming">Does keeping your nails short or filed stop nail biting?</a></li><li><a href="/blog/biotin-bitten-nails">Does biotin help bitten nails, and affect blood tests?</a></li></ul>`,
+      html: `<p>For the wait itself, see <a href="/blog/how-long-do-nails-take-to-grow-back">how long a nail takes to grow back</a>. If one is sore today, see <a href="/blog/bitten-nail-too-short-hurts">what to do when you bit a nail too short and it hurts</a>.</p><ul><li><a href="/tools/nail-growth-timeline-calculator">Nail growth timeline calculator</a></li><li><a href="/blog/nail-biting-nail-ridges-grooves">Ridges and grooves in bitten nails: habit-tic, Beau's lines or something else?</a></li><li><a href="/blog/nail-biting-short-nails-trimming">Does keeping your nails short or filed stop nail biting?</a></li><li><a href="/blog/biotin-bitten-nails">Does biotin help bitten nails, and affect blood tests?</a></li></ul>`,
     },
     MEDICAL_DISCLAIMER_SECTION,
   ],
@@ -2459,7 +2477,7 @@ BLOG_POSTS.push({
   tag: 'Treatment',
   readingMinutes: 10,
   datePublished: '2026-07-16',
-  dateModified: '2026-11-10',
+  dateModified: '2026-12-27',
   ogImage: '/og/how-to-stop-nail-biting.png',
   sections: [
     {
@@ -2499,7 +2517,7 @@ BLOG_POSTS.push({
         `Supplements (N-acetylcysteine) — one 2013 double-blind trial in 42 children and adolescents found 800mg/day increased nail length at one month, but the advantage was no longer significant at two.`,
         `Professional therapy (habit reversal or CBT delivered by a clinician): the format used in the habit reversal trials. Internet-based self-help tools also have trial support, though therapist-guided treatment may offer more personalised care (Murase and colleagues, 2025).`,
       ],
-      html: `<p>Each category has its own guide here, so this page does not re-argue them: <a href="/blog/best-nail-biting-remedies">every remedy ranked by evidence</a>, <a href="/blog/best-apps-to-stop-nail-biting">the apps compared side by side</a>, <a href="/blog/bitter-nail-polish-review">what bitter polish does and does not do</a>, and <a href="/blog/nac-nail-biting">the NAC trial data in full</a>. Therapy has its own guides: <a href="/blog/nail-biting-cognitive-behavioral-therapy">CBT for nail biting</a>, <a href="/blog/acceptance-commitment-therapy-nail-biting">acceptance and commitment therapy</a>, <a href="/blog/online-therapy-nail-biting">online therapy</a>, <a href="/blog/nail-biting-finding-a-therapist">how to find a therapist who treats nail biting</a> and <a href="/blog/nail-biting-app-vs-therapy">nail biting app vs therapy</a>.</p>`,
+      html: `<p>Not sure whether to spend anything? See <a href="/blog/free-vs-paid-ways-to-stop-nail-biting">free and paid ways to stop, side by side</a>. If you would rather have a person remind you, see <a href="/blog/nail-biting-accountability-partner">how to use an accountability partner</a>.</p><p>Each category has its own guide here, so this page does not re-argue them: <a href="/blog/best-nail-biting-remedies">every remedy ranked by evidence</a>, <a href="/blog/best-apps-to-stop-nail-biting">the apps compared side by side</a>, <a href="/blog/bitter-nail-polish-review">what bitter polish does and does not do</a>, and <a href="/blog/nac-nail-biting">the NAC trial data in full</a>. Therapy has its own guides: <a href="/blog/nail-biting-cognitive-behavioral-therapy">CBT for nail biting</a>, <a href="/blog/acceptance-commitment-therapy-nail-biting">acceptance and commitment therapy</a>, <a href="/blog/online-therapy-nail-biting">online therapy</a>, <a href="/blog/nail-biting-finding-a-therapist">how to find a therapist who treats nail biting</a> and <a href="/blog/nail-biting-app-vs-therapy">nail biting app vs therapy</a>.</p>`,
     },
     {
       heading: `A realistic timeline`,
@@ -2852,7 +2870,7 @@ BLOG_POSTS.push({
   tag: 'Clinical',
   readingMinutes: 7,
   datePublished: '2026-07-16',
-  dateModified: '2026-10-30',
+  dateModified: '2026-12-27',
   ogImage: '/og/bfrb-guide.png',
   sections: [
     {
@@ -2904,7 +2922,7 @@ BLOG_POSTS.push({
     {
       heading: `Related reading`,
       body: ``,
-      html: `<ul><li><a href="/blog/nail-biting-vs-skin-picking">Nail biting vs skin picking</a></li><li><a href="/blog/nail-biting-vs-hair-pulling">Nail biting vs hair pulling</a></li><li><a href="/blog/nail-biting-dermatophagia">Dermatophagia: when you bite the skin, not the nail</a></li><li><a href="/blog/nail-biting-cognitive-behavioral-therapy">CBT for nail biting</a></li><li><a href="/blog/nail-biting-finding-a-therapist">How to find a therapist who treats nail biting</a></li><li><a href="/blog/nail-biting-vs-tics-tourette">Is nail biting a tic? Nail biting vs tics and Tourette syndrome</a></li><li><a href="/blog/nail-biting-mental-disorder">Is nail biting a mental disorder? What the classification says</a></li><li><a href="/blog/nail-biting-premonitory-urge">The urge before the bite: what is a premonitory urge?</a></li><li><a href="/blog/nail-biting-statistics">Nail biting statistics: how common is it, really?</a></li><li><a href="/blog/nail-biting-substitute-habits">If I Stop Biting My Nails, Will I Start Picking My Skin Instead?</a></li><li><a href="/blog/nail-biting-lack-of-sleep">Does Lack of Sleep Make Nail Biting Worse? What Research Shows</a></li><li><a href="/blog/nail-biting-exercise">Does Exercise Help Nail Biting? What Research Shows</a></li><li><a href="/blog/nail-biting-dating-relationships">Does Nail Biting Affect Dating and Romantic Relationships</a></li><li><a href="/blog/nail-biting-self-esteem">Does Nail Biting Affect Self-Esteem? What Studies Show</a></li></ul>`,
+      html: `<p>Picking at nails instead of biting them has its own name: <a href="/blog/onychotillomania">onychotillomania, the medical term for nail picking</a>.</p><ul><li><a href="/blog/nail-biting-vs-skin-picking">Nail biting vs skin picking</a></li><li><a href="/blog/nail-biting-vs-hair-pulling">Nail biting vs hair pulling</a></li><li><a href="/blog/nail-biting-dermatophagia">Dermatophagia: when you bite the skin, not the nail</a></li><li><a href="/blog/nail-biting-cognitive-behavioral-therapy">CBT for nail biting</a></li><li><a href="/blog/nail-biting-finding-a-therapist">How to find a therapist who treats nail biting</a></li><li><a href="/blog/nail-biting-vs-tics-tourette">Is nail biting a tic? Nail biting vs tics and Tourette syndrome</a></li><li><a href="/blog/nail-biting-mental-disorder">Is nail biting a mental disorder? What the classification says</a></li><li><a href="/blog/nail-biting-premonitory-urge">The urge before the bite: what is a premonitory urge?</a></li><li><a href="/blog/nail-biting-statistics">Nail biting statistics: how common is it, really?</a></li><li><a href="/blog/nail-biting-substitute-habits">If I Stop Biting My Nails, Will I Start Picking My Skin Instead?</a></li><li><a href="/blog/nail-biting-lack-of-sleep">Does Lack of Sleep Make Nail Biting Worse? What Research Shows</a></li><li><a href="/blog/nail-biting-exercise">Does Exercise Help Nail Biting? What Research Shows</a></li><li><a href="/blog/nail-biting-dating-relationships">Does Nail Biting Affect Dating and Romantic Relationships</a></li><li><a href="/blog/nail-biting-self-esteem">Does Nail Biting Affect Self-Esteem? What Studies Show</a></li></ul>`,
     },
     MEDICAL_DISCLAIMER_SECTION,
   ],
@@ -3654,7 +3672,7 @@ BLOG_POSTS.push({
   tag: 'Products',
   readingMinutes: 2,
   datePublished: '2026-07-16',
-  dateModified: '2026-09-11',
+  dateModified: '2026-12-27',
   ogImage: '/og/nail-biting-cost.png',
   sections: [
     {
@@ -3680,7 +3698,7 @@ BLOG_POSTS.push({
     {
       heading: `Work out your own number`,
       body: ``,
-      html: `<p>The figures above are general. To see what your own repairs and products add up to over a year, use the <a href="/tools/nail-biting-cost-calculator">nail biting cost calculator</a>: it uses only the numbers you enter.</p>`,
+      html: `<p>To spend less on stopping than the habit costs you, start with <a href="/blog/free-vs-paid-ways-to-stop-nail-biting">the free ways to stop</a>.</p><p>The figures above are general. To see what your own repairs and products add up to over a year, use the <a href="/tools/nail-biting-cost-calculator">nail biting cost calculator</a>: it uses only the numbers you enter.</p>`,
     },
   ],
 });
@@ -4304,7 +4322,7 @@ BLOG_POSTS.push({
   tag: 'Health',
   readingMinutes: 4,
   datePublished: '2026-07-16',
-  dateModified: '2026-11-09',
+  dateModified: '2026-12-27',
   ogImage: '/og/nail-biting-toenails.png',
   sections: [
     {
@@ -4332,6 +4350,7 @@ BLOG_POSTS.push({
     {
       heading: `What helps`,
       body: `The same core tools apply: keeping toenails properly trimmed (straight across, appropriate length) removes the rough-edge trigger that often initiates an episode; addressing any underlying nail or skin condition (fungal infection, ingrown nail) with a podiatrist resolves the physical discomfort that might otherwise prompt biting as a response; and for habitual, non-injury-driven toenail biting, the same awareness-and-competing-response framework used for fingernail biting applies directly, since the underlying automatic mechanism is the same regardless of which nails are involved.`,
+      html: `<p>If you pick at them with your fingers instead, see <a href="/blog/toenail-picking">why people pick their toenails and what to do instead</a>.</p>`,
     },
     MEDICAL_DISCLAIMER_SECTION,
   ],
@@ -5477,7 +5496,7 @@ BLOG_POSTS.push(
     tag: 'Health',
     readingMinutes: 3,
     datePublished: '2026-07-24',
-    dateModified: '2026-09-11',
+    dateModified: '2026-12-27',
     ogImage: '/og/nail-biting-hangnails.png',
     sections: [
       {
@@ -5510,7 +5529,7 @@ BLOG_POSTS.push(
       {
         heading: `Related reading`,
         body: ``,
-        html: `<ul><li><a href="/blog/nail-biting-short-nails-trimming">Does keeping your nails short or filed stop nail biting?</a></li><li><a href="/blog/nail-biting-hand-cream-moisturiser">Does Hand Cream or Cuticle Oil Help Bitten Nails and Skin</a></li></ul>`,
+        html: `<p>If the nail itself is the sore part, see <a href="/blog/bitten-nail-too-short-hurts">what to do when a nail is bitten too short and hurts</a>.</p><ul><li><a href="/blog/nail-biting-short-nails-trimming">Does keeping your nails short or filed stop nail biting?</a></li><li><a href="/blog/nail-biting-hand-cream-moisturiser">Does Hand Cream or Cuticle Oil Help Bitten Nails and Skin</a></li></ul>`,
       },
       MEDICAL_DISCLAIMER_SECTION,
     ],
@@ -7080,12 +7099,12 @@ BLOG_POSTS.push({
   tag: 'Health',
   readingMinutes: 4,
   datePublished: '2026-10-19',
-  dateModified: '2026-11-09',
+  dateModified: '2026-12-27',
   ogImage: '/og/pinworm-nail-biting.png',
   sections: [
     {
       heading: `Can you get pinworms from biting your nails?`,
-      body: `Possibly, but the studies show an association, not a proven route. The CDC says pinworm eggs can infect a person who gets eggs under their fingernails and then touches their mouth, and its prevention page includes avoiding biting nails. On its threadworms page, the NHS lists "do not bite nails or suck thumbs and fingers" among the things to avoid at home to stop becoming infected again. Those are routes and precautions, not a finding that nail biting causes infection. In several studies of children, nail biting was more common among those with pinworm (Enterobius vermicularis) infection. A 2019 review lists nail biting among the main risk factors, alongside age 4 to 11, contact between the anus, fingers and mouth, unsupervised body hygiene and poor hand hygiene (Wendt et al., 2019).\n\nA 2025 review adds that egg transmission is mainly by the fecal-oral route, and that infections come back often, likely through repeated reinfection, particularly autoinfection. It lists avoiding finger-sucking, nail biting and scratching the anal area among the preventive measures, with handwashing and clipping the nails (Leung et al., 2025).`,
+      body: `Yes, it can happen, if pinworm eggs are under your nails when you bite them. Biting does not create worms, and most of the time there will be no eggs there. Pinworm, called threadworm in the UK, is the worm health agencies link to this. The studies show an association, not proof that biting caused the infection.\n\nThe CDC says pinworm eggs can infect a person who gets eggs under their fingernails and then touches their mouth, and its prevention page includes avoiding biting nails. On its threadworms page, the NHS lists "do not bite nails or suck thumbs and fingers" among the things to avoid at home to stop becoming infected again. Those are routes and precautions, not a finding that nail biting causes infection. In several studies of children, nail biting was more common among those with pinworm (Enterobius vermicularis) infection. A 2019 review lists nail biting among the main risk factors, alongside age 4 to 11, contact between the anus, fingers and mouth, unsupervised body hygiene and poor hand hygiene (Wendt et al., 2019).\n\nA 2025 review adds that egg transmission is mainly by the fecal-oral route, and that infections come back often, likely through repeated reinfection, particularly autoinfection. It lists avoiding finger-sucking, nail biting and scratching the anal area among the preventive measures, with handwashing and clipping the nails (Leung et al., 2025).`,
       html: `<p><strong>Sources for this section:</strong></p><ul><li><a href="https://www.cdc.gov/pinworm/about/index.html" target="_blank" rel="noopener noreferrer">CDC. About Pinworm Infection (section "How it spreads"; page dated 9 September 2024).</a> Read 9 November 2026.</li><li><a href="https://www.cdc.gov/pinworm/prevention/index.html" target="_blank" rel="noopener noreferrer">CDC. Preventing Pinworm Infection (page dated 29 April 2026).</a> Read 9 November 2026.</li><li><a href="https://www.nhs.uk/conditions/threadworms/" target="_blank" rel="noopener noreferrer">NHS. Threadworms (page last reviewed 1 December 2023).</a> Read 9 November 2026.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/31064642/" target="_blank" rel="noopener noreferrer">Wendt S, Trawinski H, Schubert S, Rodloff AC, Mossner J, Lubbert C. The Diagnosis and Treatment of Pinworm Infection. Dtsch Arztebl Int. 2019;116(13):213-219.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/38288810/" target="_blank" rel="noopener noreferrer">Leung AKC, Lam JM, Barankin B, Wong AHC, Leong KF, Hon KL. Pinworm (Enterobius vermicularis) Infestation: An Updated Review. Curr Pediatr Rev. 2025;21(4):333-347.</a></li></ul>`,
     },
     {
@@ -7104,6 +7123,7 @@ BLOG_POSTS.push({
     {
       heading: `Does stopping nail biting prevent pinworm?`,
       body: `Nobody has shown it on its own. The preventive advice in the reviews is a package: handwashing, especially after the toilet and before meals, short nails, and avoiding finger-sucking, nail biting and scratching. None of the studies we found tested whether stopping nail biting alone changes infection rates.\n\nIf nail biting is part of the picture, habit reversal training is the approach with trials behind it.`,
+      html: `<p>Ready to stop? Start with <a href="/blog/how-to-stop-nail-biting">how to stop nail biting</a>, step by step.</p>`,
     },
     {
       heading: `Where to go next`,
@@ -7219,7 +7239,7 @@ BLOG_POSTS.push({
   tag: 'Health',
   readingMinutes: 6,
   datePublished: '2026-10-20',
-  dateModified: '2026-11-09',
+  dateModified: '2026-12-27',
   ogImage: '/og/nail-biting-cancer.png',
   sections: [
     {
@@ -7245,7 +7265,7 @@ BLOG_POSTS.push({
     {
       heading: `What about dark lines in a bitten nail?`,
       body: `Most are not cancer. In a Korean clinic study of 275 patients with melanonychia (dark pigment in the nail), the most common causes were bleeding under the nail (29.1%), a nail matrix nevus (21.8%) and trauma-induced pigmentation (14.5%). Melanoma was diagnosed in 6.2%. The researchers recorded nail biting as one kind of trauma history, but the abstract does not report results for nail biting alone. It is one clinic's records, so the percentages will differ elsewhere (Jin et al., 2016). A new dark streak is still worth having examined.`,
-      html: `<p><strong>Source for this section:</strong></p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/26830866/" target="_blank" rel="noopener noreferrer">Jin H, Kim JM, Kim GW, et al. Diagnostic criteria for and clinical review of melanonychia in Korean patients. J Am Acad Dermatol. 2016;74(6):1121-7. doi:10.1016/j.jaad.2015.12.039</a></li></ul>`,
+      html: `<p>Repeated picking can also change how a nail looks: see <a href="/blog/onychotillomania">onychotillomania, or nail picking</a>.</p><p><strong>Source for this section:</strong></p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/26830866/" target="_blank" rel="noopener noreferrer">Jin H, Kim JM, Kim GW, et al. Diagnostic criteria for and clinical review of melanonychia in Korean patients. J Am Acad Dermatol. 2016;74(6):1121-7. doi:10.1016/j.jaad.2015.12.039</a></li></ul>`,
     },
     {
       heading: `When should you see a doctor?`,
@@ -8292,7 +8312,7 @@ BLOG_POSTS.push({
   tag: 'Health',
   readingMinutes: 5,
   datePublished: '2026-10-20',
-  dateModified: '2026-11-09',
+  dateModified: '2026-12-27',
   ogImage: '/og/swallowing-nail-polish-biting.png',
   sections: [
     {
@@ -8326,7 +8346,7 @@ These are reasons to keep bottles of any nail liquid away from children and out 
       body: `The literature we read on these products is about skin. Methacrylates in gel and acrylic nails are a recognised cause of allergic contact dermatitis. In a European audit of 26,297 patch-tested patients, allergy to HEMA from nail products rose from 0.91% in 2016 to 1.98% in 2023 (Wilkinson et al., 2024). In an Italian study of 7,133 patients, 2.1% tested positive to HEMA, with artificial nails the leading source (Caroppo et al., 2025). One case report described a pustular eyelid reaction (Menanteau et al., 2024). These are patch-test clinic populations, so they do not give the rate in the general public.
 
 None of them examined swallowed fragments. Whether a person who is already allergic reacts to chewed gel is something we found no data on. If you notice rash around the mouth, lips or fingertips, see a doctor or dermatologist.`,
-      html: `<p><strong>Source(s) for this section:</strong></p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/39721608/" target="_blank" rel="noopener noreferrer">Wilkinson SM, et al. Contact allergy to methacrylate containing nail products: lack of impact of EU legislation. Contact Dermatitis. 2024;92(4):283-290. doi:10.1111/cod.14745</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/40400120/" target="_blank" rel="noopener noreferrer">Caroppo ES, et al. The Italian trend of contact allergy to 2-hydroxyethyl methacrylate: is the current European legislation working? Contact Dermatitis. 2025;93(3):224-233. doi:10.1111/cod.14800</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/39535440/" target="_blank" rel="noopener noreferrer">Menanteau M, et al. First case of pustular eyelid allergic contact dermatitis to methacrylates in artificial nails. Contact Dermatitis. 2024;92(3):241-243. doi:10.1111/cod.14717 (abstract not available; title and citation only)</a></li><li>PubMed search "methacrylate nail allergic contact dermatitis", run 20 October 2026: 104 results; we read 4 abstracts.</li></ul>`,
+      html: `<p>Glue is a separate question from gel or acrylic: see <a href="/blog/nail-glue-in-mouth">what to do about nail glue in your mouth</a>.</p><p><strong>Source(s) for this section:</strong></p><ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/39721608/" target="_blank" rel="noopener noreferrer">Wilkinson SM, et al. Contact allergy to methacrylate containing nail products: lack of impact of EU legislation. Contact Dermatitis. 2024;92(4):283-290. doi:10.1111/cod.14745</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/40400120/" target="_blank" rel="noopener noreferrer">Caroppo ES, et al. The Italian trend of contact allergy to 2-hydroxyethyl methacrylate: is the current European legislation working? Contact Dermatitis. 2025;93(3):224-233. doi:10.1111/cod.14800</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/39535440/" target="_blank" rel="noopener noreferrer">Menanteau M, et al. First case of pustular eyelid allergic contact dermatitis to methacrylates in artificial nails. Contact Dermatitis. 2024;92(3):241-243. doi:10.1111/cod.14717 (abstract not available; title and citation only)</a></li><li>PubMed search "methacrylate nail allergic contact dermatitis", run 20 October 2026: 104 results; we read 4 abstracts.</li></ul>`,
     },
     {
       heading: `What should I do?`,
@@ -8841,7 +8861,7 @@ BLOG_POSTS.push({
   tag: 'Health',
   readingMinutes: 5,
   datePublished: '2026-10-20',
-  dateModified: '2026-10-20',
+  dateModified: '2026-12-27',
   ogImage: '/og/nail-biting-gum-disease.png',
   sections: [
     {
@@ -8888,7 +8908,7 @@ The evidence does not show that stopping nail biting treats gum disease. It does
     {
       heading: `Where to go next`,
       body: ``,
-      html: `<ul><li><a href="/blog/nail-biting-teeth-damage">Does nail biting damage your teeth?</a></li><li><a href="/blog/nail-biting-braces">Nail biting and braces</a></li><li><a href="/blog/nail-biting-bacteria-parasites">Bacteria and parasites under bitten nails</a></li><li><a href="/blog/nail-biting-paronychia">Nail biting and paronychia</a></li><li><a href="/blog/nail-biting-vs-cheek-biting">Nail biting versus cheek biting</a></li><li><a href="/blog/nail-biting-in-children">Nail biting in children</a></li></ul>`,
+      html: `<p>If you use a nail on your gums as well as biting it, read <a href="/blog/scratching-gums-with-fingernails">why people scratch their gums with their fingernails, and what it can do</a>.</p><ul><li><a href="/blog/nail-biting-teeth-damage">Does nail biting damage your teeth?</a></li><li><a href="/blog/nail-biting-braces">Nail biting and braces</a></li><li><a href="/blog/nail-biting-bacteria-parasites">Bacteria and parasites under bitten nails</a></li><li><a href="/blog/nail-biting-paronychia">Nail biting and paronychia</a></li><li><a href="/blog/nail-biting-vs-cheek-biting">Nail biting versus cheek biting</a></li><li><a href="/blog/nail-biting-in-children">Nail biting in children</a></li></ul>`,
     },
     MEDICAL_DISCLAIMER_SECTION,
   ],
@@ -9286,7 +9306,7 @@ BLOG_POSTS.push({
   tag: 'Treatment',
   readingMinutes: 7,
   datePublished: '2026-12-17',
-  dateModified: '2026-12-17',
+  dateModified: '2026-12-27',
   ogImage: '/og/free-vs-paid-ways-to-stop-nail-biting.png',
   sections: [
     {
@@ -9311,7 +9331,7 @@ BLOG_POSTS.push({
     },
     {
       heading: `What does a paid app add?`,
-      body: `A paid app can do the noticing for you in one setting. Stop Biting, our product, is a web app that runs in the browser on a Mac or Windows computer with a webcam. On-device AI watches for a hand reaching the mouth and sounds an alarm, a flash or both, and no camera data is sent while it runs. It only works while you are in front of the webcam, so it does nothing for biting in the car or in bed. It is free for ${TRIAL_WORDS} with no credit card, then $2.99 a month or $29 a year. No trial has tested it, so treat it as a reminder for desk time, not a treatment.`,
+      body: `A paid app can do the noticing for you in one setting. Stop Biting, our product, is a web app that runs in the browser on a Mac or Windows computer with a webcam. On-device AI watches for a hand reaching the mouth and sounds an alarm, a flash or both, and no camera data is sent while it runs. It only works while you are in front of the webcam, so it does nothing for biting in the car or in bed. It is free for ${TRIAL_WORDS} with no credit card, then $2.99 a month or $29 a year. No trial has tested it, so treat it as a reminder for desk time, not a treatment.\n\nThere is a free version of this idea too. Nonyxa Steady plays a sound when a fingertip stays near your mouth, runs in a computer browser and needs no sign-in (its page, read 27 December 2026). It does not save sessions. What you pay us for is the history of when you bite, the streaks and the alarm settings.`,
     },
     {
       heading: `Free or paid: which should you choose?`,
