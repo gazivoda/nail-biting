@@ -64,7 +64,7 @@ export function CostCalculator() {
       <main id="main" className="sg-container pt-28 pb-20 lg:pt-32">
         <PageHero className="mb-12">
         <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
-          <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
+          <a href="/" className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">Home</a>
           <span aria-hidden="true">/</span>
           <span className="text-[color:var(--sg-ink)]">Nail biting cost calculator</span>
         </nav>

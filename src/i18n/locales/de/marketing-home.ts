@@ -20,7 +20,6 @@ export const messages: Record<keyof typeof en, string> = {
 
   'demo.heading': 'Probiere den Detektor jetzt aus',
   'demo.intro': 'Derselbe Detektor wie in der App, mit deiner eigenen Kamera, bevor du dich für irgendetwas anmeldest.',
-  'demo.start': 'Live-Demo ausprobieren',
   'demo.small': '60 Sekunden lang mit deiner eigenen Kamera, ohne Konto. Dein Browser fragt zuerst nach dem Kamerazugriff. Schalte den Ton ein. Etwa 20 MB KI-Modelle werden einmalig geladen; danach verlässt kein Video die Seite.',
   'demo.loading': 'KI-Modelle werden geladen (~20 MB, einmalig) …',
 
@@ -55,7 +54,7 @@ export const messages: Record<keyof typeof en, string> = {
   'science.heading': 'Warum ein Alarm wirkt, wo <mark>Willenskraft</mark> scheitert',
   'science.p1': 'Nägelkauen läuft im Autopilot: Bis du es merkst, tust du es schon. Deshalb halten bitterer Nagellack und Willenskraft selten durch. Die Methode mit der stärksten Evidenz, das Habit-Reversal-Training, beginnt mit einem schwierigen Schritt: jedes Mal bemerken.',
   'science.p2': 'In einer Praxis würde dir eine Therapeutin oder ein Therapeut auf die Schulter tippen. Der Alarm ist dieses Antippen, den ganzen Tag verfügbar, während du arbeitest. Was du danach tust (die Handflächen flach andrücken, die Faust ballen), ist die andere Hälfte der Methode, und die liegt bei dir.',
-  'science.p3': 'Eine App ist kein Ersatz für eine Fachperson. Bei starkem oder belastendem Nägelkauen führt die <link>TLC Foundation for Body-Focused Repetitive Behaviors</link> Therapeutinnen und Therapeuten auf, die sich mit körperbezogenen repetitiven Verhaltensweisen (BFRB) auskennen.',
+  'science.p3': 'Eine App ist kein Ersatz für eine Fachperson. Bei starkem oder belastendem Nägelkauen führt die <link>International OCD Foundation</link> Therapeutinnen und Therapeuten auf, die Zwangsstörungen und verwandte Störungen behandeln.',
   'science.guideLink': 'Den Leitfaden zum Habit-Reversal-Training lesen (auf Englisch)',
   'science.stat1': 'Zwischen <strong>20 und 30 % der Erwachsenen</strong> kauen chronisch an den Nägeln (Halteh, Scher & Lipner, 2017).',
   'science.stat2': 'In der wegweisenden Studie zum Habit-Reversal-Training sanken die täglichen Zählungen der Teilnehmenden um <strong>etwa 99 % über fünf Monate</strong> (Azrin, Nunn & Frantz, 1980). In dieser Studie brachte ein Therapeut die Methode bei, und die Teilnehmenden übten sie jeden Tag. Die App übernimmt das Bemerken; der Rest liegt weiterhin bei dir.',

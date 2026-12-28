@@ -250,8 +250,8 @@ export function HeroDemo({ autoStart = false }: Props) {
           aria-live={failure ? undefined : 'polite'}
         >
           {failure ? (
-            <p className="flex max-w-md items-start gap-2 text-[0.9375rem] text-white">
-              <AlertTriangle size={15} className="mt-1 flex-shrink-0 text-alert-400" aria-hidden="true" />
+            <p className="flex max-w-md flex-col items-center gap-2 text-[0.9375rem] text-white">
+              <AlertTriangle size={20} className="flex-shrink-0 text-alert-400" aria-hidden="true" />
               <span>{failure}</span>
             </p>
           ) : isFinished ? (

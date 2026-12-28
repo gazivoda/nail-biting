@@ -1837,8 +1837,8 @@ if (!existsSync(distPath)) {
       'step: noticing every time.</p>' +
       '<p>In a clinic, a therapist would tap your shoulder. The alarm is that tap, available all day while you work. ' +
       'What you do next (press your palms flat, clench a fist) is the other half of the method, and it\'s yours.</p>' +
-      '<p>An app is not a clinician. For severe or distressing biting, the TLC Foundation for Body-Focused Repetitive ' +
-      'Behaviors lists BFRB-informed therapists.</p></section>' +
+      '<p>An app is not a clinician. For severe or distressing biting, the International OCD Foundation lists ' +
+      'therapists who treat OCD and related disorders.</p></section>' +
       '<section><h2>Your camera never leaves your device.</h2>' +
       '<p>A camera pointed at you all day is a lot to trust an app with, so detection runs entirely in your browser, ' +
       'on your own computer. No camera data is sent while it runs. Signing in and paying use the network.</p></section>' +

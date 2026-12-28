@@ -49,7 +49,7 @@ export function HowItWorks() {
       <main id="main" className="sg-container pt-28 pb-20 lg:pt-32">
         <PageHero className="mb-14">
         <nav aria-label={c('bc.label')} className="sg-note mb-8 flex items-center gap-2">
-          <a href={paths.home} className="hover:text-[color:var(--sg-ink)]">{c('bc.home')}</a>
+          <a href={paths.home} className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">{c('bc.home')}</a>
           <span aria-hidden="true">/</span>
           <span className="text-[color:var(--sg-ink)]">{t('bc.how')}</span>
         </nav>
@@ -64,17 +64,17 @@ export function HowItWorks() {
 
         {/* A real capture of the app (public/shots), the same one and the same
             alt/caption as the landing page; mirrored in server.js. */}
-        <figure className="mt-10 max-w-3xl">
+        <figure className="mt-10">
           <img
             src="/shots/app-watch-1280.webp"
             srcSet="/shots/app-watch-1280@1x.webp 1280w, /shots/app-watch-1280.webp 2560w"
-            sizes="(min-width: 1024px) 48rem, 100vw"
+            sizes="(min-width: 1216px) 71rem, 100vw"
             width={1280}
             height={792}
             loading="lazy"
             decoding="async"
             alt={t('figure.alt')}
-            className="w-full h-auto rounded-lg border border-[color:var(--sg-rule)]"
+            className="w-full h-auto rounded-2xl border border-[color:var(--sg-rule)]"
           />
           <figcaption className="sg-note mt-2">
             {t('figure.caption')}
@@ -157,7 +157,7 @@ export function HowItWorks() {
         </div>
       </main>
 
-      <SiteFooter page="how" />
+      <SiteFooter page="how" cta={false} />
     </div>
   );
 }

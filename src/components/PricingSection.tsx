@@ -86,7 +86,7 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
       <div className="max-w-4xl">
         <Heading id="pricing-heading" className="sg-h2">
           {headline
-            ? <>{headline.lead}<span className="sg-mark">{headline.mark}</span>{headline.tail}</>
+            ? <>{headline.lead}<span className="sg-mark whitespace-nowrap">{headline.mark}</span>{headline.tail}</>
             : t.rich('pricing.heading', undefined, { mark: chunks => <span className="sg-mark">{chunks}</span> })}
         </Heading>
         <p className="sg-lede mt-4 max-w-2xl">

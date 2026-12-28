@@ -263,8 +263,31 @@ html.dark {
 }
 
 .blog-html-block p + p,
-.blog-html-block ul + p {
+.blog-html-block ul + p,
+.blog-html-block table + p {
   margin-top: 0.75rem;
+}
+
+/* Questions and answers: the question reads as a small heading, the answer as body text. */
+.blog-html-block h3 {
+  color: var(--c-ink);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.blog-html-block h3 + p {
+  margin-top: 0.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* A table of four or more columns leaves the reading column on a computer. */
+@media (min-width: 1024px) {
+  .blog-html-block--wide { --wide: min(60rem, 100vw - 6rem); width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2); }
+}
+/* More table beyond the edge (set by HtmlBlock.tsx): the edge fades until it is scrolled to the end. */
+.blog-html-block[data-more] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), #0003);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), #0003);
 }
 
 .blog-html-block table {
@@ -660,6 +683,7 @@ html:not([lang='en']) .sg-page footer nav[aria-label] a { overflow-wrap: anywher
    the notch is clipped, so keep content clear of the corner. */
 .bite {
   --bite: 64px;
+  border-start-end-radius: 0 !important;   /* the notch covers this corner: rounded, its edge showed through the mask as a hairline */
   -webkit-mask:
     radial-gradient(circle calc(var(--bite) * 0.95) at calc(100% - var(--bite) * 0.15) calc(var(--bite) * 0.15), #0000 98%, #000),
     radial-gradient(circle calc(var(--bite) * 0.5) at calc(100% - var(--bite) * 1.35) calc(var(--bite) * -0.05), #0000 98%, #000),
@@ -691,7 +715,7 @@ html:not([lang='en']) .sg-page footer nav[aria-label] a { overflow-wrap: anywher
 /* Marker highlight under a word on paper. */
 .sg-mark {
   background: linear-gradient(transparent 56%, var(--c-signal) 56%, var(--c-signal) 92%, transparent 92%);
-  border-radius: 0.15em; padding-inline: 0.12em; margin-inline: -0.12em;
+  border-radius: 0.15em; padding-inline: 0.06em; margin-inline: -0.06em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 

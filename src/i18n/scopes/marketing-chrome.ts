@@ -18,6 +18,7 @@ export const messages = {
   'nav.faq': 'FAQ',
   'nav.blog': 'Blog',
   'nav.signin': 'Sign in',
+  'nav.menu': 'Menu',
 
   // ── Breadcrumb (every inner page) ──
   'bc.label': 'Breadcrumb',
@@ -49,6 +50,8 @@ export const messages = {
   'footer.about': 'An awareness alarm for nail biting (onychophagia), made by <link>Igor Gazivoda</link>. Detection runs in your browser. No camera data is sent while it runs.',
   'footer.nav': 'Footer navigation',
   'footer.home': 'Home',
+  'footer.how': 'How it works',
+  'footer.aboutPage': 'About',
   'footer.blog': 'Blog',
   'footer.pricing': 'Pricing',
   'footer.contact': 'Contact',

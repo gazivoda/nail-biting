@@ -36,7 +36,7 @@ export function LegalPage({ title, lastUpdated, sections, standfirst, children }
       <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-20 lg:pt-32">
         <PageHero className="-mx-1 mb-12 sm:mx-0">
         <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
-          <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
+          <a href="/" className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">Home</a>
           <span aria-hidden="true">/</span>
           <span className="min-w-0 truncate text-[color:var(--sg-ink)]">{title}</span>
         </nav>
