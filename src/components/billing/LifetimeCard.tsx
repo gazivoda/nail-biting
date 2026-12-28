@@ -17,7 +17,7 @@ import { track } from '../../utils/track';
 export function PriceLine({ price }: { price: string | undefined }) {
   const t = useT();
   return (
-    <p className="mt-4 flex items-baseline gap-1.5">
+    <p className="sg-price mt-5 flex flex-wrap items-baseline gap-x-1.5">
       {price ? <><span className="sg-figure">{price}</span><span className="sg-small">{t('lifetime.once')}</span></> : <span className="sg-small">{t('lifetime.priceAtCheckout')}</span>}
     </p>
   );
@@ -45,7 +45,7 @@ export function LifetimeCard({ featured = false, className = '' }: { featured?: 
         href={signIn}
         rel="nofollow"
         onClick={() => track('trial_click', 'pricing_lifetime')}
-        className="sg-btn sg-btn-ink group mt-6 w-full"
+        className="sg-btn sg-btn-ink group mt-8 w-full"
       >
         {t('lifetime.band.cta')}
         <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />

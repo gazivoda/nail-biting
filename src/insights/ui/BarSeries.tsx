@@ -49,11 +49,12 @@ export function BarSeries({ data, summary, showValues = false, emptyText }: {
           </p>
         )}
       </div>
+      {/* A short series labels every bar; on a phone those dates touch, so every second one is left out, counted back from the newest. */}
       <div className={`mt-2 flex ${gap}`} aria-hidden="true">
-        {data.map(d => (
+        {data.map((d, i) => (
           <span key={d.key} className="relative h-4 min-w-0 flex-1">
             {d.label && (
-              <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium leading-4 tabular-nums text-stone-600 dark:text-stone-300">
+              <span className={`${showValues && (data.length - 1 - i) % 2 ? 'max-sm:hidden ' : ''}absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium leading-4 tabular-nums text-stone-600 dark:text-stone-300`}>
                 {d.label}
               </span>
             )}

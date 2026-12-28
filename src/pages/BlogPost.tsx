@@ -75,7 +75,7 @@ export function BlogPost({ slug }: Props) {
 
       {/* Loading: header and an empty article column, so the page does not jump. */}
       {state.status === 'loading' && (
-        <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-24" aria-busy="true">
+        <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-24 lg:pt-32" aria-busy="true">
           <p className="sg-note">Loading the article…</p>
         </main>
       )}
@@ -109,16 +109,16 @@ export function BlogPost({ slug }: Props) {
 
       {/* Article */}
       {post && (
-        <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-24">
+        <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-24 lg:pt-32">
 
-          <PageHero className="mb-10">
+          <PageHero className="-mx-1 mb-10 sm:mx-0">
           {/* Breadcrumb nav */}
           <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
             <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
             <span aria-hidden="true">/</span>
             <a href="/blog" className="hover:text-[color:var(--sg-ink)]">Blog</a>
             <span aria-hidden="true">/</span>
-            <span className="truncate max-w-[200px] text-[color:var(--sg-ink)]">{post.tag}</span>
+            <span className="min-w-0 truncate text-[color:var(--sg-ink)]">{post.tag}</span>
           </nav>
 
           {/* Article header */}
@@ -144,7 +144,7 @@ export function BlogPost({ slug }: Props) {
               )}
             </div>
 
-            <h1 className="sg-h1-md mb-5">
+            <h1 className="sg-h2 mb-5">
               {post.title}
             </h1>
 

@@ -143,9 +143,9 @@ export function ComparePageView({ path, content }: Props & { content: PageConten
     <div className="sg-page min-h-dvh bg-[color:var(--sg-ground)]">
       <div className="sg-page"><SiteHeader /></div>
 
-      <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-24">
+      <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-24 lg:pt-32">
 
-        <PageHero className="mb-10 -mx-6 sm:-mx-0">
+        <PageHero className="mb-10 -mx-1 sm:mx-0">
         <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
           <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
           <span aria-hidden="true">/</span>
@@ -155,7 +155,7 @@ export function ComparePageView({ path, content }: Props & { content: PageConten
               <span aria-hidden="true">/</span>
             </>
           )}
-          <span className="truncate max-w-[200px] text-[color:var(--sg-ink)]">{content.title.split(':')[0]}</span>
+          <span className="min-w-0 truncate text-[color:var(--sg-ink)]">{content.title.split(':')[0]}</span>
         </nav>
 
         <header>

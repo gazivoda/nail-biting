@@ -5,7 +5,7 @@
 export function PageTitle({ before, mark }: { before?: string; mark: string }) {
   return (
     <header className="mb-7">
-      <h1 className="font-display text-[2.75rem] sm:text-6xl font-extrabold leading-[0.95] tracking-[-0.045em] text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-[2.25rem] sm:text-[3rem] font-extrabold leading-[1] tracking-[-0.045em] text-stone-900 dark:text-stone-100">
         {before && <>{before} </>}
         <span className="sg-mark dark:!bg-none">{mark}</span>
       </h1>

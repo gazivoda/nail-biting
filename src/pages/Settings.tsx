@@ -154,7 +154,7 @@ function SoundPicker({ value, onChange, volume }: { value: AlertSound; onChange:
               type="button"
               onClick={() => handlePreview(opt.value)}
               aria-label={t('sound.previewAria', { name: t(opt.label) })}
-              className={`mb-3 flex min-h-11 items-center gap-1 rounded-full px-4 text-xs font-semibold transition-colors duration-150 ${
+              className={`mb-3 mt-auto flex min-h-11 items-center gap-1 rounded-full px-4 text-xs font-semibold transition-colors duration-150 ${
                 isPreviewing
                   ? 'bg-brand text-white'
                   : isSelected
@@ -313,7 +313,7 @@ function ReasonsSection() {
           className="flex-shrink-0 inline-flex min-h-11 items-center gap-1.5 bg-deep hover:bg-forest-500 dark:bg-lime-300 dark:hover:bg-lime-200 disabled:bg-stone-200 disabled:text-stone-500 disabled:hover:bg-stone-200 dark:disabled:bg-ink-400 dark:disabled:text-stone-400 dark:disabled:hover:bg-ink-400 text-white dark:text-deep font-semibold rounded-full px-5 text-sm transition-colors"
         >
           <Plus size={14} aria-hidden="true" />
-          {t('reasons.add')}
+          <span className="max-sm:sr-only">{t('reasons.add')}</span>
         </button>
       </form>
     </Section>
@@ -459,7 +459,7 @@ export function Settings({ onUpgrade }: { onUpgrade?: () => void }) {
   };
 
   return (
-    <div className="p-5 sm:p-8 pb-10 max-w-5xl">
+    <div className="p-5 sm:p-8 pb-10 max-w-6xl">
       <PageTitle mark={t('page.title')} />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 

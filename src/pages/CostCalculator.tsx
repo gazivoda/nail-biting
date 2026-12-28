@@ -70,7 +70,7 @@ export function CostCalculator() {
         </nav>
 
         <h1 className="sg-h1-md max-w-[20ch]">What does nail biting <span className="sg-hl">cost</span> you each year?</h1>
-        <p className="sg-body sg-measure mt-5">
+        <p className="sg-lede sg-measure mt-5">
           Enter what you actually spend on repairing the damage. The result uses only your numbers and
           our published prices, so there is no assumed average in it.
         </p>

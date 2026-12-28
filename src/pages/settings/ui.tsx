@@ -39,8 +39,10 @@ export function Row({ label, description, children }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-      <div className="min-w-0">
+    // The text shrinks before the control drops to its own line, so controls line up on the right whatever the
+    // length of the description. A switch never drops: it fits beside the text on every screen.
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 has-[>[role=switch]]:flex-nowrap">
+      <div className="min-w-0 flex-1 basis-40">
         <p className="text-[15px] font-semibold text-stone-900 dark:text-stone-100">{label}</p>
         {description && <p className="mt-0.5 text-sm text-stone-600 dark:text-stone-300">{description}</p>}
       </div>

@@ -287,14 +287,6 @@ export function OnboardingTour() {
         <Arrow side={side} />
 
         <div className="relative z-10 rounded-2xl bg-white dark:bg-ink-50 overflow-hidden">
-          {/* Progress bar */}
-          <div className="h-0.5 bg-stone-100 dark:bg-ink-fill">
-            <div
-              className="h-full bg-deep dark:bg-lime-300 transition-all duration-500 ease-out"
-              style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
-            />
-          </div>
-
           <TourCardContent step={step} nextRef={nextRef} skipRef={skipRef} onSkip={finish} onNext={next} />
         </div>
       </div>

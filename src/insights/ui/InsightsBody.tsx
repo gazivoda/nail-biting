@@ -61,7 +61,7 @@ export function InsightsBody(p: InsightsBodyProps) {
       key: d.start,
       value: pick(d),
       // Every fifth day is labelled; the month is added to the first label and wherever the month turns over.
-      label: fromEnd % 5 === 0 ? (i === 0 || date.getDate() <= 5 ? `${date.getDate()} ${formatDate(date, { month: 'short' })}` : String(date.getDate())) : '',
+      label: fromEnd % 5 === 0 ? (i === 0 || date.getDate() <= 5 ? shortDate(d.start) : String(date.getDate())) : '',
       title: t('bar.title', { label: dayLabel(d.start), count: countPhrase(p.series, pick(d)) }),
     };
   });
@@ -74,6 +74,8 @@ export function InsightsBody(p: InsightsBodyProps) {
 
   const showCoaching = r.coaching.rate !== null || p.coachingOn;
   const showFalseAlarms = r.falseAlarms.falsePositives > 0 || p.falseAlarmsOn;
+  // Alone, a rate card takes the whole row instead of leaving a hole beside it.
+  const rateClass = showCoaching && showFalseAlarms ? '' : 'lg:col-span-2';
   const sparse = r.hasData && r.totals.entries < 7;
 
   return (
@@ -161,6 +163,7 @@ export function InsightsBody(p: InsightsBodyProps) {
               rate={r.coaching.rate}
               sentence={coachingSentence(r.coaching)}
               empty={t('rate.coachingEmpty')}
+              className={rateClass}
             />
           )}
           {showFalseAlarms && (
@@ -169,6 +172,7 @@ export function InsightsBody(p: InsightsBodyProps) {
               rate={r.falseAlarms.rate}
               sentence={falseAlarmSentence(r.falseAlarms)}
               empty={t('rate.falseEmpty')}
+              className={rateClass}
             />
           )}
         </>

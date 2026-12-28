@@ -35,6 +35,11 @@ export function BlogIndex() {
       <main id="main">
       <header className="sg-container pt-28 pb-8 lg:pt-32">
         <PageHero>
+        <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
+          <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
+          <span aria-hidden="true">/</span>
+          <span className="min-w-0 truncate text-[color:var(--sg-ink)]">Blog</span>
+        </nav>
         <h1 className="sg-h1-md">Nail biting <span className="sg-hl">resources</span></h1>
         <p className="sg-lede sg-measure mt-4">
           Research-backed articles on habit psychology, treatment options, and the science of breaking body-focused repetitive behaviours.
@@ -56,7 +61,7 @@ export function BlogIndex() {
               onClick={() => setActiveTag(tag)}
               className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[0.9375rem] font-semibold transition-colors ${
                 activeTag === tag
-                  ? 'border-[color:var(--sg-accent)] bg-[color:var(--sg-accent)] text-white'
+                  ? 'border-[color:var(--sg-deep)] bg-[color:var(--sg-deep)] text-white'
                   : 'border-[color:var(--sg-rule)] bg-white text-[color:var(--sg-ink-2)] hover:border-[color:var(--sg-ink-2)] hover:text-[color:var(--sg-ink)]'
               }`}
             >

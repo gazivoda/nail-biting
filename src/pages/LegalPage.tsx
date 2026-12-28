@@ -33,9 +33,14 @@ export function LegalPage({ title, lastUpdated, sections, standfirst, children }
     <div className="sg-page min-h-dvh bg-[color:var(--sg-ground)]">
       <div className="sg-page"><SiteHeader /></div>
 
-      <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-20">
-        <PageHero className="-mx-6 mb-12 sm:mx-0">
-        <h1 className="sg-h1-md">{title}</h1>
+      <main id="main" className="max-w-2xl mx-auto px-6 pt-28 pb-20 lg:pt-32">
+        <PageHero className="-mx-1 mb-12 sm:mx-0">
+        <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
+          <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
+          <span aria-hidden="true">/</span>
+          <span className="min-w-0 truncate text-[color:var(--sg-ink)]">{title}</span>
+        </nav>
+        <h1 className="sg-h2">{title}</h1>
         <p className="sg-note mt-3">Last updated: {lastUpdated}</p>
         {standfirst && (
           <p className="article-summary sg-lede mt-5">{standfirst}</p>

@@ -49,7 +49,7 @@ export function NailGrowthCalculator() {
         </nav>
 
         <h1 className="sg-h1-md max-w-[20ch]">How long will it take to <span className="sg-hl">grow</span> your nails back?</h1>
-        <p className="sg-body sg-measure mt-5">
+        <p className="sg-lede sg-measure mt-5">
           Enter how much nail you want to grow. The result divides it by the average growth rate measured
           in one published study, so it is an estimate and not a promise.
         </p>
