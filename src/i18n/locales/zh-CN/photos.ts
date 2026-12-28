@@ -84,7 +84,7 @@ export const messages: Record<keyof typeof en, string> = {
   'reminder.snooze': '暂时不要',
   'settings.saved': '{count, plural, =0 {没有保存的照片。} other {已保存 # 张照片，在此浏览器中占用 {size}。}}',
   'settings.deleteQuestion': '从此浏览器中删除全部 {count, plural, other {# 张照片}}？',
-  'settings.note': '清除历史记录或使用此部分的“删除全部内容”不会移除照片。请使用此按钮删除照片。',
+  'settings.note': '清除历史记录或使用此部分的“清除所有数据”不会移除照片。请使用此按钮删除照片。',
   'settings.allDeleted': '所有照片已删除。',
   'age.ago': '{count, plural, =0 {今天} other {{count} 天前}}',
 };

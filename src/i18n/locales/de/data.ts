@@ -81,7 +81,7 @@ export const messages: Record<keyof typeof en, string> = {
   'wipe.doneNone': 'Der in deinem Konto gespeicherte Verlauf wurde geleert. Die Synchronisierung ist aus. Der Verlauf auf diesem Gerät ist unberührt.',
 
   // ── Alles löschen ──────────────────────────────────────────────────────────
-  'all.label': 'Alles löschen',
+  'all.label': 'Alle Daten löschen',
   'all.description': 'Löscht deinen Verlauf, deine Serie, die Gründe für deine Bisse und deine Einstellungen auf diesem Gerät.',
   'all.confirmAria': 'Löschen von allem bestätigen',
   'all.confirm': 'Dadurch werden dein Verlauf, deine Serie, die Gründe für deine Bisse und alle Einstellungen auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.',

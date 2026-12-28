@@ -428,7 +428,10 @@ export function Settings({ onUpgrade }: { onUpgrade?: () => void }) {
   // rule 'settings-privacy-log' finds the sentence in the catalog); any other language has a second message for it
   // (privacy.bodySync), because the rule only knows the English words. This page already asks for the flags
   // (SettingsSlots), so reading one here costs no request.
-  const syncOn = useFeatures().event_sync;
+  const features = useFeatures();
+  const syncOn = features.event_sync;
+  // The Data card (settings/DataSettings.tsx) has its own "Clear all data", which also handles the synced copy.
+  const hasDataCard = features.data_backup || features.event_sync;
   const copy = (text: string) => flagAware(text, flag => flag === 'event_sync' && syncOn);
   const english = getLocale() === 'en';
   const {
@@ -566,40 +569,42 @@ export function Settings({ onUpgrade }: { onUpgrade?: () => void }) {
         </div>
       </Section>
 
-      {/* Danger zone */}
-      <Section title={t('data.title')} icon={Trash2} fullWidth danger>
-        {showConfirm ? (
-          <div className="space-y-3">
-            <p className="text-sm text-alert-600 dark:text-alert-400">{t('data.clearWarning')}</p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => { clearAllData(); setShowConfirm(false); }}
-                className="min-h-11 px-6 font-semibold bg-alert-600 hover:bg-alert-800 rounded-full text-sm text-cream-100 transition-colors"
-              >
-                {t('data.clearConfirm')}
-              </button>
-              <button
-                type="button"
-                autoFocus
-                onClick={() => setShowConfirm(false)}
-                className="min-h-11 px-6 font-semibold border border-stone-300 dark:border-ink-400 hover:bg-stone-100 dark:hover:bg-ink-fill rounded-full text-sm text-stone-700 dark:text-stone-200 transition-colors"
-              >
-                {tc('cancel')}
-              </button>
+      {/* Danger zone: only while the Data card, which has the same control, is not shown */}
+      {!hasDataCard && (
+        <Section title={t('data.title')} icon={Trash2} fullWidth danger>
+          {showConfirm ? (
+            <div className="space-y-3">
+              <p className="text-sm text-alert-600 dark:text-alert-400">{t('data.clearWarning')}</p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => { clearAllData(); setShowConfirm(false); }}
+                  className="min-h-11 px-6 font-semibold bg-alert-600 hover:bg-alert-800 rounded-full text-sm text-cream-100 transition-colors"
+                >
+                  {t('data.clearConfirm')}
+                </button>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => setShowConfirm(false)}
+                  className="min-h-11 px-6 font-semibold border border-stone-300 dark:border-ink-400 hover:bg-stone-100 dark:hover:bg-ink-fill rounded-full text-sm text-stone-700 dark:text-stone-200 transition-colors"
+                >
+                  {tc('cancel')}
+                </button>
+              </div>
             </div>
-          </div>
-        ) : (
-          <button
-            onClick={() => setShowConfirm(true)}
-            type="button"
-            className="inline-flex min-h-11 items-center justify-center gap-2 px-6 font-semibold text-alert-600 dark:text-alert-400 hover:text-alert-800 dark:hover:text-alert-100 bg-alert-100 dark:bg-alert-900/20 hover:bg-alert-100 dark:hover:bg-alert-900/30 border border-alert-400 dark:border-alert-800 rounded-full text-sm transition-colors"
-          >
-            <Trash2 size={14} aria-hidden="true" />
-            {t('data.clearAll')}
-          </button>
-        )}
-      </Section>
+          ) : (
+            <button
+              onClick={() => setShowConfirm(true)}
+              type="button"
+              className="inline-flex min-h-11 items-center justify-center gap-2 px-6 font-semibold text-alert-600 dark:text-alert-400 hover:text-alert-800 dark:hover:text-alert-100 bg-alert-100 dark:bg-alert-900/20 hover:bg-alert-100 dark:hover:bg-alert-900/30 border border-alert-400 dark:border-alert-800 rounded-full text-sm transition-colors"
+            >
+              <Trash2 size={14} aria-hidden="true" />
+              {t('data.clearAll')}
+            </button>
+          )}
+        </Section>
+      )}
 
       </div>
     </div>

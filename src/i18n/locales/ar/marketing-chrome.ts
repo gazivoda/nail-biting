@@ -55,6 +55,7 @@ export const messages: Record<keyof typeof en, string> = {
   'plan.extra': 'دعم ذو أولوية',
   'plan.privacy': 'يعمل الكشف على جهازك؛ ولا تغادره أي بيانات من الكاميرا',
   'pricing.heading': '{pMonthly} شهريًا، أو <mark>{pYearlyShort} سنويًا.</mark>',
+  'pricing.headingLifetime': '{pMonthly} شهريًا، أو <mark>{pYearlyShort} سنويًا،</mark> أو {pLifetimeShort} مرة واحدة.',
   'pricing.lede': 'مجاني لمدة {trialDays, plural, zero {# أيام} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} أولًا، ولا حاجة إلى بطاقة للبدء. تختار خطة عند انتهاء التجربة.',
   'pricing.badge.save': 'أفضل قيمة: وفّر {pSave}',
   'pricing.badge.localized': 'أفضل قيمة',

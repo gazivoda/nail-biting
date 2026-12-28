@@ -108,7 +108,7 @@ export const messages = {
   // ── Settings > Data > Photo diary ───────────────────────────────────────────
   'settings.saved': '{count, plural, =0 {No photos saved.} one {# photo saved, {size} in this browser.} other {# photos saved, {size} in this browser.}}',
   'settings.deleteQuestion': 'Delete all {count, plural, one {# photo} other {# photos}} from this browser?',
-  'settings.note': 'Clearing your history, or "Delete everything" in this section, does not remove photos. Use this button for them.',
+  'settings.note': 'Clearing your history, or "Clear all data" in this section, does not remove photos. Use this button for them.',
   'settings.allDeleted': 'All photos deleted.',
 
   // ── Small helpers ───────────────────────────────────────────────────────────

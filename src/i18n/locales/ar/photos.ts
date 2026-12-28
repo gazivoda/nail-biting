@@ -84,7 +84,7 @@ export const messages: Record<keyof typeof en, string> = {
   'reminder.snooze': 'ليس الآن',
   'settings.saved': '{count, plural, zero {لا توجد صور محفوظة.} one {صورة واحدة محفوظة، {size} في هذا المتصفح.} two {صورتان محفوظتان، {size} في هذا المتصفح.} few {# صور محفوظة، {size} في هذا المتصفح.} many {# صورة محفوظة، {size} في هذا المتصفح.} other {# صورة محفوظة، {size} في هذا المتصفح.}}',
   'settings.deleteQuestion': 'هل تريد حذف {count, plural, zero {# صور} one {صورة واحدة} two {صورتين} few {# صور} many {# صورة} other {# صورة}} من هذا المتصفح؟',
-  'settings.note': 'مسح سجلك أو "مسح كل شيء" في هذا القسم لا يزيل الصور. استخدم هذا الزر لحذفها.',
+  'settings.note': 'مسح سجلك أو "مسح كل البيانات" في هذا القسم لا يزيل الصور. استخدم هذا الزر لحذفها.',
   'settings.allDeleted': 'حُذفت كل الصور.',
   'age.ago': '{count, plural, zero {اليوم} one {قبل يوم واحد} two {قبل يومين} few {قبل {count} أيام} many {قبل {count} يومًا} other {قبل {count} يوم}}',
 };

@@ -55,6 +55,7 @@ export const messages: Record<keyof typeof en, string> = {
   'plan.extra': 'Dukungan prioritas',
   'plan.privacy': 'Deteksi berjalan di perangkatmu; tidak ada data kamera yang keluar',
   'pricing.heading': '{pMonthly} per bulan, atau <mark>{pYearlyShort} per tahun.</mark>',
+  'pricing.headingLifetime': '{pMonthly} per bulan, <mark>{pYearlyShort} per tahun,</mark> atau {pLifetimeShort} sekali bayar.',
   'pricing.lede': 'Gratis {trialDays} hari dulu, tanpa kartu untuk memulai. Kamu memilih paket saat uji coba berakhir.',
   'pricing.badge.save': 'Paling hemat: hemat {pSave}',
   'pricing.badge.localized': 'Paling hemat',

@@ -84,7 +84,7 @@ export const messages: Record<keyof typeof en, string> = {
   'reminder.snooze': 'अभी नहीं',
   'settings.saved': '{count, plural, =0 {कोई फ़ोटो सेव नहीं है।} one {# फ़ोटो सेव है, इस ब्राउज़र में {size}।} other {# फ़ोटो सेव हैं, इस ब्राउज़र में {size}।}}',
   'settings.deleteQuestion': 'इस ब्राउज़र से सभी {count, plural, one {# फ़ोटो} other {# फ़ोटो}} मिटाएं?',
-  'settings.note': 'इतिहास साफ़ करने या इस हिस्से के "सब कुछ मिटाएं" से फ़ोटो नहीं हटतीं। उनके लिए यह बटन इस्तेमाल करें।',
+  'settings.note': 'इतिहास साफ़ करने या इस हिस्से के "सारा डेटा साफ़ करें" से फ़ोटो नहीं हटतीं। उनके लिए यह बटन इस्तेमाल करें।',
   'settings.allDeleted': 'सभी फ़ोटो मिटा दी गईं।',
   'age.ago': '{count, plural, =0 {आज} one {{count} दिन पहले} other {{count} दिन पहले}}',
 };

@@ -74,8 +74,8 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
   // WS9 (flag lifetime_plan): the Lifetime plan is the third card of the same row. Off, the section is what it was.
   const lifetimeOn = useLifetimeOn();
   const priceLine = lifetimeOn ? 'sg-price mt-5 flex flex-wrap items-baseline gap-x-1.5' : 'sg-price mt-5 flex items-baseline gap-1.5';
-  // The headline names the third plan while its card is shown, as the crawler article does (English; shared/flagCopy.js
-  // `lifetimeHeadline`). Off, or in another language, the catalog message is what it was.
+  // The headline names the third plan while its card is shown, as the crawler article does (English: shared/flagCopy.js
+  // `lifetimeHeadline`; other languages: the catalog's `pricing.headingLifetime`). Off, the message is what it was.
   const { locale } = useLocale();
   const headline = lifetimeOn && locale === 'en' ? lifetimeHeadline() : null;
 
@@ -87,7 +87,9 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
         <Heading id="pricing-heading" className="sg-h2">
           {headline
             ? <>{headline.lead}<span className="sg-mark whitespace-nowrap">{headline.mark}</span>{headline.tail}</>
-            : t.rich('pricing.heading', undefined, { mark: chunks => <span className="sg-mark">{chunks}</span> })}
+            : lifetimeOn
+              ? t.rich('pricing.headingLifetime', undefined, { mark: chunks => <span className="sg-mark whitespace-nowrap">{chunks}</span> })
+              : t.rich('pricing.heading', undefined, { mark: chunks => <span className="sg-mark">{chunks}</span> })}
         </Heading>
         <p className="sg-lede mt-4 max-w-2xl">
           {t('pricing.lede')}

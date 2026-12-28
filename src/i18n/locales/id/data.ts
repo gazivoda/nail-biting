@@ -64,7 +64,7 @@ export const messages: Record<keyof typeof en, string> = {
   'wipe.deleting': 'Menghapus…',
   'wipe.doneSome': '{count, plural, other {# kejadian tersinkron}} dihapus dari akunmu. Sinkronisasi mati. Riwayat di perangkat ini tidak tersentuh.',
   'wipe.doneNone': 'Riwayat yang disimpan di akunmu sudah dikosongkan. Sinkronisasi mati. Riwayat di perangkat ini tidak tersentuh.',
-  'all.label': 'Hapus semuanya',
+  'all.label': 'Hapus semua data',
   'all.description': 'Menghapus riwayat, runtunan, alasan gigitan, dan setelanmu di perangkat ini.',
   'all.confirmAria': 'Konfirmasi penghapusan semuanya',
   'all.confirm': 'Ini menghapus riwayat, runtunan, alasan gigitan, dan semua setelan di perangkat ini. Ini tidak bisa diurungkan.',

@@ -84,7 +84,7 @@ export const messages: Record<keyof typeof en, string> = {
   'reminder.snooze': 'ابھی نہیں',
   'settings.saved': '{count, plural, =0 {کوئی تصویر محفوظ نہیں۔} one {# تصویر محفوظ ہے، اس براؤزر میں {size}۔} other {# تصاویر محفوظ ہیں، اس براؤزر میں {size}۔}}',
   'settings.deleteQuestion': 'اس براؤزر سے {count, plural, one {# تصویر} other {تمام # تصاویر}} حذف کریں؟',
-  'settings.note': 'سرگزشت صاف کرنے یا اس حصے کے "سب کچھ مٹائیں" سے تصاویر نہیں ہٹتیں۔ ان کے لیے یہ بٹن استعمال کریں۔',
+  'settings.note': 'سرگزشت صاف کرنے یا اس حصے کے "سارا ڈیٹا صاف کریں" سے تصاویر نہیں ہٹتیں۔ ان کے لیے یہ بٹن استعمال کریں۔',
   'settings.allDeleted': 'تمام تصاویر حذف ہو گئیں۔',
   'age.ago': '{count, plural, =0 {آج} one {{count} دن پہلے} other {{count} دن پہلے}}',
 };

@@ -55,6 +55,7 @@ export const messages: Record<keyof typeof en, string> = {
   'plan.extra': 'प्राथमिकता वाली सहायता',
   'plan.privacy': 'पहचान आपके डिवाइस पर चलती है; कैमरे का कोई डेटा बाहर नहीं जाता',
   'pricing.heading': '{pMonthly} प्रति माह, या <mark>{pYearlyShort} प्रति वर्ष।</mark>',
+  'pricing.headingLifetime': '{pMonthly} प्रति माह, <mark>{pYearlyShort} प्रति वर्ष</mark> या सिर्फ़ एक बार {pLifetimeShort}।',
   'pricing.lede': 'पहले {trialDays} दिन मुफ़्त, और शुरू करने के लिए कार्ड नहीं चाहिए। ट्रायल खत्म होने पर आप प्लान चुनते हैं।',
   'pricing.badge.save': 'सबसे किफ़ायती: {pSave} की बचत',
   'pricing.badge.localized': 'सबसे किफ़ायती',
