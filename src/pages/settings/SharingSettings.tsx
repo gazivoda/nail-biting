@@ -282,7 +282,7 @@ export function SharingCardView(p: SharingCardViewProps) {
                   id={expiryId}
                   value={p.form.expiresInDays === null ? 'none' : String(p.form.expiresInDays)}
                   onChange={e => p.onExpiry(e.target.value === 'none' ? null : (Number(e.target.value) as ExpiryChoice))}
-                  className={field}
+                  className={`sg-select ${field}`}
                 >
                   {EXPIRY_OPTIONS.map(o => (
                     <option key={String(o.value)} value={o.value === null ? 'none' : String(o.value)}>{o.label}</option>

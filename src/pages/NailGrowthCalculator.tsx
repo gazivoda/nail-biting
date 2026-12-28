@@ -77,7 +77,7 @@ export function NailGrowthCalculator() {
                 id="growth-kind"
                 value={kind}
                 onChange={e => setKind(e.target.value as NailKind)}
-                className="mt-2 w-full rounded-xl border border-[color:var(--sg-rule)] bg-white px-4 py-3 text-[color:var(--sg-ink)]"
+                className="sg-select mt-2 w-full rounded-xl border border-[color:var(--sg-rule)] bg-white px-4 py-3 text-[color:var(--sg-ink)]"
               >
                 <option value="fingernail">Fingernail</option>
                 <option value="toenail">Toenail</option>

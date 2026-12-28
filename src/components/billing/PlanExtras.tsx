@@ -14,6 +14,8 @@ import { completedTransactionId, onPaddleEvent, openGiftCheckout, paddleAvailabl
 import { useLocalizedPrices } from '../../billing/prices';
 import { useGiftDays } from '../../billing/useGiftInfo';
 import { useFeature } from '../../features/useFeature';
+import { useLocale } from '../../i18n/hooks';
+import { priceInPageStyle } from '../../i18n/marketing/paddlePrice';
 import { PriceLine } from './LifetimeCard';
 
 export function PlanExtras() {
@@ -30,7 +32,8 @@ export function PlanExtras() {
 function GiftBand() {
   const days = useGiftDays();
   const prices = useLocalizedPrices([PRICE_IDS.gift], { always: true });
-  const price = prices[PRICE_IDS.gift]?.total;
+  const { locale } = useLocale();
+  const price = priceInPageStyle(prices[PRICE_IDS.gift], locale);
   const [state, setState] = useState<GiftState>('idle');
 
   async function buy() {

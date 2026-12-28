@@ -57,7 +57,7 @@ export function CompareView({ photos, loadBlob, initialPosition = 50 }: CompareV
             id={beforeSelectId}
             value={beforeId}
             onChange={e => setPicked(p => ({ ...p, before: e.target.value }))}
-            className="mt-1 block min-h-11 w-full rounded-full border border-stone-300 bg-white px-4 text-sm font-normal text-stone-900 dark:border-ink-400 dark:bg-ink-fill dark:text-stone-100"
+            className="sg-select mt-1 block min-h-11 w-full rounded-full border border-stone-300 bg-white px-4 text-sm font-normal text-stone-900 dark:border-ink-400 dark:bg-ink-fill dark:text-stone-100"
           >
             {options.map(p => <option key={p.id} value={p.id}>{dateLabel(p.takenAt)}</option>)}
           </select>
@@ -68,7 +68,7 @@ export function CompareView({ photos, loadBlob, initialPosition = 50 }: CompareV
             id={afterSelectId}
             value={afterId}
             onChange={e => setPicked(p => ({ ...p, after: e.target.value }))}
-            className="mt-1 block min-h-11 w-full rounded-full border border-stone-300 bg-white px-4 text-sm font-normal text-stone-900 dark:border-ink-400 dark:bg-ink-fill dark:text-stone-100"
+            className="sg-select mt-1 block min-h-11 w-full rounded-full border border-stone-300 bg-white px-4 text-sm font-normal text-stone-900 dark:border-ink-400 dark:bg-ink-fill dark:text-stone-100"
           >
             {options.map(p => <option key={p.id} value={p.id}>{dateLabel(p.takenAt)}</option>)}
           </select>

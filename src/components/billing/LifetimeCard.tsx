@@ -8,6 +8,8 @@
 // bundle of the landing page: this card only needs the small "plans" catalog scope.
 
 import { ArrowRight } from 'lucide-react';
+import { useLocale } from '../../i18n/hooks';
+import { priceInPageStyle } from '../../i18n/marketing/paddlePrice';
 import { useT } from '../../i18n/scopes/plans';
 import { useSignInHref } from '../../auth/useSignInProviders';
 import { PRICE_IDS } from '../../billing/env';
@@ -28,7 +30,8 @@ export function LifetimeCard({ featured = false, className = '' }: { featured?: 
   const t = useT();
   const signIn = useSignInHref();
   const prices = useLocalizedPrices([PRICE_IDS.lifetime], { always: true });
-  const price = prices[PRICE_IDS.lifetime]?.total;
+  const { locale } = useLocale();
+  const price = priceInPageStyle(prices[PRICE_IDS.lifetime], locale);
   return (
     <div className={`sg-plate flex flex-col p-7 sm:p-8${featured ? ' relative' : ''}${className ? ` ${className}` : ''}`}>
       {featured && (
@@ -43,7 +46,8 @@ export function LifetimeCard({ featured = false, className = '' }: { featured?: 
       </p>
       <a
         href={signIn}
-        rel="nofollow"
+        target="_blank"
+        rel="nofollow noopener noreferrer"
         onClick={() => track('trial_click', 'pricing_lifetime')}
         className="sg-btn sg-btn-ink group mt-8 w-full"
       >
