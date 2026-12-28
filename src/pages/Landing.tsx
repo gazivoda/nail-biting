@@ -212,8 +212,8 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 // The click gate. `HeroDemo` is behind `lazy()` and is only
                 // ever referenced above, so a page view fetches no chunk, no
                 // WebAssembly and no MediaPipe model.
-                <figure className="relative w-full">
-                  <span className="sg-sticker sg-sticker-lime -start-3 -top-8 sm:-start-5">{t('hero.sticker.trial')}</span>
+                <figure className="relative w-full max-sm:mt-3">
+                  <span className="sg-sticker sg-sticker-lime -start-3 -top-11 sm:-start-5">{t('hero.sticker.trial')}</span>
                   <span className="sg-sticker sg-sticker-white bottom-16 -end-2 max-w-[13rem] !whitespace-normal !rounded-3xl text-center leading-tight max-sm:hidden sm:-end-4">{t('hero.sticker.privacy')}</span>
                   {/* src, srcSet and sizes come from shared/heroShot.js: server.js preloads the same candidates from the HTML. */}
                   <img
@@ -225,7 +225,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                     fetchPriority="high"
                     decoding="async"
                     alt={t('hero.shot.alt')}
-                    className="w-full rounded-3xl"
+                    className="w-full rounded-xl sm:rounded-3xl"
                   />
                   <figcaption className="sg-note mt-3">
                     {t('hero.shot.caption')}

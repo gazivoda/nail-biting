@@ -694,6 +694,9 @@ html:not([lang='en']) .sg-page footer nav[aria-label] a { overflow-wrap: anywher
     radial-gradient(circle calc(var(--bite) * 0.5) at calc(100% - var(--bite) * 1.35) calc(var(--bite) * -0.05), #0000 98%, #000),
     radial-gradient(circle calc(var(--bite) * 0.45) at calc(100% + var(--bite) * 0.05) calc(var(--bite) * 1.4), #0000 98%, #000);
   mask-composite: intersect;
+  /* Repeated, the mask's far edge showed as a hairline round the notch at some zoom levels. */
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 /* Right to left, text starts in the top-right corner, so the notch moves to the top-left. */
 [dir='rtl'] .bite {
@@ -718,6 +721,17 @@ html:not([lang='en']) .sg-page footer nav[aria-label] a { overflow-wrap: anywher
   border-radius: 0.15em; padding-inline: 0.06em; margin-inline: -0.06em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+
+/* A select in one of the site's rounded fields. The browser draws its own arrow hard against the edge, where the round
+   corner cuts it, so this draws one inside the padding. */
+.sg-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237d8b83' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-inline-end: 2.5rem !important;
+}
+[dir='rtl'] .sg-select { background-position: left 0.9rem center; }
 
 /* Stickers: slightly crooked pills that sit over a corner of something real. */
 .sg-sticker {

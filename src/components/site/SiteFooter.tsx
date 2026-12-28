@@ -54,7 +54,7 @@ export function SiteFooter({ cta = true, ctaSource, page }: { cta?: boolean; cta
               <a href={paths.about} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.aboutPage')}</a>
               <a href="mailto:hello@stopbiting.today" className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.contact')}</a>
             </div>
-            <div className="flex flex-col items-start">
+            <div className="flex flex-col items-start [&>a]:py-2 [&>a]:leading-snug">
               <a href="/editorial-policy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.editorial')}</a>
               <a href="/privacy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.privacy')}</a>
               <a href="/terms-and-conditions" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.terms')}</a>
