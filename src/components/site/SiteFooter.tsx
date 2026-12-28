@@ -40,22 +40,29 @@ export function SiteFooter({ cta = true, ctaSource, page }: { cta?: boolean; cta
             <LanguageSwitcher page={page} variant="footer" />
             {locale !== 'en' && <p className="sg-small mt-3">{t('footer.englishOnly')}</p>}
           </div>
-          {/* Written out one by one: these eight hrefs are the site's fixed
-              legal and navigational surface, and spelling them as real
-              attributes keeps them greppable. The links after them are the
-              feature pages that are open right now, from the server. */}
-          <nav aria-label={t('footer.nav')} className="grid grid-cols-2 gap-x-10 text-[0.9375rem] font-semibold text-[color:var(--sg-ink-2)]">
-            <a href={paths.home} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.home')}</a>
-            <a href="/blog" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.blog')}</a>
-            <a href={`${paths.home}#pricing`} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.pricing')}</a>
-            <a href="mailto:hello@stopbiting.today" className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.contact')}</a>
-            <a href="/editorial-policy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.editorial')}</a>
-            <a href="/privacy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.privacy')}</a>
-            <a href="/terms-and-conditions" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.terms')}</a>
-            <a href="/refund-policy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.refund')}</a>
-            {gatedLinks.map(({ href, label }) => (
-              <a key={href} href={href} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{label}</a>
-            ))}
+          {/* Written out one by one: these hrefs are the site's fixed navigational
+              and legal surface, and spelling them as real attributes keeps them
+              greppable. The pages of the site stand in the first column, the small
+              print in the second; the links after it are the feature pages that are
+              open right now, from the server. */}
+          <nav aria-label={t('footer.nav')} className="-mt-1.5 grid grid-cols-2 items-start gap-x-10 text-[0.9375rem] font-semibold text-[color:var(--sg-ink-2)] lg:gap-x-20">
+            <div className="flex flex-col items-start">
+              <a href={paths.home} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.home')}</a>
+              <a href={paths.how} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.how')}</a>
+              <a href={`${paths.home}#pricing`} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.pricing')}</a>
+              <a href="/blog" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.blog')}</a>
+              <a href={paths.about} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.aboutPage')}</a>
+              <a href="mailto:hello@stopbiting.today" className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.contact')}</a>
+            </div>
+            <div className="flex flex-col items-start">
+              <a href="/editorial-policy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.editorial')}</a>
+              <a href="/privacy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.privacy')}</a>
+              <a href="/terms-and-conditions" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.terms')}</a>
+              <a href="/refund-policy" {...english} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{t('footer.refund')}</a>
+              {gatedLinks.map(({ href, label }) => (
+                <a key={href} href={href} className="inline-flex min-h-11 items-center hover:text-[color:var(--sg-ink)]">{label}</a>
+              ))}
+            </div>
           </nav>
         </div>
         <p aria-hidden="true" className="sg-tagline mt-12 select-none font-display text-[clamp(3.5rem,13vw,11rem)] font-extrabold leading-[0.85] tracking-[-0.06em] text-[color:var(--c-signal)]">{t('footer.tagline')}</p>

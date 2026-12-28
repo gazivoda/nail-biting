@@ -32,7 +32,7 @@ export function About() {
         <PageHero className="mb-14">
         {/* Breadcrumb */}
         <nav aria-label={c('bc.label')} className="sg-note mb-8 flex items-center gap-2">
-          <a href={paths.home} className="hover:text-[color:var(--sg-ink)]">{c('bc.home')}</a>
+          <a href={paths.home} className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">{c('bc.home')}</a>
           <span aria-hidden="true">/</span>
           <span className="text-[color:var(--sg-ink)]">{t('bc.about')}</span>
         </nav>
@@ -120,7 +120,7 @@ export function About() {
         </div>
       </main>
 
-      <SiteFooter page="about" />
+      <SiteFooter page="about" cta={false} />
     </div>
   );
 }

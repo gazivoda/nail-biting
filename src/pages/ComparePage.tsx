@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SiteHeader } from '../components/site/SiteHeader';
 import { SiteFooter } from '../components/site/SiteFooter';
 import { PageHero } from '../components/site/PageHero';
+import { HtmlBlock } from '../components/site/HtmlBlock';
 import { TrialButton } from '../components/site/TrialButton';
 import { useTheme } from '../hooks/useTheme';
 import { PAGE_MAP, type PageContent } from '../data/comparePages';
@@ -147,11 +148,11 @@ export function ComparePageView({ path, content }: Props & { content: PageConten
 
         <PageHero className="mb-10 -mx-1 sm:mx-0">
         <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
-          <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
+          <a href="/" className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">Home</a>
           <span aria-hidden="true">/</span>
           {hasHub && (
             <>
-              <a href={breadcrumbHref} className="hover:text-[color:var(--sg-ink)]">{breadcrumbLabel}</a>
+              <a href={breadcrumbHref} className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">{breadcrumbLabel}</a>
               <span aria-hidden="true">/</span>
             </>
           )}
@@ -179,15 +180,7 @@ export function ComparePageView({ path, content }: Props & { content: PageConten
               {section.body.split('\n\n').map((para, i) => (
                 <p key={i} className="sg-body mb-4">{para}</p>
               ))}
-              {section.html && (
-                <div
-                  className="mt-4 overflow-x-auto blog-html-block"
-                  role="region"
-                  aria-label={`${section.heading}, scrolls sideways on small screens`}
-                  tabIndex={0}
-                  dangerouslySetInnerHTML={{ __html: section.html }}
-                />
-              )}
+              {section.html && <HtmlBlock html={section.html} heading={section.heading} />}
             </section>
           ))}
         </article>

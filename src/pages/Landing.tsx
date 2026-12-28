@@ -146,7 +146,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
           <div className="sg-container">
           <div className="sg-hero sg-dark bite relative grid items-start gap-12 overflow-hidden p-6 pb-10 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-14">
             <Rings className="-bottom-72 -start-72 h-[44rem] w-[44rem]" />
-            <div className="relative lg:col-span-6 lg:pt-4">
+            <div className="relative min-w-0 lg:col-span-6 lg:pt-4">
               {authError && (
                 <div role="alert" className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-[color:var(--sg-rule)] bg-white/10 px-4 py-3">
                   <p className="sg-small flex-1 text-[color:var(--sg-ink)]">{authErrorMessage(authError)}</p>
@@ -169,7 +169,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 {phone || demoStarted ? (
                   <a href="#how" className="sg-link inline-flex min-h-11 items-center">{t('hero.howLink')}</a>
                 ) : (
-                  <button type="button" onClick={startDemoFromHero} className="sg-btn sg-btn-ink">
+                  <button type="button" onClick={startDemoFromHero} className="sg-btn sg-btn-ink max-w-full">
                     <Camera size={18} aria-hidden="true" />
                     {t('hero.demoButton')}
                   </button>
@@ -192,7 +192,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 then the real detector runs in its place. The heading and
                 paragraph render on page view: they are the crawler-visible
                 copy mirrored in server.js and must not hide behind the click. */}
-            <div ref={demoColumnRef} className="relative flex flex-col items-start lg:col-span-6">
+            <div ref={demoColumnRef} className="relative flex min-w-0 flex-col items-start lg:col-span-6">
               {demoStarted ? (
                 <div className="w-full">
                   <Suspense
@@ -213,8 +213,8 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 // ever referenced above, so a page view fetches no chunk, no
                 // WebAssembly and no MediaPipe model.
                 <figure className="relative w-full">
-                  <span className="sg-sticker sg-sticker-lime -start-3 -top-4 sm:-start-5">{t('hero.sticker.trial')}</span>
-                  <span className="sg-sticker sg-sticker-white bottom-10 -end-2 max-w-[13rem] !whitespace-normal !rounded-3xl text-center leading-tight max-sm:hidden sm:-end-4">{t('hero.sticker.privacy')}</span>
+                  <span className="sg-sticker sg-sticker-lime -start-3 -top-8 sm:-start-5">{t('hero.sticker.trial')}</span>
+                  <span className="sg-sticker sg-sticker-white bottom-16 -end-2 max-w-[13rem] !whitespace-normal !rounded-3xl text-center leading-tight max-sm:hidden sm:-end-4">{t('hero.sticker.privacy')}</span>
                   {/* src, srcSet and sizes come from shared/heroShot.js: server.js preloads the same candidates from the HTML. */}
                   <img
                     src={HERO_SHOT.src}
@@ -255,7 +255,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                       className="sg-btn sg-btn-ink mt-5"
                     >
                       <Camera size={18} aria-hidden="true" />
-                      {t('demo.start')}
+                      {t('hero.demoButton')}
                     </button>
                   </>
                 )}
@@ -324,7 +324,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
               </p>
             </div>
             <figure className="relative mx-auto w-full max-w-[16rem] sm:max-w-[20rem] lg:col-span-4 lg:col-start-8">
-              <span className="sg-sticker sg-sticker-ember -start-6 top-28 max-sm:hidden sm:-start-14">{t('history.sticker')}</span>
+              <span className="sg-sticker sg-sticker-ember top-36 end-full -me-3 max-sm:hidden">{t('history.sticker')}</span>
               <img
                 src="/shots/app-history-390.webp"
                 width={390}
@@ -392,7 +392,7 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
                 </p>
                 <p className="sg-body">
                   {t.rich('science.p3', undefined, {
-                    link: chunks => <a href="https://www.bfrb.org/" target="_blank" rel="noopener noreferrer" className="sg-link">{chunks}</a>,
+                    link: chunks => <a href="https://iocdf.org/find-help/" target="_blank" rel="noopener noreferrer" className="sg-link">{chunks}</a>,
                   })}
                 </p>
               </div>

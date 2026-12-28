@@ -57,7 +57,7 @@ export function PricingPage() {
 
       <main id="main" className="sg-container pt-28 pb-20 lg:pt-32">
         <nav aria-label={c('bc.label')} className="sg-note mb-8 flex items-center gap-2">
-          <a href={paths.home} className="hover:text-[color:var(--sg-ink)]">{c('bc.home')}</a>
+          <a href={paths.home} className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">{c('bc.home')}</a>
           <span aria-hidden="true">/</span>
           <span className="text-[color:var(--sg-ink)]">{t('bc.pricing')}</span>
         </nav>
@@ -66,7 +66,7 @@ export function PricingPage() {
 
         <PlanExtras />{/* WS9: lifetime and gift (flags lifetime_plan, gift_plan); nothing while they are off */}
 
-        <div className="mx-auto mt-20 grid max-w-4xl gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-20 grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Mirrors the "What every plan includes" list in the server-injected prose. */}
           <section aria-labelledby="plan-includes-heading" className="lg:col-span-5">
             <h2 id="plan-includes-heading" className="sg-h3">{t('includes.heading')}</h2>
@@ -97,9 +97,9 @@ export function PricingPage() {
         </div>
 
         {/* Real quotes are written in English; they are not shown next to a translated page. */}
-        {locale === 'en' && <Testimonials className="mx-auto mt-20 max-w-4xl" container={false} />}
+        {locale === 'en' && <Testimonials className="mt-20 max-w-6xl" container={false} />}
 
-        <div className="mx-auto mt-20 flex max-w-4xl flex-col items-start gap-4 border-t border-[color:var(--sg-rule)] pt-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-20 flex max-w-6xl flex-col items-start gap-4 border-t border-[color:var(--sg-rule)] pt-10 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="sg-h3">{t('cta.heading')}</p>
             <p className="sg-small mt-1">
@@ -113,7 +113,7 @@ export function PricingPage() {
         </div>
       </main>
 
-      <SiteFooter page="pricing" />
+      <SiteFooter page="pricing" cta={false} />
     </div>
   );
 }

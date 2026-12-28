@@ -20,7 +20,6 @@ export const messages: Record<keyof typeof en, string> = {
 
   'demo.heading': 'Prueba el detector ahora mismo',
   'demo.intro': 'El mismo detector que usa la app, con tu propia cámara, antes de registrarte en nada.',
-  'demo.start': 'Probar la demo en vivo',
   'demo.small': 'Funciona con tu propia cámara durante 60 segundos, sin cuenta. Tu navegador te pedirá primero acceso a la cámara. Activa el sonido. Se descargan una sola vez unos 20 MB de modelos de IA; después, ningún video sale de la página.',
   'demo.loading': 'Descargando modelos de IA (~20 MB, una sola vez)…',
 
@@ -55,7 +54,7 @@ export const messages: Record<keyof typeof en, string> = {
   'science.heading': 'Por qué una alarma funciona cuando la <mark>fuerza de voluntad</mark> no',
   'science.p1': 'Morderse las uñas funciona en piloto automático: cuando te das cuenta, ya lo estás haciendo. Por eso el esmalte amargo y la fuerza de voluntad rara vez funcionan a largo plazo. El método con más respaldo, el entrenamiento de reversión de hábito, empieza con un paso difícil: darte cuenta cada vez.',
   'science.p2': 'En una consulta, un terapeuta te daría un toque en el hombro. La alarma es ese toque, disponible todo el día mientras trabajas. Lo que haces después (apoyar las palmas planas, apretar el puño) es la otra mitad del método, y depende de ti.',
-  'science.p3': 'Una app no es un profesional clínico. Si morderte las uñas es grave o te angustia, la <link>TLC Foundation for Body-Focused Repetitive Behaviors</link> publica una lista de terapeutas con formación en conductas repetitivas centradas en el cuerpo (BFRB).',
+  'science.p3': 'Una app no es un profesional clínico. Si morderte las uñas es grave o te angustia, la <link>International OCD Foundation</link> publica una lista de terapeutas que tratan el TOC y los trastornos relacionados.',
   'science.guideLink': 'Lee la guía del entrenamiento de reversión de hábito (en inglés)',
   'science.stat1': 'Entre <strong>el 20 y el 30 % de los adultos</strong> se muerden las uñas de forma crónica (Halteh, Scher y Lipner, 2017).',
   'science.stat2': 'En el ensayo emblemático de reversión de hábito, los recuentos diarios de los propios participantes bajaron <strong>alrededor de un 99 % en cinco meses</strong> (Azrin, Nunn y Frantz, 1980). Ese ensayo contaba con un terapeuta que enseñaba el método y con personas que lo practicaban a diario. La app se encarga de la parte de darte cuenta; el resto sigue dependiendo de ti.',

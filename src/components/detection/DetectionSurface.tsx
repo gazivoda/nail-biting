@@ -61,7 +61,7 @@ export function DetectionSurface({
       <AlertOverlay visible={showFlash} />
 
       <div
-        className={`relative bg-stone-100 dark:bg-ink-50 ${flush ? 'rounded-none' : 'rounded-2xl'} overflow-hidden border-2 transition-colors duration-300 ${
+        className={`relative ${showFeed && status === 'loading' ? 'bg-stone-900' : 'bg-stone-100 dark:bg-ink-50'} ${flush ? 'rounded-none' : 'rounded-2xl'} overflow-hidden border-2 transition-colors duration-300 ${
           isAlerting
             ? 'border-alert-400'
             : 'border-transparent'
@@ -82,8 +82,8 @@ export function DetectionSurface({
         {/* Hidden feed placeholder — detection is active, wave shows real events */}
         {cameraFailed && (
           <div role="alert" className="w-full aspect-video flex flex-col items-center justify-center gap-4 bg-stone-900 dark:bg-ink-50 px-6 text-center">
-            <p className="flex max-w-sm items-start gap-2 text-sm leading-relaxed text-stone-100">
-              <AlertTriangle size={15} className="mt-0.5 flex-shrink-0 text-alert-400" aria-hidden="true" />
+            <p className="flex max-w-sm flex-col items-center gap-2 text-sm leading-relaxed text-stone-100">
+              <AlertTriangle size={20} className="flex-shrink-0 text-alert-400" aria-hidden="true" />
               <span>{failure}</span>
             </p>
             {onRetry && (

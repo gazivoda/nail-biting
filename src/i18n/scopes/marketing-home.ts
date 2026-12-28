@@ -37,7 +37,6 @@ export const messages = {
   // ── Live demo (the heading and paragraph render on page view; the demo itself is in marketing-demo) ──
   'demo.heading': 'Try the detector right now',
   'demo.intro': 'The same detector the app uses, on your own camera, before you sign up for anything.',
-  'demo.start': 'Try the live demo',
   'demo.small': 'Runs on your own camera for 60 seconds, no account needed. Your browser will ask for camera access first. Turn your sound on. About 20 MB of AI models download once; after that, no video leaves the page.',
   'demo.loading': 'Downloading AI models (~20 MB, one time)…',
 
@@ -76,7 +75,7 @@ export const messages = {
   'science.heading': "Why an alarm works when <mark>willpower</mark> doesn't",
   'science.p1': "Nail biting runs on autopilot: by the time you notice, you're already doing it. That is why bitter polish and willpower rarely stick. The method with the strongest evidence, habit reversal training, starts with one hard step: noticing every time.",
   'science.p2': "In a clinic, a therapist would tap your shoulder. The alarm is that tap, available all day while you work. What you do next (press your palms flat, clench a fist) is the other half of the method, and it's yours.",
-  'science.p3': 'An app is not a clinician. For severe or distressing biting, the <link>TLC Foundation for Body-Focused Repetitive Behaviors</link> lists BFRB-informed therapists.',
+  'science.p3': 'An app is not a clinician. For severe or distressing biting, the <link>International OCD Foundation</link> lists therapists who treat OCD and related disorders.',
   'science.guideLink': 'Read the habit reversal training guide',
   'science.stat1': 'Somewhere <strong>between 20 and 30% of adults</strong> bite their nails chronically (Halteh, Scher & Lipner, 2017).',
   'science.stat2': "In the landmark habit reversal trial, participants' own daily counts fell by <strong>about 99% over five months</strong> (Azrin, Nunn & Frantz, 1980). That trial had a therapist teaching the method and people practising it every day. The app does the noticing part; the rest is still yours.",

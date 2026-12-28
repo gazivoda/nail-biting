@@ -32,7 +32,7 @@ export function TrialButton({ tone = 'solid', size = 'md', source = 'cta_button'
       className={className}
     >
       {size === 'sm' ? t('trial.startShort') : t('trial.start')}
-      <ArrowRight size={size === 'sm' ? 15 : 18} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
+      <ArrowRight size={size === 'sm' ? 15 : 18} aria-hidden="true" className={`transition-transform duration-150 group-hover:translate-x-0.5 ${size === 'sm' ? 'max-sm:hidden' : ''}`} />
     </a>
   );
 

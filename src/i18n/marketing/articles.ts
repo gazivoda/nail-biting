@@ -171,7 +171,7 @@ export function buildHome(tr: Translator, locale: SiteLocale, ctx: HomeContext):
     `<h3>${e(h('how.before'))}</h3><ul>${['how.b1', 'how.b2', 'how.b3', 'how.b4'].map(k => `<li>${e(h(k))}</li>`).join('')}<li>${html('how.b5')}</li></ul></section>` +
     // science
     `<section><h2>${e(h('science.heading'))}</h2><p>${e(h('science.p1'))}</p><p>${e(h('science.p2'))}</p>` +
-    `<p>${html('science.p3', { link: inner => `<a href="https://www.bfrb.org/">${inner}</a>` })}</p>` +
+    `<p>${html('science.p3', { link: inner => `<a href="https://iocdf.org/find-help/">${inner}</a>` })}</p>` +
     `<p><a href="/blog/habit-reversal-training-guide" lang="en">${e(h('science.guideLink'))}</a></p>` +
     `<p>${html('science.stat1', strong)}</p><p>${html('science.stat2', strong)}</p>` +
     `<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/7436976/">${e(h('science.ref1'))} ${e(h('science.pubmed'))}</a></li>` +

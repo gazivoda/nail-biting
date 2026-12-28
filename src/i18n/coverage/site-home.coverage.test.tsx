@@ -165,7 +165,7 @@ describe('home page, English', () => {
       'Made for a laptop or desktop with a webcam.',
       'Detection runs on your device and sends no camera data while it runs. Sign in with Google (it opens in a new tab). Cancel anytime.',
       `${TRIAL_DAYS_TEXT} free, no card`, 'No camera data is sent while it runs',
-      'Try the detector right now', 'The same detector the app uses, on your own camera, before you sign up for anything.', 'Try the live demo',
+      'Try the detector right now', 'The same detector the app uses, on your own camera, before you sign up for anything.', 'Try the 60-second demo',
       'A habit loop, <span class="sg-mark">broken</span> in three moves', 'Notice', 'Interrupt', 'Replace',
       'Every catch ends up in <span class="sg-mark">History</span>',
       'Sign in with Google (it opens in a new tab), allow the camera, and get on with your work. When your hand reaches your mouth, it goes off. That&#x27;s the whole setup.',

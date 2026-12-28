@@ -11,6 +11,7 @@ export const messages: Record<keyof typeof en, string> = {
   'nav.faq': 'FAQ',
   'nav.blog': 'Blog',
   'nav.signin': 'Anmelden',
+  'nav.menu': 'Menü',
 
   'bc.label': 'Brotkrümelnavigation',
   'bc.home': 'Startseite',
@@ -36,6 +37,8 @@ export const messages: Record<keyof typeof en, string> = {
 
   'footer.nav': 'Navigation im Seitenfuß',
   'footer.home': 'Startseite',
+  'footer.how': 'So funktioniert es',
+  'footer.aboutPage': 'Über uns',
   'footer.blog': 'Blog',
   'footer.pricing': 'Preise',
   'footer.contact': 'Kontakt',

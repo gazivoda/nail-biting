@@ -188,7 +188,7 @@ describe('site chrome and pricing, English', () => {
       'How do payments work?', 'Payments are handled by Paddle, a secure merchant of record. Stop Biting never sees or stores your card details.',
       'Can I cancel anytime?', 'Yes. Cancel anytime from the app settings and you keep access until the end of the paid period. See the <a href="/refund-policy" class="sg-link">refund policy</a> for details.',
       `Try it free for ${TRIAL_DAYS_TEXT}.`, 'No card to start. Curious first? Read <a href="/how-it-works" class="sg-link">how the detection works</a>, or <a href="/tools/nail-biting-cost-calculator" class="sg-link">work out what biting costs you</a>.',
-      '<a href="/" class="hover:text-[color:var(--sg-ink)]">Home</a>',
+      '<a href="/" class="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">Home</a>',
     ]) expect(html, s).toContain(s);
   });
 

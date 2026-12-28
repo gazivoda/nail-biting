@@ -195,6 +195,8 @@ export function OnboardingTour() {
     localStorage.setItem(TOUR_KEY, '1');
     doneRef.current = true;
     setStep(-1);
+    // The steps scrolled the page around: hand it back from the top.
+    document.querySelector('main h1')?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
   };
 
   const next = () => {

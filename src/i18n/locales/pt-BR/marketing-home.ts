@@ -20,7 +20,6 @@ export const messages: Record<keyof typeof en, string> = {
 
   'demo.heading': 'Teste o detector agora mesmo',
   'demo.intro': 'O mesmo detector que o app usa, na sua própria câmera, antes de você se cadastrar em qualquer coisa.',
-  'demo.start': 'Testar a demonstração ao vivo',
   'demo.small': 'Roda na sua própria câmera por 60 segundos, sem conta. Seu navegador vai pedir acesso à câmera primeiro. Ligue o som. Cerca de 20 MB de modelos de IA são baixados uma única vez; depois disso, nenhum vídeo sai da página.',
   'demo.loading': 'Baixando modelos de IA (~20 MB, uma única vez)…',
 
@@ -55,7 +54,7 @@ export const messages: Record<keyof typeof en, string> = {
   'science.heading': 'Por que um alarme funciona quando a <mark>força de vontade</mark> não',
   'science.p1': 'Roer as unhas roda no piloto automático: quando você percebe, já está fazendo. É por isso que esmalte amargo e força de vontade raramente se sustentam. O método com a evidência mais forte, o treinamento de reversão de hábito, começa com um passo difícil: perceber toda vez.',
   'science.p2': 'Em um consultório, um terapeuta daria um toque no seu ombro. O alarme é esse toque, disponível o dia todo enquanto você trabalha. O que você faz depois (apoiar as palmas planas, fechar o punho) é a outra metade do método, e depende de você.',
-  'science.p3': 'Um app não substitui um profissional de saúde. Para casos graves ou que causam sofrimento, a <link>TLC Foundation for Body-Focused Repetitive Behaviors</link> reúne uma lista de terapeutas com experiência em comportamentos repetitivos focados no corpo (BFRB).',
+  'science.p3': 'Um app não substitui um profissional de saúde. Para casos graves ou que causam sofrimento, a <link>International OCD Foundation</link> reúne uma lista de terapeutas que tratam TOC e transtornos relacionados.',
   'science.guideLink': 'Leia o guia do treinamento de reversão de hábito (em inglês)',
   'science.stat1': 'Entre <strong>20 e 30% dos adultos</strong> roem as unhas de forma crônica (Halteh, Scher & Lipner, 2017).',
   'science.stat2': 'No estudo de referência sobre reversão de hábito, a contagem diária dos próprios participantes caiu <strong>cerca de 99% ao longo de cinco meses</strong> (Azrin, Nunn & Frantz, 1980). Nesse estudo, um terapeuta ensinava o método e as pessoas o praticavam todos os dias. O app faz a parte de perceber; o resto continua dependendo de você.',

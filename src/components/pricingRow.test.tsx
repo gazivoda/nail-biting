@@ -90,7 +90,7 @@ describe('pricing row', () => {
   it('says the third price in the headline when the card is shown, with the yearly plan still marked', () => {
     h.flags.add('lifetime_plan');
     setLifetime('pri_life');
-    expect(heading(html())).toBe('$2.99 a month, <span class="sg-mark">$29 a year,</span> or $99 once.');
-    expect(renderToStaticMarkup(<PricingSection headingAs="h1" />)).toContain('<h1 id="pricing-heading" class="sg-h2">$2.99 a month, <span class="sg-mark">$29 a year,</span> or $99 once.</h1>');
+    expect(heading(html())).toBe('$2.99 a month, <span class="sg-mark whitespace-nowrap">$29 a year,</span> or $99 once.');
+    expect(renderToStaticMarkup(<PricingSection headingAs="h1" />)).toContain('<h1 id="pricing-heading" class="sg-h2">$2.99 a month, <span class="sg-mark whitespace-nowrap">$29 a year,</span> or $99 once.</h1>');
   });
 });

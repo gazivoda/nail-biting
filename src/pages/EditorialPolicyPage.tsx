@@ -25,9 +25,9 @@ export function AuthorBox({ policyLink = true }: { policyLink?: boolean }) {
         {` (${AUTHOR_BIO.role}). ${AUTHOR_BIO.bio}`}
       </p>
       <p className="sg-small mt-3 flex flex-wrap gap-x-5 gap-y-2">
-        <a href="/about" className="sg-link">More about Igor and why he built this</a>
+        <a href="/about" className="sg-link inline-flex min-h-11 items-center">More about Igor and why he built this</a>
         {policyLink && (
-          <a href={EDITORIAL_POLICY_PATH} className="sg-link">Editorial policy and corrections</a>
+          <a href={EDITORIAL_POLICY_PATH} className="sg-link inline-flex min-h-11 items-center">Editorial policy and corrections</a>
         )}
       </p>
     </footer>

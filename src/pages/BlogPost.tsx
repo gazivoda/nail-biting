@@ -9,6 +9,7 @@ import { TAG_PILL } from '../components/blog/tagPill';
 import { SiteHeader } from '../components/site/SiteHeader';
 import { SiteFooter } from '../components/site/SiteFooter';
 import { PageHero } from '../components/site/PageHero';
+import { HtmlBlock } from '../components/site/HtmlBlock';
 import { BlogMidCta } from '../components/site/BlogMidCta';
 import { midCtaAfterIndex, midCtaEligible } from '../components/site/midCtaRules';
 import { track } from '../utils/track';
@@ -114,9 +115,9 @@ export function BlogPost({ slug }: Props) {
           <PageHero className="-mx-1 mb-10 sm:mx-0">
           {/* Breadcrumb nav */}
           <nav aria-label="Breadcrumb" className="sg-note mb-8 flex items-center gap-2">
-            <a href="/" className="hover:text-[color:var(--sg-ink)]">Home</a>
+            <a href="/" className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/blog" className="hover:text-[color:var(--sg-ink)]">Blog</a>
+            <a href="/blog" className="-my-2.5 py-2.5 hover:text-[color:var(--sg-ink)]">Blog</a>
             <span aria-hidden="true">/</span>
             <span className="min-w-0 truncate text-[color:var(--sg-ink)]">{post.tag}</span>
           </nav>
@@ -198,15 +199,7 @@ export function BlogPost({ slug }: Props) {
                   </ul>
                 )}
 
-                {section.html && (
-                  <div
-                    className="mt-4 overflow-x-auto blog-html-block"
-                    role="region"
-                    aria-label={`${section.heading}, scrolls sideways on small screens`}
-                    tabIndex={0}
-                    dangerouslySetInnerHTML={{ __html: section.html }}
-                  />
-                )}
+                {section.html && <HtmlBlock html={section.html} heading={section.heading} />}
               </section>
               {showMidCta && i === midIndex && <BlogMidCta slug={slug} />}
               </Fragment>

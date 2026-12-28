@@ -106,6 +106,9 @@ What keeps the system from looking like any other wellness template:
   Solutions, both calculators, legal pages). Breadcrumb, h1 and lede go inside; mark one
   word of the h1 with `sg-hl`.
   Full-width pages use `sg-h1-md`; pages in the narrow reading column (posts, Compare, legal) use `sg-h2`.
+- The header's row of links shows from `lg` in English and `xl` in the other languages; below that it is the menu button.
+- A page ends with one call to action: a page with its own trial button passes `cta={false}` to `SiteFooter`.
+- Article HTML goes through `HtmlBlock`: tables of four or more columns leave the reading column on a computer.
 - `ClosingCta`: the closing call to action. `SiteFooter` renders it on every marketing
   page; the homepage passes `cta={false}` because it has its own.
 - `SiteFooter`: a deep rounded-top block with the oversized "Stop biting." wordmark.
