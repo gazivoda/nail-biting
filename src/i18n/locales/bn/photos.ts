@@ -84,7 +84,7 @@ export const messages: Record<keyof typeof en, string> = {
   'reminder.snooze': 'এখন নয়',
   'settings.saved': '{count, plural, =0 {কোনো ছবি সেভ নেই।} one {#টি ছবি সেভ আছে, এই ব্রাউজারে {size}।} other {#টি ছবি সেভ আছে, এই ব্রাউজারে {size}।}}',
   'settings.deleteQuestion': 'এই ব্রাউজার থেকে সব {count, plural, one {#টি ছবি} other {#টি ছবি}} মুছবেন?',
-  'settings.note': 'ইতিহাস মুছলে, বা এই অংশের "সবকিছু মুছুন" চাপলে, ছবি মোছে না। ছবির জন্য এই বোতামটি ব্যবহার করুন।',
+  'settings.note': 'ইতিহাস মুছলে, বা এই অংশের "সব ডেটা মুছুন" চাপলে, ছবি মোছে না। ছবির জন্য এই বোতামটি ব্যবহার করুন।',
   'settings.allDeleted': 'সব ছবি মোছা হয়েছে।',
   'age.ago': '{count, plural, =0 {আজ} one {{count} দিন আগে} other {{count} দিন আগে}}',
 };

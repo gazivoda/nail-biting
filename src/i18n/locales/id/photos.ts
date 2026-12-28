@@ -84,7 +84,7 @@ export const messages: Record<keyof typeof en, string> = {
   'reminder.snooze': 'Nanti saja',
   'settings.saved': '{count, plural, =0 {Tidak ada foto tersimpan.} other {# foto tersimpan, {size} di browser ini.}}',
   'settings.deleteQuestion': 'Hapus semua {count, plural, other {# foto}} dari browser ini?',
-  'settings.note': 'Menghapus riwayat, atau "Hapus semuanya" di bagian ini, tidak menghapus foto. Gunakan tombol ini untuk foto.',
+  'settings.note': 'Menghapus riwayat, atau "Hapus semua data" di bagian ini, tidak menghapus foto. Gunakan tombol ini untuk foto.',
   'settings.allDeleted': 'Semua foto dihapus.',
   'age.ago': '{count, plural, =0 {hari ini} other {{count} hari lalu}}',
 };

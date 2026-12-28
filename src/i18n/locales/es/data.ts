@@ -81,12 +81,12 @@ export const messages: Record<keyof typeof en, string> = {
   'wipe.doneNone': 'Se borró el historial guardado en tu cuenta. La sincronización está desactivada. El historial de este dispositivo no se ha tocado.',
 
   // ── Eliminar todo ──────────────────────────────────────────────────────────
-  'all.label': 'Eliminar todo',
+  'all.label': 'Borrar todos los datos',
   'all.description': 'Borra tu historial, tu racha, los motivos de tus mordiscos y los ajustes de este dispositivo.',
   'all.confirmAria': 'Confirmar la eliminación de todo',
   'all.confirm': 'Esto borra tu historial, tu racha, los motivos de tus mordiscos y todos los ajustes de este dispositivo. No se puede deshacer.',
   'all.alsoSynced': 'Eliminar también la copia sincronizada con mi cuenta. Si lo dejas desactivado, la copia se queda y la sincronización se desactiva en este dispositivo.',
-  'all.yes': 'Sí, eliminar todo',
+  'all.yes': 'Sí, borrar todo',
   'all.deleting': 'Eliminando…',
   'all.done': 'Se ha borrado todo lo de este dispositivo.',
 

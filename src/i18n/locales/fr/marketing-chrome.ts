@@ -55,6 +55,7 @@ export const messages: Record<keyof typeof en, string> = {
   'plan.extra': 'Assistance prioritaire',
   'plan.privacy': 'La détection s\'exécute sur ton appareil ; aucune donnée de la caméra n\'en sort',
   'pricing.heading': '{pMonthly} par mois, ou <mark>{pYearlyShort} par an.</mark>',
+  'pricing.headingLifetime': '{pMonthly} par mois, <mark>{pYearlyShort} par an</mark> ou {pLifetimeShort} en une seule fois.',
   'pricing.lede': 'D\'abord {trialDays, plural, one {# jour} other {# jours}} gratuits, sans carte pour commencer. Tu choisis une formule à la fin de l\'essai.',
   'pricing.badge.save': 'Meilleur prix : {pSave} d\'économie',
   'pricing.badge.localized': 'Meilleur prix',

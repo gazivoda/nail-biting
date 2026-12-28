@@ -65,6 +65,7 @@ export const messages: Record<keyof typeof en, string> = {
   'plan.privacy': 'La detección se ejecuta en tu dispositivo; ningún dato de la cámara sale de él',
 
   'pricing.heading': '{pMonthly} al mes, o <mark>{pYearlyShort} al año.</mark>',
+  'pricing.headingLifetime': '{pMonthly} al mes, <mark>{pYearlyShort} al año</mark> o un pago único de {pLifetimeShort}.',
   'pricing.lede': '{trialDays, plural, one {# día} other {# días}} gratis para empezar, sin tarjeta. Eliges un plan cuando termine la prueba.',
   'pricing.badge.save': 'Mejor precio: ahorra un {pSave}',
   'pricing.badge.localized': 'Mejor precio',

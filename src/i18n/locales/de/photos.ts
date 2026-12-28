@@ -98,7 +98,7 @@ export const messages: Record<keyof typeof en, string> = {
   // ── Settings > Data > Photo diary ───────────────────────────────────────────
   'settings.saved': '{count, plural, =0 {Keine Fotos gespeichert.} one {# Foto gespeichert, {size} in diesem Browser.} other {# Fotos gespeichert, {size} in diesem Browser.}}',
   'settings.deleteQuestion': '{count, plural, one {Das Foto aus diesem Browser löschen?} other {Alle # Fotos aus diesem Browser löschen?}}',
-  'settings.note': 'Das Löschen deines Verlaufs oder „Alles löschen“ in diesem Bereich entfernt keine Fotos. Verwende dafür diesen Button.',
+  'settings.note': 'Das Löschen deines Verlaufs oder „Alle Daten löschen“ in diesem Bereich entfernt keine Fotos. Verwende dafür diesen Button.',
   'settings.allDeleted': 'Alle Fotos gelöscht.',
 
   // ── Small helpers ───────────────────────────────────────────────────────────

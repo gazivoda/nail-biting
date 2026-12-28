@@ -4,7 +4,7 @@
 //   Export JSON / CSV        flag data_backup   works with no account and no sync
 //   Restore from a file      flag data_backup   preview first, never overwrites newer records
 //   Delete synced data       flag event_sync    wipes the server copy; this device keeps its history
-//   Delete everything        either flag        this device, and the server copy if you tick the box
+//   Clear all data           either flag        this device, and the server copy if you tick the box
 //
 // Every destructive step is confirmed in the page (never window.confirm), names
 // what will be lost, and puts keyboard focus on the safe button.
@@ -304,7 +304,7 @@ export function DeleteSyncedRow({ seed }: { seed?: WipeState } = {}) {
   );
 }
 
-// ── Delete everything ───────────────────────────────────────────────────────
+// ── Clear all data ───────────────────────────────────────────────────────
 
 export type EverythingState =
   | { step: 'idle' }

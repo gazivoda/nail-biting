@@ -84,7 +84,7 @@ export const messages: Record<keyof typeof en, string> = {
   'reminder.snooze': 'Pas maintenant',
   'settings.saved': '{count, plural, =0 {Aucune photo enregistrée.} one {# photo enregistrée, {size} dans ce navigateur.} other {# photos enregistrées, {size} dans ce navigateur.}}',
   'settings.deleteQuestion': 'Supprimer {count, plural, one {# photo} other {# photos}} de ce navigateur ?',
-  'settings.note': 'Effacer ton historique, ou « Tout supprimer » dans cette section, ne retire pas les photos. Utilise ce bouton pour elles.',
+  'settings.note': 'Effacer ton historique, ou « Effacer toutes les données » dans cette section, ne retire pas les photos. Utilise ce bouton pour elles.',
   'settings.allDeleted': 'Toutes les photos ont été supprimées.',
   'age.ago': '{count, plural, =0 {aujourd\'hui} one {il y a {count} jour} other {il y a {count} jours}}',
 };

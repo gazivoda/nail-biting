@@ -98,7 +98,7 @@ export const messages: Record<keyof typeof en, string> = {
   // ── Settings > Data > Photo diary ───────────────────────────────────────────
   'settings.saved': '{count, plural, =0 {Nenhuma foto salva.} one {# foto salva, {size} neste navegador.} other {# fotos salvas, {size} neste navegador.}}',
   'settings.deleteQuestion': '{count, plural, one {Excluir a foto deste navegador?} other {Excluir todas as # fotos deste navegador?}}',
-  'settings.note': 'Limpar seu histórico, ou usar “Excluir tudo” nesta seção, não remove as fotos. Use este botão para elas.',
+  'settings.note': 'Limpar seu histórico, ou usar “Apagar todos os dados” nesta seção, não remove as fotos. Use este botão para elas.',
   'settings.allDeleted': 'Todas as fotos foram excluídas.',
 
   // ── Small helpers ───────────────────────────────────────────────────────────

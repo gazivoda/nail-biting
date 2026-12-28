@@ -64,7 +64,7 @@ describe('event_sync only', () => {
   it('Data shows the server delete and delete-everything, but no export or import', () => {
     const html = withAuth(<DataSettings />);
     expect(html).toContain('Delete synced data');
-    expect(html).toContain('Delete everything');
+    expect(html).toContain('Clear all data');
     expect(html).not.toContain('Export JSON');
     expect(html).not.toContain('Export CSV');
     expect(html).not.toContain('Choose file');
@@ -79,7 +79,7 @@ describe('data_backup only (no account, no sync)', () => {
     expect(html).toContain('Export JSON');
     expect(html).toContain('Export CSV');
     expect(html).toContain('Choose file');
-    expect(html).toContain('Delete everything');
+    expect(html).toContain('Clear all data');
     expect(html).not.toContain('Delete synced data');
   });
 
@@ -97,7 +97,7 @@ describe('both flags', () => {
   it('shows every control', () => {
     setFlags('event_sync', 'data_backup');
     const html = withAuth(<DataSettings />);
-    for (const text of ['Export JSON', 'Export CSV', 'Choose file', 'Delete synced data', 'Delete everything']) expect(html).toContain(text);
+    for (const text of ['Export JSON', 'Export CSV', 'Choose file', 'Delete synced data', 'Clear all data']) expect(html).toContain(text);
   });
 
   it('renders the card from its props too', () => {

@@ -81,12 +81,12 @@ export const messages: Record<keyof typeof en, string> = {
   'wipe.doneNone': 'O histórico guardado na sua conta foi apagado. A sincronização está desativada. O histórico deste dispositivo não foi alterado.',
 
   // ── Excluir tudo ───────────────────────────────────────────────────────────
-  'all.label': 'Excluir tudo',
+  'all.label': 'Apagar todos os dados',
   'all.description': 'Apaga seu histórico, sua sequência, os motivos das mordidas e as configurações neste dispositivo.',
   'all.confirmAria': 'Confirmar a exclusão de tudo',
   'all.confirm': 'Isto apaga seu histórico, sua sequência, os motivos das mordidas e todas as configurações neste dispositivo. Não dá para desfazer.',
   'all.alsoSynced': 'Excluir também a cópia sincronizada com a minha conta. Se você deixar desativado, a cópia permanece e a sincronização é desativada neste dispositivo.',
-  'all.yes': 'Sim, excluir tudo',
+  'all.yes': 'Sim, apagar tudo',
   'all.deleting': 'Excluindo…',
   'all.done': 'Tudo neste dispositivo foi apagado.',
 

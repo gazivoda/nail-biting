@@ -23,6 +23,8 @@ vi.mock('../auth/useSignInProviders', async importOriginal => ({
 
 import { PricingSection } from './PricingSection';
 import { PRICE_IDS } from '../billing/env';
+import { lifetimeHeadline } from '../../shared/flagCopy.js';
+import { messages as chromeEn } from '../i18n/scopes/marketing-chrome';
 
 const html = () => renderToStaticMarkup(<PricingSection />);
 const plates = (markup: string) => (markup.match(/class="sg-plate/g) ?? []).length;
@@ -92,5 +94,10 @@ describe('pricing row', () => {
     setLifetime('pri_life');
     expect(heading(html())).toBe('$2.99 a month, <span class="sg-mark whitespace-nowrap">$29 a year,</span> or $99 once.');
     expect(renderToStaticMarkup(<PricingSection headingAs="h1" />)).toContain('<h1 id="pricing-heading" class="sg-h2">$2.99 a month, <span class="sg-mark whitespace-nowrap">$29 a year,</span> or $99 once.</h1>');
+  });
+
+  it('says it in the catalog too, so the other languages name the same three prices', () => {
+    const { lead, mark, tail } = lifetimeHeadline();
+    expect(chromeEn['pricing.headingLifetime']).toBe(`${lead}<mark>${mark}</mark>${tail}`);
   });
 });

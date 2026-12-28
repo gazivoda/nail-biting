@@ -47,7 +47,8 @@ export function pricingSectionHtml(tr: Translator, heading: 'h1' | 'h2'): string
   const refund = { link: (inner: string) => `<a href="/refund-policy">${inner}</a>` };
   const features = PLAN_KEYS.map(k => e(c(k)));
   return (
-    `<${heading}>${e(c('pricing.heading'))}</${heading}>` +
+    // the server picks one when it starts: the headline names the third plan while the Lifetime card is shown
+    `<${heading}>{{if lifetime_plan}}${e(c('pricing.headingLifetime'))}{{else}}${e(c('pricing.heading'))}{{end}}</${heading}>` +
     // (the standfirst the speakable spec points at is the page's own first paragraph: on /pricing this one)
     `<p${heading === 'h1' ? ' class="article-summary"' : ''}>${e(c('pricing.lede'))}</p>` +
     // The two cards, in the order the page draws them: Yearly (the recommended one) first.

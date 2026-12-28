@@ -112,7 +112,7 @@ describe('Data card, pseudo-locale', () => {
 
   it('the page card with both flags: export, restore, delete synced data, delete everything', () => {
     const html = check(withAuth(<DataSettings />));
-    for (const word of ['Daten', 'Verlauf exportieren', 'JSON exportieren', 'Aus Datei wiederherstellen', 'Synchronisierte Daten löschen', 'Alles löschen']) expect(html).toContain(word);
+    for (const word of ['Daten', 'Verlauf exportieren', 'JSON exportieren', 'Aus Datei wiederherstellen', 'Synchronisierte Daten löschen', 'Alle Daten löschen']) expect(html).toContain(word);
   });
 
   it('the card from its props, with each part on and off', () => {
@@ -357,7 +357,7 @@ describe('English is unchanged', () => {
     expect(text(<DeleteSyncedRow seed={{ step: 'checking' }} />)).toContain('Checking…');
     expect(text(<DeleteSyncedRow seed={{ step: 'working', count: 2 }} />)).toContain('Deleting…');
     expect(text(<DeleteEverythingRow sync={true} seed={{ step: 'asking', alsoSynced: true }} />)).toContain('Also delete the copy synced to my account. If you leave this off, the copy stays and sync is switched off on this device.');
-    expect(text(<DeleteEverythingRow sync={true} seed={{ step: 'asking', alsoSynced: true }} />)).toContain('Yes, delete everything');
+    expect(text(<DeleteEverythingRow sync={true} seed={{ step: 'asking', alsoSynced: true }} />)).toContain('Yes, clear everything');
     expect(text(<DeleteEverythingRow sync={true} seed={{ step: 'done' }} />)).toContain('Everything on this device has been erased.');
   });
 

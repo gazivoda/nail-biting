@@ -82,6 +82,8 @@ export const messages = {
 
   // ── The two pricing cards (home page and /pricing) ──
   'pricing.heading': '$2.99 a month, or <mark>$29 a year.</mark>',
+  // Shown instead of 'pricing.heading' while the Lifetime card is (English comes from shared/flagCopy.js lifetimeHeadline; a test pins that the two agree).
+  'pricing.headingLifetime': '$2.99 a month, <mark>$29 a year,</mark> or $99 once.',
   'pricing.lede': '{trialWordsCap} free first, and no card to start. You pick a plan when the trial ends.',
   'pricing.badge.save': 'Best value: save 19%',
   'pricing.badge.localized': 'Best value',

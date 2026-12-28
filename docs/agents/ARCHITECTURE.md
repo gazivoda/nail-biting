@@ -273,7 +273,7 @@ v1-shaped literals still type-check.
 no tag or trigger; newest first, capped at `MAX_TOMBSTONES = 1000`). `deleteIncident` writes one, `restoreIncident`
 (History's Undo) removes it. No screen or statistic reads them; they exist so WS4 can tell other devices about a
 delete. `clearHistory` and `clearAllData` reset the list, and they are local-only (not sync-aware: the synced copy stays). WS4's
-"Delete everything" (Settings > Data) is the flow that removes both, server copy first (section 17).
+"Clear all data" (Settings > Data) is the flow that removes both, server copy first (section 17).
 
 ### The v1 -> v2 migration
 
@@ -669,7 +669,7 @@ reasons). WS0 shipped every section file as an empty component returning `null`;
 chunks fetched only when a flag is on, so with all flags off nothing is added and nothing extra is downloaded. **Each workstream
 edits only its own section file.** Cards should be `fullWidth` unless they pair, follow DESIGN.md (pills, hairlines, no shadows), and gate single
 controls inside the card with `useFeature`. To add a section: id in `meta.ts`, file, line in `sectionComponents.ts`.
-The existing "Data" card (Clear all data) stays in `Settings.tsx`.
+The older "Data" card (Clear all data) in `Settings.tsx` shows only while neither `data_backup` nor `event_sync` is on; `DataSettings.tsx` has the same control.
 Dark-mode tokens are the other way round than they look (lessons.md): `ink-300` is the darkest surface, `ink-400` the
 border; cards use `bg-ink-50` + `border-ink-400`.
 
@@ -1311,7 +1311,7 @@ local change, on focus (at most once a minute) and on `online`; errors back off 
 brings the event back.
 
 **Data controls** (Settings > Data, `src/pages/settings/DataSettings.tsx`, `src/backup/`). "Delete synced data" pauses the engine, deletes the
-server rows, starts a new epoch and switches sync off on that device, so a second device cannot silently re-upload. "Delete everything"
+server rows, starts a new epoch and switches sync off on that device, so a second device cannot silently re-upload. "Clear all data"
 removes the server copy first (a box, ticked by default, when sync is on), then local history, settings and sync state; it does **not** touch
 nail photos. Export is JSON (`events.exportAll()`, restorable, with the streak anchors) or CSV (formula-looking cells defused); import checks
 size (10 MB), validates every entry with `parseWireEvent`, shows a preview and then applies it: a device with no history is restored whole
@@ -1416,7 +1416,7 @@ before/after slider. Bytes in IndexedDB through `localBlobs` (collection `photo-
 photo, at most 1,280 px and 104 photos. Photos are drawn on canvases via `createImageBitmap`, never `<img src="blob:...">`, because the CSP has no
 `blob:` image source. **Local only, by construction:** `scripts/photoGuard.test.mjs` (no network or sync imports, no photo-like key in either
 whitelist, the service worker caches no photo) and `src/photos/photoNetwork.test.tsx` (throwing spies on every network API through the
-lifecycle). The diary has no export; "Delete everything" does not delete it.
+lifecycle). The diary has no export; "Clear all data" does not delete it.
 
 **Weekly summary email.** Routes `GET` and `PUT /api/email/weekly` (flag `weekly_email`, then sign-in; the browser never sends an address)
 and `GET` and `POST /api/email/unsubscribe/:token` (**never flag-gated, no sign-in**: a dead unsubscribe link is a compliance problem; GET shows

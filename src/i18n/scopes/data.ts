@@ -84,13 +84,13 @@ export const messages = {
   'wipe.doneSome': 'Deleted {count, plural, one {# synced event} other {# synced events}} from your account. Sync is off. History on this device is untouched.',
   'wipe.doneNone': 'Cleared the history held on your account. Sync is off. History on this device is untouched.',
 
-  // ── Delete everything ──────────────────────────────────────────────────────
-  'all.label': 'Delete everything',
+  // ── Clear all data (the name the privacy policy uses) ──────────────────────────────────────────────────
+  'all.label': 'Clear all data',
   'all.description': 'Erases your history, streak, bite reasons and settings on this device.',
-  'all.confirmAria': 'Confirm deleting everything',
+  'all.confirmAria': 'Confirm clearing all data',
   'all.confirm': 'This erases your history, streak, bite reasons and every setting on this device. It can’t be undone.',
   'all.alsoSynced': 'Also delete the copy synced to my account. If you leave this off, the copy stays and sync is switched off on this device.',
-  'all.yes': 'Yes, delete everything',
+  'all.yes': 'Yes, clear everything',
   'all.deleting': 'Deleting…',
   'all.done': 'Everything on this device has been erased.',
 

@@ -55,6 +55,7 @@ export const messages: Record<keyof typeof en, string> = {
   'plan.extra': '优先支持',
   'plan.privacy': '检测在你的设备上运行，摄像头数据不会离开设备',
   'pricing.heading': '每月 {pMonthly}，或<mark>每年 {pYearlyShort}。</mark>',
+  'pricing.headingLifetime': '每月 {pMonthly}，<mark>每年 {pYearlyShort}</mark>，或一次性支付 {pLifetimeShort}。',
   'pricing.lede': '先免费使用 {trialDays} 天，开始无需银行卡。试用结束时再选择方案。',
   'pricing.badge.save': '最划算：节省 {pSave}',
   'pricing.badge.localized': '最划算',
