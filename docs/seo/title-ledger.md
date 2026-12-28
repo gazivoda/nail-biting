@@ -272,3 +272,15 @@ Read through the owner's Chrome, read-only; numbers and date ranges in `docs/seo
 - Title, description and body changed together, so the effect cannot be split between them.
 
 **2026-12-27, round 3.** `/blog/nail-biting-hypnosis`: description changed with the body, because the page now names the one study it rests on (Bornstein 1980, abstract read). Three uncited claims removed (session prices, who drives the results, the 15 to 20 percent figure). Title unchanged. Read on 2027-01-31.
+
+## 2026-12-27 (marketing manager, second run)
+
+| Date | URL | Old title | New title | Evaluate on |
+|---|---|---|---|---|
+| 2026-12-27 | `/solutions/for-desk-workers` | Stop Nail Biting at Your Desk | App to Stop Nail Biting While You Work | 2027-01-31 |
+| 2026-12-27 | `/solutions/for-windows` | Stop Nail Biting on Windows | Nail Biting App for Windows, No Install | 2027-01-31 |
+| 2026-12-27 | `/solutions/for-adhd` | Nail Biting and ADHD: AI Detection That Works | Nail Biting and ADHD: An Alarm That Notices | 2027-01-31 |
+
+- The desk and Windows titles now use the words people type when they look for an app. Bodies changed with them, so the effects cannot be split.
+- `/solutions/for-adhd` and `/blog/nail-biting-adhd`: correctness edits. Claims about dopamine, hyperfocus, medication rebound and an 8 to 12 week timeline had no source and are gone. The article keeps its search title; its h1 and description changed.
+- Body only: `/blog/pinworm-nail-biting` now opens with a plain yes and explains the limits. Ten articles gained one link each to articles Google had not read yet.

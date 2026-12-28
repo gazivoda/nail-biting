@@ -176,7 +176,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Treatment",
     readingMinutes: 6,
     datePublished: "2026-04-07",
-    dateModified: "2026-11-10",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-genetics",
@@ -210,9 +210,9 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     title: "Apps and Tools to Stop Nail Biting: What Each Does",
     description: "Compare nail biting apps, bitter polish, wrist sensors and trackers by what they do, where they work and their limits. Includes our own app, with disclosure.",
     tag: "Comparison",
-    readingMinutes: 12,
+    readingMinutes: 14,
     datePublished: "2026-04-19",
-    dateModified: "2026-12-26",
+    dateModified: "2026-12-27",
   },
   {
     slug: "stop-biting-vs-mavala-stop",
@@ -225,12 +225,12 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   },
   {
     slug: "nail-biting-adhd",
-    title: "Nail Biting and ADHD: Why the Habit Is Harder to Stop, and What Actually Helps",
-    description: "In a psychiatrically referred sample of nail-biting children, 74.6% also had ADHD, the most common co-occurring diagnosis. Why the habit resists and what helps.",
+    title: "Nail Biting and ADHD: What the Research Says, and What Helps",
+    description: "Nail biting and ADHD often appear together: 74.6% of nail biters in one clinic study had it. What that does and does not prove, and what helps.",
     tag: "Psychology",
-    readingMinutes: 6,
+    readingMinutes: 4,
     datePublished: "2026-04-21",
-    dateModified: "2026-09-16",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-stimming",
@@ -302,7 +302,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Health",
     readingMinutes: 4,
     datePublished: "2026-04-21",
-    dateModified: "2026-10-23",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-emotional-regulation",
@@ -473,7 +473,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Treatment",
     readingMinutes: 10,
     datePublished: "2026-07-16",
-    dateModified: "2026-11-10",
+    dateModified: "2026-12-27",
   },
   {
     slug: "onychophagia",
@@ -545,7 +545,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Clinical",
     readingMinutes: 7,
     datePublished: "2026-07-16",
-    dateModified: "2026-10-30",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-new-years-resolution",
@@ -698,7 +698,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Products",
     readingMinutes: 2,
     datePublished: "2026-07-16",
-    dateModified: "2026-09-11",
+    dateModified: "2026-12-27",
   },
   {
     slug: "when-to-see-a-doctor-for-nail-biting",
@@ -842,7 +842,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Health",
     readingMinutes: 4,
     datePublished: "2026-07-16",
-    dateModified: "2026-11-09",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-musicians",
@@ -1094,7 +1094,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Health",
     readingMinutes: 3,
     datePublished: "2026-07-24",
-    dateModified: "2026-09-11",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-white-spots",
@@ -1400,7 +1400,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Health",
     readingMinutes: 4,
     datePublished: "2026-10-19",
-    dateModified: "2026-11-09",
+    dateModified: "2026-12-27",
   },
   {
     slug: "staph-mrsa-nail-biting",
@@ -1427,7 +1427,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Health",
     readingMinutes: 6,
     datePublished: "2026-10-20",
-    dateModified: "2026-11-09",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-dark-line-on-nail",
@@ -1607,7 +1607,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Health",
     readingMinutes: 5,
     datePublished: "2026-10-20",
-    dateModified: "2026-11-09",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-before-period",
@@ -1688,7 +1688,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Health",
     readingMinutes: 5,
     datePublished: "2026-10-20",
-    dateModified: "2026-10-20",
+    dateModified: "2026-12-27",
   },
   {
     slug: "nail-biting-hand-sanitizer",
@@ -1760,7 +1760,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Treatment",
     readingMinutes: 7,
     datePublished: "2026-12-17",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-27",
   },
   {
     slug: "onychotillomania",
