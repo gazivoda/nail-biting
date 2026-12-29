@@ -284,3 +284,14 @@ Read through the owner's Chrome, read-only; numbers and date ranges in `docs/seo
 - The desk and Windows titles now use the words people type when they look for an app. Bodies changed with them, so the effects cannot be split.
 - `/solutions/for-adhd` and `/blog/nail-biting-adhd`: correctness edits. Claims about dopamine, hyperfocus, medication rebound and an 8 to 12 week timeline had no source and are gone. The article keeps its search title; its h1 and description changed.
 - Body only: `/blog/pinworm-nail-biting` now opens with a plain yes and explains the limits. Ten articles gained one link each to articles Google had not read yet.
+
+## 2026-12-29 (SEO/GEO pass)
+
+| Date | URL | Old title | New title | Evaluate on |
+|---|---|---|---|---|
+| 2026-12-29 | `/compare/stop-biting-vs-hands-off` | Stop Biting vs Hands Off: AI Nail Biting Apps Compared | Hands Off App Alternative: Stop Biting vs Hands Off | 2027-02-05 |
+| 2026-12-29 | `/solutions/for-mac` | Stop Nail Biting on a Mac | Nail Biting App for Mac, No Install | 2027-02-05 |
+| 2026-12-29 | `/fr/how-it-works` | Comment fonctionne la détection des ongles rongés par IA | Comment l’IA détecte que tu te ronges les ongles | no evaluation (70 characters was too long) |
+
+- Hands Off: AI answers left us out for "hands off app alternative" (2026-12-27 check) and the page never used the word. It now has a dated table of alternatives and an FAQ answer on free ones. Description changed too.
+- Mac: same change the Windows page got on 2026-12-27. Titles, descriptions and bodies changed together, so the effects cannot be split.

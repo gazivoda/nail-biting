@@ -1176,7 +1176,7 @@ if (!existsSync(distPath)) {
     ['/solutions/for-gamers', 'Stop nail biting while gaming'],
     ['/solutions/for-students', 'Stop nail biting as a student'],
     ['/solutions/for-remote-workers', 'Stop nail biting working from home'],
-    ['/solutions/for-mac', 'Stop nail biting on a Mac'],
+    ['/solutions/for-mac', 'Nail biting app for Mac'],
     ['/solutions/for-windows', 'Nail biting app for Windows'],
     ['/solutions/for-therapists', 'Free resources for therapists'],
     ['/editorial-policy', 'Editorial policy and corrections'],
@@ -2695,8 +2695,8 @@ if (!existsSync(distPath)) {
       description: 'Remote work means long focused stretches, idle hands and nobody watching. Stop Biting sounds an alarm the moment your hand reaches your mouth.',
     },
     '/solutions/for-mac': {
-      title: 'Stop Nail Biting on a Mac | Stop Biting',
-      description: `Stop Biting runs on a Mac in a browser tab, with no install. On-device webcam detection sounds an alarm as your hand reaches your mouth. ${TRIAL_HYPHEN} free trial.`,
+      title: 'Nail Biting App for Mac, No Install | Stop Biting',
+      description: `Stop Biting runs on a Mac in a browser tab and sounds an alarm as your hand reaches your mouth. See how nine other Mac apps compare. ${TRIAL_HYPHEN} free trial.`,
     },
     '/solutions/for-windows': {
       title: 'Nail Biting App for Windows, No Install | Stop Biting',
@@ -2714,8 +2714,8 @@ if (!existsSync(distPath)) {
     // publish date and is fixed; `dateModified` is not set here at all — it
     // comes from the freshness ledger (src/data/pageUpdates.json).
     '/compare/stop-biting-vs-hands-off': {
-      title: 'Stop Biting vs Hands Off: AI Nail Biting Apps Compared',
-      description: 'Stop Biting ($2.99/mo, $29/yr) vs Hands Off (€2.99/mo, five BFRBs): two on-device AI webcam apps compared on platforms, price, privacy, free trials.',
+      title: 'Hands Off App Alternative: Stop Biting vs Hands Off',
+      description: 'Looking for a Hands Off alternative? Stop Biting runs in the browser for $2.99/mo or $29/yr. Compared with Hands Off (€2.99/mo), plus five other webcam apps.',
       date: '2026-08-11',
     },
     '/compare/stop-biting-vs-nailed': {
@@ -2765,7 +2765,7 @@ if (!existsSync(distPath)) {
     },
     '/compare/ai-detection-apps': {
       title: 'Best AI Apps to Stop Nail Biting: 2026 Comparison',
-      description: 'AI webcam apps that detect nail biting in 2026: Stop Biting, Hands Off, Nailed, SmartBehavior and six more, compared on platforms, price and privacy.',
+      description: 'AI webcam apps that detect nail biting in 2026: Stop Biting, Hands Off, Nailed, SmartBehavior and seven more, compared on platforms, price and privacy.',
       date: '2026-12-27',
     },
     // The two entries below carry `flag`: the handler below answers 404 (the branded, noindex
@@ -2843,7 +2843,7 @@ if (!existsSync(distPath)) {
     '@type': 'ItemList',
     name: 'AI Apps That Detect Nail Biting (2026)',
     itemListOrder: 'https://schema.org/ItemListUnordered',
-    numberOfItems: 9,
+    numberOfItems: 11,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Stop Biting', url: 'https://stopbiting.today/' },
       { '@type': 'ListItem', position: 2, name: 'Hands Off', url: 'https://handsoffapp.com/' },
@@ -2854,6 +2854,8 @@ if (!existsSync(distPath)) {
       { '@type': 'ListItem', position: 7, name: 'NoFingo', url: 'https://nofingo.com/' },
       { '@type': 'ListItem', position: 8, name: 'HabitCam', url: 'https://habitcam.app/' },
       { '@type': 'ListItem', position: 9, name: 'NailBiteMenu', url: 'https://stopbiting.today/compare/stop-biting-vs-nailbitemenu' },
+      { '@type': 'ListItem', position: 10, name: 'Nonyxa Steady', url: 'https://nonyxa.com/tools/steady/' },
+      { '@type': 'ListItem', position: 11, name: 'BitingOff', url: 'https://bitingoff.com/' },
     ],
   };
 

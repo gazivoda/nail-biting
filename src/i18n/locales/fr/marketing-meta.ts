@@ -13,7 +13,7 @@ export const messages: Record<keyof typeof en, string> = {
   'about.description': 'Créé par Igor Gazivoda, qui s\'est rongé les ongles pendant 20 ans. IA sur l\'appareil : aucune donnée de la caméra n\'est envoyée pendant la détection.',
   'about.name': 'À propos de Stop Biting',
   'about.personDescription': 'Igor Gazivoda est le fondateur de Stop Biting, une app d\'IA sur l\'appareil qui détecte les ongles rongés, construite avec MediaPipe et WebAssembly.',
-  'how.title': 'Comment fonctionne la détection des ongles rongés par IA | Stop Biting',
+  'how.title': 'Comment l’IA détecte que tu te ronges les ongles | Stop Biting',
   'how.description': 'Stop Biting repère en temps réel, sur ton appareil, que tu te ronges les ongles. Aucune donnée de la caméra n\'est envoyée pendant la détection.',
   'how.name': 'Comment fonctionne la détection par IA des ongles rongés',
   'how.howtoName': 'Comment utiliser Stop Biting pour détecter que tu te ronges les ongles',
