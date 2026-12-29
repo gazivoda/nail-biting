@@ -174,7 +174,7 @@ export function SignInPage() {
                   error={formErrorText}
                   headingRef={sentHeading}
                   onResend={() => void sendLink()}
-                  onDifferent={() => { setSentTo(null); setFormError(null); window.setTimeout(() => emailRef.current?.focus(), 0); }}
+                  onDifferent={() => { setSentTo(null); setFormError(null); setCooldown(0); window.setTimeout(() => emailRef.current?.focus(), 0); }}
                 />
               ) : (
                 <EmailForm email={email} onEmail={setEmail} sending={sending} error={formErrorText} inputRef={emailRef} onSubmit={sendLink} />

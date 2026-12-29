@@ -318,6 +318,16 @@ describe('restoreIncident', () => {
   });
 });
 
+describe('addCustomTag', () => {
+  it('does not add the same reason twice, and takes the new emoji', () => {
+    store().addCustomTag('Driving', '🚗');
+    store().addCustomTag(' driving ', '');
+    expect(store().customTags.map(t => [t.label, t.emoji])).toEqual([['Driving', '🚗']]);
+    store().addCustomTag('Driving', '🛻');
+    expect(store().customTags.map(t => t.emoji)).toEqual(['🛻']);
+  });
+});
+
 describe('restoreCustomTag', () => {
   it('puts a removed reason back with the same id and position', () => {
     store().addCustomTag('Meetings', '📅');

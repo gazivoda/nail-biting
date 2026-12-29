@@ -336,6 +336,12 @@ export function createAppStore(storage?: PersistStorage<Persisted>) {
         const trimmed = label.trim();
         if (!trimmed) return;
         const { customTags } = get();
+        // The same reason twice would show two chips that cannot be told apart when logging. A new emoji still applies.
+        const same = customTags.find(t => t.label.toLowerCase() === trimmed.toLowerCase());
+        if (same) {
+          if (emoji.trim()) set({ customTags: customTags.map(t => (t === same ? { ...t, emoji: emoji.trim() } : t)) });
+          return;
+        }
         const id = `custom-${crypto.randomUUID().slice(0, 8)}`;
         set({ customTags: [...customTags, { id, label: trimmed, emoji: emoji.trim() || '🏷️' }] });
       },

@@ -108,7 +108,7 @@ export function CameraView({ videoRef, cameraError = null, onModelError }: Props
           <button
             onClick={togglePiP}
             title={pipActive ? t('view.pip.exitTitle') : t('view.pip.floatTitle')}
-            className={`absolute top-3 end-3 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 ${
+            className={`absolute top-3 end-3 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 ${
               pipActive
                 ? 'bg-forest-600 text-cream-100 ring-1 ring-forest-400/40'
                 : 'bg-white/90 text-stone-700 hover:bg-white border border-stone-200 dark:bg-ink-100/90 dark:text-stone-200 dark:hover:bg-ink-100 dark:border-ink-400'
