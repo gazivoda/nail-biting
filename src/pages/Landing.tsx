@@ -104,12 +104,13 @@ export function Landing({ authError = null, onDismissAuthError }: { authError?: 
   // The guides and the comparison pages are English only: on a localized page their links say so.
   const english = locale === 'en' ? {} : { lang: 'en' };
 
-  // Links from blog posts, the calculator and the tracker point at /#live-demo.
-  // The page is client-rendered after the session check, so the browser's own
-  // hash scroll has nothing to land on when it runs.
+  // The other pages' menus point at /#pricing, /#faq and so on, and blog posts and the calculators at /#live-demo.
+  // The page is client-rendered after the session check, so the browser's own jump to the section finds nothing and
+  // the visitor stayed at the top. Do it here once the sections exist.
   useEffect(() => {
-    if (window.location.hash !== '#live-demo') return;
-    document.getElementById('live-demo')?.scrollIntoView({ block: 'center' });
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ block: id === 'live-demo' ? 'center' : 'start', behavior: 'instant' });
   }, []);
 
   // What a cancelled or failed Google sign-in means, in the visitor's words.

@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { Globe } from 'lucide-react';
+import { useDismiss } from '../../hooks/useDismiss';
 import { LOCALE_INFO, type Locale } from '../../i18n/core';
 import { useLocale } from '../../i18n/hooks';
 import { readLocaleMarker } from '../../i18n/marketing/localeMarker';
@@ -23,6 +25,12 @@ type Variant = 'header' | 'footer';
 export function LanguageSwitcher({ page, variant }: { page?: SitePage; variant: Variant }) {
   const t = useChromeT();
   const { locale } = useLocale();
+  const menu = useRef<HTMLDetailsElement>(null);
+  useDismiss(menu, () => {
+    if (!menu.current?.open) return;
+    if (menu.current.contains(document.activeElement)) menu.current.querySelector('summary')?.focus();
+    menu.current.open = false;
+  });
   const offered = readLocaleMarker();
   if (!page || !isLocalizedPage(page) || offered.length === 0) return null;
 
@@ -57,7 +65,7 @@ export function LanguageSwitcher({ page, variant }: { page?: SitePage; variant: 
 
   const short = HREFLANG[locale].split('-')[0].toUpperCase();
   return (
-    <details className="group relative hidden lg:block">
+    <details ref={menu} className="group relative hidden lg:block">
       <summary
         aria-label={t('lang.label')}
         className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[0.9375rem] font-semibold text-[color:var(--sg-ink-2)] marker:content-none hover:text-[color:var(--sg-ink)] [&::-webkit-details-marker]:hidden"

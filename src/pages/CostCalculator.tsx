@@ -14,7 +14,7 @@ import { TRIAL_HYPHEN } from '../../shared/plans.js';
 // and the crawler-visible copy; like /pricing, this page does not touch
 // document.title or the canonical link. Keep the prose in step with the
 // injectSsrArticle block in that route.
-const money = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
+const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\.00$/, '')}`;
 const num = (s: string) => (s.trim() === '' ? 0 : Number(s));
 
 function Field({ id, label, hint, value, onChange }: {

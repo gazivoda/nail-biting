@@ -7,12 +7,13 @@ import { track } from '../../utils/track';
 // visitor typed (see utils/shareLink.ts), which the note under it says.
 export function ShareButton({ getUrl, source }: { getUrl: () => string; source: string }) {
   const [copied, setCopied] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null); // shown, to be copied by hand
 
   async function onClick() {
-    const ok = await copyText(getUrl());
+    const url = getUrl();
+    const ok = await copyText(url);
     setCopied(ok);
-    setFailed(!ok);
+    setFailedUrl(ok ? null : url);
     if (ok) {
       track('share_click', source);
       window.setTimeout(() => setCopied(false), 2500);
@@ -30,8 +31,17 @@ export function ShareButton({ getUrl, source }: { getUrl: () => string; source: 
         {copied ? 'Link copied' : 'Copy link to this result'}
       </button>
       <p className="sg-note mt-2" role="status">
-        {failed ? 'Your browser would not copy it. Select the address bar after reloading.' : 'The link holds only the numbers you entered.'}
+        {failedUrl ? 'Your browser would not copy it. Copy this link yourself:' : 'The link holds only the numbers you entered.'}
       </p>
+      {failedUrl && (
+        <input
+          readOnly
+          value={failedUrl}
+          aria-label="Link to this result"
+          onFocus={e => e.currentTarget.select()}
+          className="mt-2 w-full rounded-xl border border-[color:var(--sg-rule)] bg-white px-4 py-3 text-base text-[color:var(--sg-ink)]"
+        />
+      )}
     </div>
   );
 }

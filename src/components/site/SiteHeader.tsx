@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { TrialButton } from './TrialButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { useDismiss } from '../../hooks/useDismiss';
 import { track } from '../../utils/track';
 import { useSignInHref } from '../../auth/useSignInProviders';
 import { useLocale } from '../../i18n/hooks';
@@ -27,6 +28,12 @@ export function SiteHeader({ onHome = false, current, page }: { onHome?: boolean
   const menu = locale === 'en' ? 'lg:hidden' : 'xl:hidden';
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useDismiss(menuRef, () => {
+    if (!menuOpen) return;
+    if (menuRef.current?.contains(document.activeElement)) menuRef.current.querySelector('button')?.focus();
+    closeMenu();
+  });
   const menuLink = 'flex min-h-12 items-center border-b border-[color:var(--sg-rule)] text-lg font-semibold text-[color:var(--sg-ink)]';
   return (
     <nav
@@ -73,12 +80,8 @@ export function SiteHeader({ onHome = false, current, page }: { onHome?: boolean
           </a>
           <TrialButton size="sm" source="header" />
           <div
+            ref={menuRef}
             className={menu}
-            onKeyDown={e => {
-              if (e.key !== 'Escape' || !menuOpen) return;
-              closeMenu();
-              e.currentTarget.querySelector('button')?.focus();
-            }}
           >
             <button
               type="button"

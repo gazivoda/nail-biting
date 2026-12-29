@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowRight, Clock, Search } from 'lucide-react';
 import { BLOG_INDEX } from '../data/blogIndex';
 import { useTheme } from '../hooks/useTheme';
@@ -19,12 +19,34 @@ const ALL_TAGS = ['All', ...Object.keys(TAG_COUNTS).sort((a, b) => TAG_COUNTS[b]
 const PAGE = 24;
 const START_HERE = { href: '/blog/how-to-stop-nail-biting', title: 'How to stop nail biting: the complete guide' };
 
+// The search, the topic and how far down the list is open live in the page's own history entry, so "Back" from an
+// article returns to the same list and the same place. A fresh visit has no such entry and starts at the top.
+interface Saved { tag: string; query: string; shown: number; y: number }
+const KEY = 'blogList';
+function savedList(): Partial<Saved> {
+  if (typeof window === 'undefined') return {};
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (nav?.type !== 'back_forward') return {};
+  const s = (window.history?.state as Record<string, unknown> | null)?.[KEY];
+  return s && typeof s === 'object' ? s as Partial<Saved> : {};
+}
+
 export function BlogIndex() {
   useTheme('light');
-  const [activeTag, setActiveTag] = useState('All');
+  const [saved] = useState(savedList);
+  const [activeTag, setActiveTag] = useState(saved.tag && ALL_TAGS.includes(saved.tag) ? saved.tag : 'All');
+  const [query, setQuery] = useState(saved.query ?? '');
+  const [shown, setShown] = useState(saved.shown ?? PAGE);
 
-  const [query, setQuery] = useState('');
-  const [shown, setShown] = useState(PAGE);
+  useLayoutEffect(() => {
+    if (saved.y) window.scrollTo({ top: saved.y, behavior: 'instant' });
+  }, [saved]);
+  useEffect(() => {
+    const save = () => window.history.replaceState(
+      { ...window.history.state, [KEY]: { tag: activeTag, query, shown, y: window.scrollY } satisfies Saved }, '');
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, [activeTag, query, shown]);
 
   // Every word has to be in the title, the description or the topic.
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
