@@ -59,6 +59,24 @@ const SOURCES = {
   'compare-cta-price': ['src/pages/ComparePage.tsx'],
   'price-list-short': ['src/data/comparePages.ts', 'src/data/blogPosts.ts'],
   'price-list': ['src/data/comparePages.ts', 'src/data/blogPosts.ts'],
+  // free_tier: 30 free minutes a day after the trial
+  'free-hands-off': ['src/data/comparePages.ts'],
+  'free-nailed-table': ['src/data/comparePages.ts'],
+  'free-nailed-trial': ['src/data/comparePages.ts'],
+  'free-nailed-cheaper': ['src/data/comparePages.ts'],
+  'free-nailed-faq': ['src/data/comparePages.ts'],
+  'free-ai-apps-why-pay': ['src/data/comparePages.ts'],
+  'free-ai-apps-faq': ['src/data/comparePages.ts'],
+  'free-ai-apps-cost': ['src/data/comparePages.ts'],
+  'free-nailbitemenu-limit': ['src/data/comparePages.ts'],
+  'free-nailkeeper-charges': ['src/data/comparePages.ts'],
+  'free-cost-faq': ['src/data/comparePages.ts'],
+  'free-cost-intro': ['src/data/comparePages.ts'],
+  'free-cost-pavlok': ['src/data/comparePages.ts'],
+  'free-best-apps-faq': ['src/data/blogPosts.ts'],
+  'free-best-apps-table': ['src/data/blogPosts.ts'],
+  'free-phone-paywall': ['src/data/featurePages.ts'],
+  'free-cta-price': ['src/pages/ComparePage.tsx', 'src/data/blogPosts.ts'],
 };
 
 describe('copy rules and the sources they replace text in', () => {

@@ -8,6 +8,8 @@
 // GiftButton, SentNotice, EmailForm, FinishCard, RedeemedCard, RedeemForm, FailureNote, ReferralView, GiftBandView.
 // The page-level state that cannot be reached (the Paddle SDK arriving) is only the switch between those views.
 
+// NOT-RENDERED src/billing/freeTierLimit.ts: a notification and a tab title made of two messages the free-plan notice and the plan label render below; no markup.
+
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { usePseudoLocale, expectAllTranslated, expectNoMissingParams } from '../testing/pseudo';

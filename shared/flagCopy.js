@@ -259,8 +259,6 @@ export const RULES = Object.freeze([
 
   // ── 30 free minutes a day after the trial (free_tier) ──────────────────────
   // These stand before the Lifetime rules: a sentence both groups reword is taken here, in words that are true of either.
-  freeRule('free-pricing-faq', 'Pricing page FAQ "How does the free trial work?", its FAQPage and its crawler copy',
-    'When the trial ends, pick the monthly or yearly plan to keep going.', FREE_AFTER_TRIAL),
   freeRule('free-hands-off', 'Compare page: Stop Biting vs Hands Off, "Is there a free alternative to Hands Off?"',
     'Stop Biting is paid after a', `Stop Biting is free for ${FREE_MIN} minutes a day, and paid for all-day use, after a`),
   freeRule('free-nailed-table', 'Compare page: Stop Biting vs Nailed, the "Free use" row',
@@ -308,10 +306,12 @@ export const RULES = Object.freeze([
     id: 'pricing-faq-pick-plan',
     where: 'Pricing page FAQ "How does the free trial work?", its FAQPage and its crawler copy',
     off: 'When the trial ends, pick the monthly or yearly plan to keep going.',
-    flags: ['lifetime_plan'],
-    on: isOn => (isOn('lifetime_plan')
-      ? 'When the trial ends, pick the monthly, yearly or Lifetime plan to keep going.'
-      : null),
+    flags: ['lifetime_plan', 'free_tier'],
+    on: isOn => (isOn('free_tier')
+      ? FREE_AFTER_TRIAL   // names no plan, so it is true with and without Lifetime
+      : isOn('lifetime_plan')
+        ? 'When the trial ends, pick the monthly, yearly or Lifetime plan to keep going.'
+        : null),
   },
   {
     id: 'pricing-faq-difference-q',

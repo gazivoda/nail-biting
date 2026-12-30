@@ -21,7 +21,7 @@ const BULLET = `- Free plan: ${MINUTES} minutes of detection a day once the tria
 const identity = value => value;
 const OFF = Object.freeze({ on: false, meta: identity, article: identity, shell: identity, llmsTxt: identity, llmsFull: identity });
 
-/** "... 7-day free trial, no card required. Then $2.99/month, $29/year (about $2.42/month, save 19%) or $99 once for Lifetime." */
+/** "... free trial, no card required. Then $2.99/month, $29/year (about $2.42/month, save 19%) or $99 once for Lifetime." */
 function pricingDescription(text) {
   return text
     .replace(' free trial, no card required. Then ', ` free trial, no card, then ${MINUTES} free minutes a day. All-day use: `)

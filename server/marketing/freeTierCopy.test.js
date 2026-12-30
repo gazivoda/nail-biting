@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { ANCHORS, FREE_BODY, FREE_HEADING, createFreeTierCopy } from './freeTierCopy.js';
 import { createLifetimeCopy } from './lifetimeCopy.js';
 import { FREE_AFTER_TRIAL, RULES, flagAware } from '../../shared/flagCopy.js';
-import { FREE_TIER_DEFAULTS } from '../../shared/plans.js';
+import { FREE_TIER_DEFAULTS, TRIAL_HYPHEN } from '../../shared/plans.js';
 import { messages } from '../../src/i18n/scopes/marketing-pricing.ts';
 import { messages as home } from '../../src/i18n/scopes/marketing-home.ts';
 import { messages as chrome } from '../../src/i18n/scopes/marketing-chrome.ts';
@@ -27,9 +27,9 @@ describe('the free plan in the words crawlers read', () => {
   });
 
   it('writes the pricing description within the length a result shows', () => {
-    const base = { title: 'Pricing: $2.99/month or $29/year | Stop Biting', description: 'Stop Biting pricing: 7-day free trial, no card required. Then $2.99/month or $29/year (about $2.42/month, save 19%). Cancel anytime.' };
+    const base = { title: 'Pricing: $2.99/month or $29/year | Stop Biting', description: `Stop Biting pricing: ${TRIAL_HYPHEN} free trial, no card required. Then $2.99/month or $29/year (about $2.42/month, save 19%). Cancel anytime.` };
     const { description } = FREE.meta(createLifetimeCopy({ on: true, price: 99 }).meta(base));
-    expect(description).toBe('Stop Biting pricing: 7-day free trial, no card, then 30 free minutes a day. All-day use: $2.99/month, $29/year or $99 once for Lifetime.');
+    expect(description).toBe(`Stop Biting pricing: ${TRIAL_HYPHEN} free trial, no card, then 30 free minutes a day. All-day use: $2.99/month, $29/year or $99 once for Lifetime.`);
     expect(description.length).toBeLessThanOrEqual(160);
   });
 

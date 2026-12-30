@@ -478,6 +478,8 @@ const STATES = [
   { name: 'Lifetime plan on and configured', flags: 'lifetime_plan', env: { PADDLE_PRICE_ID_LIFETIME: 'pri_test_lifetime' }, on: ['lifetime_plan'] },
   { name: 'Lifetime flag on but no price id', flags: 'lifetime_plan', env: { PADDLE_PRICE_ID_LIFETIME: '', VITE_PADDLE_PRICE_ID_LIFETIME: '' }, on: [] },
   { name: 'Lifetime plan, sync and phone on', flags: 'lifetime_plan,event_sync,phone_companion', env: { PADDLE_PRICE_ID_LIFETIME: 'pri_test_lifetime' }, on: ['lifetime_plan', 'event_sync', 'phone_companion'] },
+  { name: 'free plan on', flags: 'free_tier', env: {}, on: ['free_tier'] },
+  { name: 'free plan and Lifetime on', flags: 'free_tier,lifetime_plan', env: { PADDLE_PRICE_ID_LIFETIME: 'pri_test_lifetime' }, on: ['free_tier', 'lifetime_plan'] },
 ];
 
 describe.skipIf(!built)('existing copy follows the flags, identically for readers and crawlers', () => {
@@ -558,10 +560,12 @@ describe.skipIf(!built)('existing copy follows the flags, identically for reader
         const article = textOf(articleOf(html));
         for (const [q, a] of schema) { big(article, q).toContain(q); big(article, q).toContain(a); }
         // and the plans it names are the ones this state sells: Lifetime in all three or in none
-        const lifetime = state.on.includes('lifetime_plan');
+        const free = state.on.includes('free_tier');   // then the answer names the free minutes and no plan
+        const lifetime = state.on.includes('lifetime_plan') && !free;
         for (const [name, text] of [['page', JSON.stringify(visible)], ['data', JSON.stringify(schema)], ['article', article]]) {
           expect(/pick the monthly, yearly or Lifetime plan/.test(text), `${state.name}: ${name}`).toBe(lifetime);
-          expect(/pick the monthly or yearly plan to keep going/.test(text), `${state.name}: ${name}`).toBe(!lifetime);
+          expect(/pick the monthly or yearly plan to keep going/.test(text), `${state.name}: ${name}`).toBe(!lifetime && !free);
+          expect(/you keep 30 minutes of detection a day for free/.test(text), `${state.name}: ${name}`).toBe(free);
         }
       } finally { await srv.stop(); }
     }, 30000);

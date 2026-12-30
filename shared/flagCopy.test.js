@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  COPY_FLAGS, RULES, anyRuleActive, dropEmptySections, fillCopyTokens, fillCopyTokensDeep, flagAware, flagAwareDeep,
+  COPY_FLAGS, FREE_AFTER_TRIAL, RULES, anyRuleActive, dropEmptySections, fillCopyTokens, fillCopyTokensDeep, flagAware, flagAwareDeep,
   lifetimeHeadline, mentionsFlagCopy, resolveMarkers, signInAnswer,
 } from './flagCopy.js';
 import { FLAG_NAMES } from '../server/features.js';
@@ -192,7 +192,9 @@ describe('the Lifetime rules', () => {
   it('change nothing while the flag is off, whatever else is on, and say something once it is on', () => {
     for (const rule of LIFETIME_RULES) {
       expect(rule.on(none), rule.id).toBeNull();
-      expect(rule.on(only(...WITHOUT_LIFETIME)), rule.id).toBeNull();
+      // (the free plan rewords the same sentence of the pricing FAQ)
+      if (rule.id === 'pricing-faq-pick-plan') expect(rule.on(only(...WITHOUT_LIFETIME))).toBe(FREE_AFTER_TRIAL);
+      else expect(rule.on(only(...WITHOUT_LIFETIME)), rule.id).toBeNull();
       expect(rule.on(lifetimeOn), `${rule.id} is reachable`).toBeTruthy();
     }
   });
