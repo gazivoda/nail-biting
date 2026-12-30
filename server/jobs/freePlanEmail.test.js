@@ -24,7 +24,7 @@ function world() {
   return { db, add };
 }
 const ids = rows => rows.map(r => r.id).sort();
-const go = (db, send, over = {}) => runFreePlanEmail({ db, send, appUrl: APP, ownerEmail: OWNER, now: NOW, log: quiet(), ...over });
+const go = (db, send, over = {}) => runFreePlanEmail({ db, send, appUrl: APP, ownerEmail: OWNER, now: NOW, log: quiet(), approved: false, pauseMs: 0, ...over });
 
 describe('who gets it', () => {
   it('trial over for more than a week, never paid', () => {
@@ -70,9 +70,8 @@ describe('who gets it', () => {
 });
 
 describe('the lock', () => {
-  it('is on', () => {
-    // Set to true only after the owner approved the number of people.
-    expect(SEND_APPROVED).toBe(false);
+  it('is open: the owner approved the number of people', () => {
+    expect(SEND_APPROVED).toBe(true);
   });
 
   it('locked: one email to the owner with numbers only, and nothing to anyone else', async () => {
@@ -95,7 +94,7 @@ describe('the lock', () => {
     const { db, add } = world();
     add('a');
     const send = vi.fn(async () => OK);
-    for (const approved of [undefined, 'true', 1, null]) await go(db, send, { approved });
+    for (const approved of [false, 'true', 1, null]) await go(db, send, { approved });
     expect(send.mock.calls.map(c => c[0].to)).toEqual([OWNER]);
   });
 
@@ -118,8 +117,10 @@ describe('after the yes', () => {
     createOptOutStore(db).stop('stoppedSince');
     expect(await go(db, send, { approved: true })).toMatchObject({ sent: 1, failed: 0 });
     await go(db, send, { approved: true, now: NOW + 2 * DAY });
-    expect(send).toHaveBeenCalledTimes(1);
-    const mail = send.mock.calls[0][0];
+    expect(send).toHaveBeenCalledTimes(2);
+    const [mail, report] = send.mock.calls.map(c => c[0]);
+    expect(report).toMatchObject({ to: OWNER, subject: 'Free plan email: sent to 1 person' });
+    expect(report.text).toContain('no longer qualify: 2');
     expect(mail).toMatchObject({ to: 'ana@example.com', replyTo: OWNER, subject: 'Stop Biting is now free for 30 minutes a day' });
     expect(mail.text).toMatch(/^Hi ana,\n/);
     const url = mail.headers['List-Unsubscribe'].slice(1, -1);
@@ -148,7 +149,7 @@ describe('after the yes', () => {
     await go(db, vi.fn(async () => { throw new Error('timeout'); }), { approved: true });
     const send = vi.fn(async () => OK);
     await go(db, send, { approved: true });
-    expect(send).not.toHaveBeenCalled();
+    expect(send.mock.calls.map(c => c[0].to)).toEqual([OWNER]); // only the result, which the failing run could not send
   });
 });
 

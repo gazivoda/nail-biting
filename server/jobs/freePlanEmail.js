@@ -5,7 +5,7 @@
 //   1. Locked (false): the first run freezes the list of people it would write to, and sends
 //      the owner ONE email with how many there are. Nobody else gets anything.
 //   2. Approved (true): each person on that frozen list gets the email once, if they still
-//      qualify at that moment. The list never grows, so the number the owner approved is a maximum.
+//      qualify at that moment, then the owner gets one email with how many were sent. The list never grows, so the number the owner approved is a maximum.
 //
 // Who: the trial ended more than a week ago (up to a week, the trial follow-up in trialEmails.js
 // covers them and already names the free plan), never paid, no live grant, did not switch the weekly
@@ -21,8 +21,8 @@ import { NOT_OPTED_OUT_SQL, createStopLinks, stopHeaders } from '../emailOptOut.
 import { WEEKLY_EMAIL_MIGRATIONS } from '../weeklyEmail/prefs.js';
 import { buildFreePlanEmail } from '../trialEmails/template.js';
 
-/** THE LOCK. Set to true only after the owner has seen the number of people and said yes to it. */
-export const SEND_APPROVED = false;
+/** THE LOCK. The owner saw the number of people and said yes to it on 2026-12-30. False stops all sending. */
+export const SEND_APPROVED = true;
 
 const DAY = 24 * HOUR;
 /** Most of these emails in 24 hours, so they never use up the provider's daily allowance that sign-in links need. */
@@ -47,6 +47,7 @@ export const FREE_PLAN_EMAIL_MIGRATIONS = [
         )`);
     },
   },
+  { id: 'free_plan_email_002_result', up: h => { h.addColumn('free_plan_email_list', 'result_reported_at', 'INTEGER'); } },
 ];
 
 /** Everyone who qualifies at `now`, one account per address (the newest). */
@@ -125,10 +126,34 @@ async function reportCount({ db, send, ownerEmail, now, log }) {
   return ok;
 }
 
+/** Once nobody on the list is waiting any more: one email to the owner with how it went, numbers only. */
+async function reportResult({ db, send, ownerEmail, now, log }) {
+  if (db.prepare('UPDATE free_plan_email_list SET result_reported_at = ? WHERE id = 1 AND result_reported_at IS NULL').run(now).changes !== 1) return false;
+  const count = state => db.prepare('SELECT COUNT(*) AS n FROM free_plan_email WHERE state = ?').get(state).n;
+  const sent = count('sent');
+  let ok = false;
+  try {
+    ok = isSendSuccess(await send({
+      to: ownerEmail,
+      subject: `Free plan email: sent to ${sent} ${sent === 1 ? 'person' : 'people'}`,
+      text: [
+        `Sent: ${sent}`,
+        `Not accepted or unclear, not tried again: ${count('failed') + count('claimed')}`,
+        `Left out because they no longer qualify: ${count('listed')}`,
+      ].join('\n'),
+    }));
+  } catch { /* handled below */ }
+  if (!ok) {
+    db.prepare('UPDATE free_plan_email_list SET result_reported_at = NULL WHERE id = 1').run();
+    log.error('[free-plan-email] the result could not be sent to the owner, will retry');
+  }
+  return ok;
+}
+
 /**
  * One pass. While `approved` is not exactly true, the only address this can write to is `ownerEmail`.
  */
-export async function runFreePlanEmail({ db, send, appUrl, ownerEmail, approved = SEND_APPROVED, now = Date.now(), log = console, perDay = MAX_PER_DAY }) {
+export async function runFreePlanEmail({ db, send, appUrl, ownerEmail, approved = SEND_APPROVED, now = Date.now(), log = console, perDay = MAX_PER_DAY, pauseMs = 700 }) {
   const result = { reported: false, sent: 0, failed: 0 };
   freezeList(db, now);
   if (approved !== true) {
@@ -144,6 +169,7 @@ export async function runFreePlanEmail({ db, send, appUrl, ownerEmail, approved 
   const optedOut = db.prepare('SELECT user_id FROM email_opt_outs WHERE user_id = ?');
 
   for (const user of findRecipients(db, now).filter(u => listed.has(u.id)).slice(0, Math.max(0, perDay - recent))) {
+    if (result.sent + result.failed > 0) await new Promise(r => setTimeout(r, pauseMs)); // the provider allows a few a second
     if (optedOut.get(user.id)) continue; // used the stop link while this run was going
     if (claim.run(now, user.id).changes !== 1) continue;
     let response = null;
@@ -169,6 +195,10 @@ export async function runFreePlanEmail({ db, send, appUrl, ownerEmail, approved 
     }
     finish.run('failed', user.id);
     log.error(`[free-plan-email] not accepted for user ${user.id}:`, reason ?? 'no result');
+  }
+  const waiting = new Set(db.prepare("SELECT user_id FROM free_plan_email WHERE state = 'listed'").all().map(r => r.user_id));
+  if (!findRecipients(db, now).some(u => waiting.has(u.id))) {
+    result.reported = await reportResult({ db, send, ownerEmail, now, log });
   }
   return result;
 }
