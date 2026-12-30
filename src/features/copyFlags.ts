@@ -26,7 +26,7 @@ import { FLAGS_TTL_MS } from './flags';
  * when the server also knows the Lifetime price id (server/marketing/copyFlags.js), which is the condition its crawler copy and
  * its FAQPage data already follow: the marker hands the FAQ the same decision, so the page and the schema cannot disagree.
  */
-export const COPY_MARKER_FLAGS = ['event_sync', 'phone_companion', 'lifetime_plan'] as const;
+export const COPY_MARKER_FLAGS = ['event_sync', 'phone_companion', 'lifetime_plan', 'free_tier'] as const;
 
 export const COPY_MARKER_NAME = 'sb-copy-flags';
 

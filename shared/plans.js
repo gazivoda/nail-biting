@@ -116,10 +116,10 @@ export function fillTrialTokens(text, copy = TRIAL_COPY) {
 }
 
 // ─── Free tier ────────────────────────────────────────────────────────────────
-// OWNER DECISION PENDING. Conservative placeholders so that turning the
-// `free_tier` flag on cannot give much away; the owner sets the real numbers
-// with FREE_TIER_DETECTION_MINUTES and FREE_TIER_HISTORY_DAYS on the server
-// (read at request time, no rebuild). With the flag off none of this is used.
+// The owner chose 30 minutes and 7 days on 2026-12-30. The site's copy (shared/flagCopy.js, server/marketing/
+// freeTierCopy.js, the catalogs' {freeMinutes} and {freeDays}) and the trial emails read these defaults, so change the
+// limits HERE. FREE_TIER_DETECTION_MINUTES and FREE_TIER_HISTORY_DAYS on the server change only what the app enforces.
+// The Terms quote the numbers too (section 3). With the flag off none of this is used.
 
 export const FREE_TIER_DEFAULTS = Object.freeze({
   /** Minutes of detection per calendar day (the user's local day). */

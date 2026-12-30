@@ -6,6 +6,7 @@
 //   {trialHyphen} {trialDaysText} {trialWordsCap}      the English spellings (shared/plans.js): only the English
 //                                                      messages use them, so English output is what it always was
 //   {pMonthly} {pYearly} {pYearlyShort} {pMonthlyEq}   the USD prices written the way the language writes money
+//   {freeMinutes} {freeDays}                            the free plan's limits (shared/plans.js)
 //   {pLifetimeShort}                                   the Lifetime list price, whole dollars (shared/plans.js)
 //   {pSave}                                            the yearly saving as a percentage
 //   {sync, select, on {..} other {..}}                 whether the optional history sync (event_sync) is on
@@ -18,7 +19,7 @@
 // drawn by PricingSection itself. A test pins that these figures, formatted for English, are the strings the
 // English pages contain.
 
-import { TRIAL_COPY, TRIAL_DAYS, lifetimePriceUsd } from '../../../shared/plans.js';
+import { FREE_TIER_DEFAULTS, TRIAL_COPY, TRIAL_DAYS, lifetimePriceUsd } from '../../../shared/plans.js';
 import { intlTagOf, keepPriceOrder, type Locale } from '../core.ts';
 import { pageUrl } from './routes.ts';
 
@@ -27,7 +28,7 @@ export const LIST_PRICES = { monthly: 2.99, yearly: 29, yearlyPerMonth: 2.42, sa
 /** The placeholder names that belong to the bag. Catalog parity ignores them (a locale may spell the trial length differently). */
 export const BAG_NAMES: readonly string[] = [
   'trialDays', 'trialHyphen', 'trialDaysText', 'trialWordsCap',
-  'pMonthly', 'pYearly', 'pYearlyShort', 'pMonthlyEq', 'pLifetimeShort', 'pSave',
+  'pMonthly', 'pYearly', 'pYearlyShort', 'pMonthlyEq', 'pLifetimeShort', 'pSave', 'freeMinutes', 'freeDays',
   'sync', 'phone', 'methods', 'homeUrl',
 ];
 
@@ -73,6 +74,8 @@ export function siteBag({ locale, sync = false, phone = false, methods = 'Google
     pYearly: formatUsd(tag, LIST_PRICES.yearly),
     pYearlyShort: formatUsd(tag, LIST_PRICES.yearly, 0),
     pLifetimeShort: formatUsd(tag, lifetimePriceUsd(), 0),
+    freeMinutes: FREE_TIER_DEFAULTS.detectionMinutesPerDay,
+    freeDays: FREE_TIER_DEFAULTS.historyDays,
     pMonthlyEq: formatUsd(tag, LIST_PRICES.yearlyPerMonth),
     pSave: formatSavePercent(tag),
     sync: sync ? 'on' : 'off',

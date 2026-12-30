@@ -46,11 +46,15 @@ export function pricingSectionHtml(tr: Translator, heading: 'h1' | 'h2'): string
   const c = (key: string) => tr.text('marketing-chrome', key);
   const refund = { link: (inner: string) => `<a href="/refund-policy">${inner}</a>` };
   const features = PLAN_KEYS.map(k => e(c(k)));
+  // /pricing names the free plan in its first line while it is on; the home page keeps its text
+  const ledeHtml = heading === 'h1'
+    ? `{{if free_tier}}${e(tr.text('marketing-pricing', 'free.lede'))}{{else}}${e(c('pricing.lede'))}{{end}}`
+    : e(c('pricing.lede'));
   return (
     // the server picks one when it starts: the headline names the third plan while the Lifetime card is shown
     `<${heading}>{{if lifetime_plan}}${e(c('pricing.headingLifetime'))}{{else}}${e(c('pricing.heading'))}{{end}}</${heading}>` +
     // (the standfirst the speakable spec points at is the page's own first paragraph: on /pricing this one)
-    `<p${heading === 'h1' ? ' class="article-summary"' : ''}>${e(c('pricing.lede'))}</p>` +
+    `<p${heading === 'h1' ? ' class="article-summary"' : ''}>${ledeHtml}</p>` +
     // The two cards, in the order the page draws them: Yearly (the recommended one) first.
     `<section><p>${e(c('pricing.badge.save'))}</p>` +
     `<h2>${e(c('pricing.yearly'))}</h2>` +
@@ -73,9 +77,11 @@ export function buildPricing(tr: Translator, locale: SiteLocale): PageFile {
   const m = (key: string) => tr.text('marketing-meta', key);
   const refund = { link: (inner: string) => `<a href="/refund-policy">${inner}</a>` };
 
-  const faq = [1, 2, 3, 4].map(n => ({ q: p(`faq.${n}.q`), a: p(`faq.${n}.a`) }));
+  const free = (on: string, off: string) => `{{if free_tier}}${on}{{else}}${off}{{end}}`;
+  const answer = (n: number) => (n === 1 ? free(p('faq.1.aFree'), p('faq.1.a')) : p(`faq.${n}.a`));
+  const faq = [1, 2, 3, 4].map(n => ({ q: p(`faq.${n}.q`), a: answer(n) }));
   const faqHtml = [1, 2, 3, 4].map(n =>
-    `<h3>${e(p(`faq.${n}.q`))}</h3><p>${n === 4 ? tr.html('marketing-pricing', 'faq.4.a', undefined, refund) : e(p(`faq.${n}.a`))}</p>`,
+    `<h3>${e(p(`faq.${n}.q`))}</h3><p>${n === 4 ? tr.html('marketing-pricing', 'faq.4.a', undefined, refund) : e(answer(n))}</p>`,
   ).join('');
   const howLink = (inner: string) => `<a href="${pagePath(locale, 'how')}">${inner}</a>`;
   const ctaNote = tr.html('marketing-pricing', 'cta.note', undefined, {
@@ -85,7 +91,8 @@ export function buildPricing(tr: Translator, locale: SiteLocale): PageFile {
 
   const article =
     pricingSectionHtml(tr, 'h1') +
-    `<section><h2>${e(p('includes.heading'))}</h2>` +
+    `{{if free_tier}}<section><h2>${e(p('free.heading'))}</h2><p>${e(p('free.body'))}</p></section>{{end}}` +
+    `<section><h2>${free(e(p('includes.headingPaid')), e(p('includes.heading')))}</h2>` +
     li(['plan.f1', 'plan.f2', 'plan.f3', 'plan.f4', 'plan.privacy'].map(k => e(c(k)))) + '</section>' +
     `<section><h2>${e(p('faq.heading'))}</h2>${faqHtml}</section>` +
     `<section><h2>${e(p('cta.heading'))}</h2><p>${ctaNote}</p></section>`;

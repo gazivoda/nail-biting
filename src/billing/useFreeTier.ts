@@ -5,7 +5,8 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useAppStore } from '../store/useAppStore';
 import { kv } from '../storage/kv';
-import { addSeconds, limitReached, minutesUsed, secondsLeft, usageToday, visibleHistory, type FreeUsage } from './freeTier';
+import { announceLimit } from './freeTierLimit';
+import { addSeconds, elapsedSeconds, limitReached, minutesUsed, secondsLeft, usageToday, visibleHistory, type FreeUsage } from './freeTier';
 
 const KEY = 'free-usage';
 const subscribe = (fn: () => void) => kv.subscribe('billing', KEY, fn);
@@ -49,22 +50,32 @@ export function useFreeTier(): FreeTierState {
 }
 
 /**
- * Counts the seconds detection actually runs today and stops it when the day's allowance is used. One tick
- * a second; it writes at most once a second and only while detecting. Mounted once, by BillingHost.
+ * Counts the seconds detection actually runs today, by the clock, and stops it when the day's allowance is used
+ * (and says so, for someone working in another tab). One tick a second, fewer in a hidden tab; it writes only while detecting. Mounted once, by BillingHost.
  */
 export function useFreeTierMeter(): void {
   const { active, limitMinutes } = useFreeTier();
   useEffect(() => {
     if (!active) return;
+    let last: number | null = null;
     const tick = () => {
       const usage = readUsage();
       if (limitReached(limitMinutes, usage)) {
         // Today's time is used: keep detection off (also when the person turns it back on).
+        last = null;
         if (useAppStore.getState().cameraEnabled) useAppStore.getState().setCameraEnabled(false);
         return;
       }
-      if (!useAppStore.getState().detecting) return;
-      kv.set<FreeUsage>('billing', KEY, addSeconds(usage, 1, new Date()));
+      if (!useAppStore.getState().detecting) { last = null; return; }
+      const step = elapsedSeconds(last, Date.now());
+      last = step.last;
+      if (step.seconds === 0) return;
+      const next = addSeconds(usage, step.seconds, new Date());
+      kv.set<FreeUsage>('billing', KEY, next);
+      if (limitReached(limitMinutes, next)) {
+        useAppStore.getState().setCameraEnabled(false);
+        announceLimit(limitMinutes);
+      }
     };
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);

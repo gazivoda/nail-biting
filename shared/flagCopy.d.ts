@@ -3,6 +3,7 @@
 export type IsOn = (flag: string) => boolean;
 
 export const COPY_FLAGS: readonly string[];
+export const FREE_AFTER_TRIAL: string;
 
 export interface CopyRule {
   id: string;

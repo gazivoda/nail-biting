@@ -16,6 +16,12 @@ export const messages: Record<keyof typeof en, string> = {
   'faq.4.q': 'Posso cancelar quando quiser?',
   'faq.4.a': 'Sim. Cancele quando quiser nas configurações do app e você mantém o acesso até o fim do período pago. Veja a <link>política de reembolso</link> para mais detalhes.',
 
+  // the free plan (flag free_tier); {freeMinutes} and {freeDays} are shared/plans.js
+  'free.lede': '{trialDays, plural, one {# dia} other {# dias}} com tudo grátis, sem cartão. Depois, {freeMinutes} minutos por dia continuam grátis. Escolha um plano se quiser usar o dia todo.',
+  'free.heading': 'Plano grátis: {freeMinutes} minutos por dia',
+  'free.body': 'Depois do teste, você continua com {freeMinutes} minutos de detecção por dia, com sua sequência, todos os alertas e os últimos {freeDays} dias de histórico. Ele começa sozinho e não precisa de cartão. O histórico mais antigo fica no seu dispositivo e volta a aparecer com um plano pago.',
+  'includes.headingPaid': 'O que todo plano pago inclui',
+  'faq.1.aFree': 'Toda conta começa com um teste grátis de {trialDays, plural, one {# dia} other {# dias}} que inclui todos os recursos de detecção e acompanhamento, sem precisar de cartão de crédito. Quando o teste termina, você continua com {freeMinutes} minutos de detecção por dia de graça. Escolha um plano se quiser que ela funcione o dia todo.',
   'cta.heading': 'Experimente grátis por {trialDays, plural, one {# dia} other {# dias}}.',
   'cta.note': 'Sem cartão para começar. Quer saber mais antes? Leia <how>como a detecção funciona</how> ou <calc>calcule quanto roer as unhas custa para você</calc>.',
 };

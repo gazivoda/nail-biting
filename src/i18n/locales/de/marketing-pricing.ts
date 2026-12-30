@@ -16,6 +16,12 @@ export const messages: Record<keyof typeof en, string> = {
   'faq.4.q': 'Kann ich jederzeit kündigen?',
   'faq.4.a': 'Ja. Du kannst jederzeit in den App-Einstellungen kündigen und behältst den Zugang bis zum Ende des bezahlten Zeitraums. Details findest du in der <link>Erstattungsrichtlinie</link>.',
 
+  // the free plan (flag free_tier); {freeMinutes} and {freeDays} are shared/plans.js
+  'free.lede': '{trialDays, plural, one {# Tag} other {# Tage}} alles gratis testen, ohne Karte. Danach bleiben {freeMinutes} Minuten am Tag kostenlos. Wähle einen Tarif, wenn die Erkennung den ganzen Tag laufen soll.',
+  'free.heading': 'Kostenloser Tarif: {freeMinutes} Minuten am Tag',
+  'free.body': 'Nach der Testphase behältst du {freeMinutes} Minuten Erkennung am Tag, mit deiner Serie, allen Alarmen und dem Verlauf der letzten {freeDays} Tage. Er beginnt von selbst und braucht keine Karte. Ältere Einträge bleiben auf deinem Gerät und erscheinen mit einem bezahlten Tarif wieder.',
+  'includes.headingPaid': 'Was jeder bezahlte Tarif enthält',
+  'faq.1.aFree': 'Jedes Konto startet mit einer kostenlosen Testphase von {trialDays, plural, one {# Tag} other {# Tagen}}, die alle Funktionen für Erkennung und Tracking enthält, ganz ohne Kreditkarte. Wenn die Testphase endet, behältst du {freeMinutes} Minuten Erkennung am Tag kostenlos. Wähle einen Tarif, wenn sie den ganzen Tag laufen soll.',
   'cta.heading': 'Teste es {trialDays, plural, one {# Tag} other {# Tage}} kostenlos.',
   'cta.note': 'Ohne Karte zum Start. Erst mehr wissen? Lies, <how>wie die Erkennung funktioniert</how>, oder <calc>rechne aus, was Nägelkauen dich kostet</calc>.',
 };

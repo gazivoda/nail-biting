@@ -56,3 +56,16 @@ describe('trial email copy', () => {
     for (const banned of ['100%', 'private', 'guarantee', 'save', 'best', '—']) expect(all).not.toContain(banned);
   });
 });
+
+describe('the free plan in the trial emails', () => {
+  it('says detection goes on for 30 minutes a day, and never that it stops', async () => {
+    const { buildTrialEndingEmail: ending, buildTrialEndedEmail: ended } = await import('./template.js');
+    const args = { name: 'Ana', trialEndDate: '2027-01-05T00:00:00Z', appUrl: 'https://stopbiting.today', lifetimeUsd: '$99', freePlan: true };
+    for (const { text } of [ending(args), ended(args)]) {
+      expect(text).toContain('30 minutes of detection a day');
+      expect(text).not.toMatch(/To keep (using )?detection/);
+      expect(text).toContain('$99 once for Lifetime');
+    }
+    expect(ending({ ...args, freePlan: false }).text).toContain('To keep detection running after that, choose a plan');
+  });
+});

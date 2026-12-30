@@ -4,7 +4,7 @@ export function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      lastUpdated="December 26, 2026"
+      lastUpdated="December 30, 2026"
       sections={[
         {
           heading: '1. Acceptance of Terms',
@@ -17,9 +17,11 @@ export function TermsPage() {
             'Stop Biting is a web-based habit tracking application that uses on-device AI (MediaPipe, running in WebAssembly) to detect nail-biting behaviour via your device\'s webcam. No camera data is transmitted to any server. The Service is provided for personal, non-commercial use.',
         },
         {
-          heading: '3. Free Trial',
-          content:
-            'New users receive a free trial with full access to all features. The length of the trial is stated on our Pricing page. No credit card is required to start the trial. At the end of the trial period, continued access requires a paid plan: a subscription or the Lifetime plan.',
+          heading: '3. Free Trial and Free Plan',
+          content: [
+            'New users receive a free trial with full access to all features. The length of the trial is stated on our Pricing page. No credit card is required to start the trial. At the end of the trial period, continued full access requires a paid plan: a subscription or the Lifetime plan.',
+            'After a free trial ends, you may continue on the free plan, with detection for up to 30 minutes a day and the last 7 days of history shown. Your older history stays on your device and is shown again if you subscribe. We may change the limits of the free plan; we will tell you in the app first.',
+          ],
         },
         {
           heading: '4. Subscriptions and Billing',

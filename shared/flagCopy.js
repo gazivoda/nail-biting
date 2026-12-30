@@ -29,7 +29,7 @@
 // sent while it runs." Nothing here may say "100% private" or "nothing leaves your
 // device". Sign-in and, when on, sync do use the network, and the copy says so.
 
-import { lifetimePriceUsd } from './plans.js';
+import { FREE_TIER_DEFAULTS, lifetimePriceUsd } from './plans.js';
 
 /** The flags that change copy on pages that exist today. */
 export const COPY_FLAGS = Object.freeze([
@@ -39,6 +39,7 @@ export const COPY_FLAGS = Object.freeze([
   'signin_apple',
   'signin_microsoft',
   'lifetime_plan',
+  'free_tier',
 ]);
 
 const SIGNIN_NAMES = [
@@ -96,6 +97,16 @@ function lifetimeRule(id, where, off, text) {
     flags: ['lifetime_plan'],
     on: isOn => (isOn('lifetime_plan') ? text(lifetimeUsd()) : null),
   };
+}
+
+const FREE_MIN = FREE_TIER_DEFAULTS.detectionMinutesPerDay;
+
+/** What the free plan is, in one sentence pair. The same words as `faq.1.aFree` in src/i18n/scopes/marketing-pricing.ts (a test compares them). */
+export const FREE_AFTER_TRIAL = `When the trial ends, you keep ${FREE_MIN} minutes of detection a day for free. Pick a plan if you want it to run all day.`;
+
+/** A rule of the free-plan group (flag free_tier): nothing with the flag off. The homepage is left alone (its test runs to 2027-01-23). */
+function freeRule(id, where, off, on) {
+  return { id, where, off, flags: ['free_tier'], on: isOn => (isOn('free_tier') ? on : null) };
 }
 
 /**
@@ -246,6 +257,43 @@ export const RULES = Object.freeze([
       : null),
   },
 
+  // ── 30 free minutes a day after the trial (free_tier) ──────────────────────
+  // These stand before the Lifetime rules: a sentence both groups reword is taken here, in words that are true of either.
+  freeRule('free-pricing-faq', 'Pricing page FAQ "How does the free trial work?", its FAQPage and its crawler copy',
+    'When the trial ends, pick the monthly or yearly plan to keep going.', FREE_AFTER_TRIAL),
+  freeRule('free-hands-off', 'Compare page: Stop Biting vs Hands Off, "Is there a free alternative to Hands Off?"',
+    'Stop Biting is paid after a', `Stop Biting is free for ${FREE_MIN} minutes a day, and paid for all-day use, after a`),
+  freeRule('free-nailed-table', 'Compare page: Stop Biting vs Nailed, the "Free use" row',
+    'with no daily limit, no credit card', `with no daily limit, then ${FREE_MIN} minutes a day, no credit card`),
+  freeRule('free-nailed-trial', 'Compare page: Stop Biting vs Nailed, "Why choose Stop Biting over Nailed?"',
+    'Nailed’s free use stops at 30 minutes a day, but it never expires.', `After the trial it stays free for ${FREE_MIN} minutes a day. Nailed’s web app is free for 30 minutes a day from the start.`),
+  freeRule('free-nailed-cheaper', 'Compare page: Stop Biting vs Nailed, "Which is cheaper"',
+    'By the month they cost the same.', `Both have free daily minutes: 30 at Nailed, and ${FREE_MIN} at Stop Biting once its trial is over. By the month the price is the same.`),
+  freeRule('free-nailed-faq', 'Compare page: Stop Biting vs Nailed, "Does Nailed have a free trial?"',
+    'trial with no daily limit and no credit card.', `trial with no daily limit and no credit card, then ${FREE_MIN} free minutes a day.`),
+  freeRule('free-ai-apps-why-pay', 'Compare page: AI detection apps, "Why pay when some of these apps are free?"',
+    'What a paid plan adds with Stop Biting is that nothing has to be installed, so it can run', `Stop Biting is free too, for ${FREE_MIN} minutes a day once its trial is over; a paid plan lets it run all day. Nothing has to be installed, so it can run`),
+  freeRule('free-ai-apps-faq', 'Compare page: AI detection apps, "Are there any free nail biting detection apps?"',
+    'free trial that needs no credit card.', `free trial that needs no credit card, then stays free for ${FREE_MIN} minutes a day.`),
+  freeRule('free-ai-apps-cost', 'Compare page: AI detection apps, the Stop Biting section',
+    'free trial and no credit card.', `free trial and no credit card, and ${FREE_MIN} free minutes a day after that.`),
+  freeRule('free-nailbitemenu-limit', 'Compare page: Stop Biting vs NailBiteMenu, "What does Stop Biting do better"',
+    'Stop Biting is a paid subscription after the trial,', `Stop Biting is free for only ${FREE_MIN} minutes a day after the trial,`),
+  freeRule('free-nailkeeper-charges', 'Compare page: Stop Biting vs NailKeeper, "What does NailKeeper do better"',
+    'trial and then charges.', `trial, then gives ${FREE_MIN} free minutes a day and charges for more.`),
+  freeRule('free-best-apps-faq', 'Blog post: best nail biting apps, "Are there any free apps"',
+    'the trial is not a permanent free plan', `after the trial, ${FREE_MIN} minutes of detection a day stay free`),
+  freeRule('free-best-apps-table', 'Blog post: best nail biting apps, the table',
+    'trial, then $2.99/mo', `trial, then ${FREE_MIN} free minutes a day or $2.99/mo`),
+  freeRule('free-cost-faq', '"What does it cost?" on the solutions pages, and the Mac and Windows intros',
+    'with no credit card, then $2.99/month', `with no credit card, then ${FREE_MIN} free minutes a day or $2.99/month`),
+  freeRule('free-cost-intro', 'The intros of the students and remote work pages',
+    'and no card, then $2.99/month', `and no card, then ${FREE_MIN} free minutes a day or $2.99/month`),
+  freeRule('free-cost-pavlok', 'Compare page: Stop Biting vs Pavlok, "Which is cheaper to try?"',
+    'with no card, then $2.99/month', `with no card, then ${FREE_MIN} free minutes a day or $2.99/month`),
+  freeRule('free-phone-paywall', 'Feature page: phone companion, "What account does it use?"',
+    'An account whose trial has ended sees the paywall instead of the phone screen.', 'After the trial, the phone screen keeps working on the free plan and shows the last few days of History.'),
+
   // ── the Lifetime plan is a third plan (lifetime_plan) ──────────────────────
   // `isOn('lifetime_plan')` is the flag AND a Lifetime price id the server knows (server/marketing/copyFlags.js), and the
   // browser learns exactly that from the page's marker, so the card, these sentences and the schema agree.
@@ -278,9 +326,9 @@ export const RULES = Object.freeze([
     id: 'pricing-faq-difference',
     where: 'Pricing page FAQ answer about the plans, its FAQPage and its crawler copy',
     off: 'Both plans include the same features: detection for as long as you run it, current and best streak, full history with trigger tags, and sound, flash, or both. Yearly is billed once at $29.00 (about $2.42/month, saving 19% versus $2.99/month billing) and adds priority support.',
-    flags: ['lifetime_plan'],
+    flags: ['lifetime_plan', 'free_tier'],
     on: isOn => (isOn('lifetime_plan')
-      ? 'Every plan includes the same features: detection for as long as you run it, current and best streak, full history with trigger tags, and sound, flash, or both. Yearly is billed once at $29.00 (about $2.42/month, saving 19% versus $2.99/month billing) and adds priority support. Lifetime is paid once instead of every month or year. It includes everything in the monthly plan, with no renewals, for as long as Stop Biting is offered.'
+      ? (isOn('free_tier') ? 'Every paid plan' : 'Every plan') + ' includes the same features: detection for as long as you run it, current and best streak, full history with trigger tags, and sound, flash, or both. Yearly is billed once at $29.00 (about $2.42/month, saving 19% versus $2.99/month billing) and adds priority support. Lifetime is paid once instead of every month or year. It includes everything in the monthly plan, with no renewals, for as long as Stop Biting is offered.'
       : null),
   },
   {
@@ -418,6 +466,9 @@ export const RULES = Object.freeze([
     '$2.99/month or $29/year',
     usd => `$2.99/month, $29/year or ${usd} once`,
   ),
+  // After the Lifetime rule for the same sentence, which needs "then $2.99 a month" as the source writes it.
+  freeRule('free-cta-price', 'The offer at the foot of every compare and solutions page (src/pages/ComparePage.tsx), and one blog post',
+    'then $2.99 a month', `then ${FREE_MIN} free minutes a day, or $2.99 a month`),
 ]);
 
 /**

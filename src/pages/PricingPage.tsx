@@ -7,7 +7,7 @@ import { SiteFooter } from '../components/site/SiteFooter';
 import { TrialButton } from '../components/site/TrialButton';
 import { Testimonials } from '../components/site/Testimonials';
 import { PlanExtras } from '../components/billing/PlanExtras';
-import { useFlagCopy } from '../features/useFlagCopy';
+import { useCopyFlag, useFlagCopy } from '../features/useFlagCopy';
 import { useLocale } from '../i18n/hooks';
 import { useT as useChromeT } from '../i18n/scopes/marketing-chrome';
 import { useT as usePricingT } from '../i18n/scopes/marketing-pricing';
@@ -36,6 +36,7 @@ export function PricingPage() {
   // The questions and answers that list the plans say a third one while the Lifetime plan is for sale (English; shared/flagCopy.js,
   // the server words the crawler copy and the FAQPage data with the same rules). With the flag off `copy` returns the text it was given.
   const copy = useFlagCopy();
+  const freeOn = useCopyFlag('free_tier');   // 30 free minutes a day after the trial
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -44,7 +45,7 @@ export function PricingPage() {
   const refundLink = { link: (chunks: ReactNode) => <a href="/refund-policy" className="sg-link">{chunks}</a> };
   const faqs: { q: string; a: ReactNode }[] = FAQ_KEYS.map(n => ({
     q: copy(t(`faq.${n}.q`)),
-    a: n === 4 ? t.rich('faq.4.a', undefined, refundLink) : copy(t(`faq.${n}.a`)),
+    a: n === 4 ? t.rich('faq.4.a', undefined, refundLink) : n === 1 && freeOn ? t('faq.1.aFree') : copy(t(`faq.${n}.a`)),
   }));
 
   // In the homepage's sign system (tokens in `.sg-page`, see DESIGN.md), with
@@ -62,14 +63,21 @@ export function PricingPage() {
           <span className="text-[color:var(--sg-ink)]">{t('bc.pricing')}</span>
         </nav>
 
-        <PricingSection headingAs="h1" />
+        <PricingSection headingAs="h1" lede={freeOn ? t('free.lede') : undefined} />
+
+        {freeOn && (
+          <section aria-labelledby="free-plan-heading" className="sg-plate mt-6 max-w-6xl p-7 sm:p-8">
+            <h2 id="free-plan-heading" className="sg-h3">{t('free.heading')}</h2>
+            <p className="sg-body mt-2 max-w-3xl">{t('free.body')}</p>
+          </section>
+        )}
 
         <PlanExtras />{/* WS9: lifetime and gift (flags lifetime_plan, gift_plan); nothing while they are off */}
 
         <div className="mt-20 grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Mirrors the "What every plan includes" list in the server-injected prose. */}
           <section aria-labelledby="plan-includes-heading" className="lg:col-span-5">
-            <h2 id="plan-includes-heading" className="sg-h3">{t('includes.heading')}</h2>
+            <h2 id="plan-includes-heading" className="sg-h3">{t(freeOn ? 'includes.headingPaid' : 'includes.heading')}</h2>
             <ul className="mt-4 space-y-3">
               {INCLUDE_KEYS.map(key => (
                 <li key={key} className="sg-body flex items-start gap-2.5">

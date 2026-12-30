@@ -19,6 +19,12 @@ export const messages = {
   'faq.4.q': 'Can I cancel anytime?',
   'faq.4.a': 'Yes. Cancel anytime from the app settings and you keep access until the end of the paid period. See the <link>refund policy</link> for details.',
 
+  // the free plan (flag free_tier); {freeMinutes} and {freeDays} are shared/plans.js
+  'free.lede': 'After the {trialHyphen} trial, {freeMinutes} minutes a day stay free. Pick a plan to let it run all day.',
+  'free.heading': 'Free plan: {freeMinutes} minutes a day',
+  'free.body': 'After the trial you keep {freeMinutes} minutes of detection a day, with your streak, every alert and the last {freeDays} days of history. It starts by itself and needs no card. Older history stays on your device and shows again with a paid plan.',
+  'includes.headingPaid': 'What every paid plan includes',
+  'faq.1.aFree': 'Every account starts with a {trialHyphen} free trial that includes full detection and tracking features, with no credit card required. When the trial ends, you keep {freeMinutes} minutes of detection a day for free. Pick a plan if you want it to run all day.',
   'cta.heading': 'Try it free for {trialDaysText}.',
   'cta.note': 'No card to start. Curious first? Read <how>how the detection works</how>, or <calc>work out what biting costs you</calc>.',
 } satisfies Record<string, string>;

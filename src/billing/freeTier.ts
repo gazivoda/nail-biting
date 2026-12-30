@@ -1,6 +1,6 @@
 // The free tier's two limits, as plain functions (flag free_tier; the numbers are the owner's, set on the
 // server with FREE_TIER_DETECTION_MINUTES and FREE_TIER_HISTORY_DAYS and delivered in
-// user.entitlement.free_tier, see shared/plans.js). OWNER DECISION PENDING: the defaults are placeholders.
+// user.entitlement.free_tier, see shared/plans.js). The owner chose the defaults on 2026-12-30.
 //
 //   * Detection time per day: counted on this device (detection runs here, so the server cannot count it).
 //     A person who clears their browser data or uses another browser gets a fresh allowance; that is a
@@ -33,6 +33,19 @@ export function usageToday(stored: FreeUsage | null | undefined, now: Date): Fre
 export function addSeconds(stored: FreeUsage | null | undefined, seconds: number, now: Date): FreeUsage {
   const today = usageToday(stored, now);
   return { day: today.day, seconds: today.seconds + seconds };
+}
+
+/** A hidden tab's timer runs as rarely as once a minute; a longer gap means the computer slept, and that is not detection time. */
+export const MAX_TICK_GAP_MS = 90_000;
+
+/**
+ * Whole seconds of detection between two ticks, by the clock (a browser slows the timers of a hidden tab, so counting
+ * ticks would count too little), and the moment the next tick measures from. `last` is null when detection was off.
+ */
+export function elapsedSeconds(last: number | null, now: number): { seconds: number; last: number } {
+  if (last === null || now < last || now - last > MAX_TICK_GAP_MS) return { seconds: 0, last: now };
+  const seconds = Math.floor((now - last) / 1000);
+  return { seconds, last: last + seconds * 1000 };
 }
 
 export function minutesUsed(usage: FreeUsage): number {

@@ -46,7 +46,8 @@ function FeatureList({ features }: { features: string[] }) {
   );
 }
 
-export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1' | 'h2' }) {
+/** `lede`: the line under the heading, when the page has its own (/pricing names the free plan there; the homepage keeps its text). */
+export function PricingSection({ headingAs: Heading = 'h2', lede }: { headingAs?: 'h1' | 'h2'; lede?: string }) {
   const t = useSiteT(useChromeT);
   const signInHref = useSignInHref();
   const bag = useSiteBag();   // the list prices written for the language ($29.00 in English)
@@ -92,7 +93,7 @@ export function PricingSection({ headingAs: Heading = 'h2' }: { headingAs?: 'h1'
               : t.rich('pricing.heading', undefined, { mark: chunks => <span className="sg-mark">{chunks}</span> })}
         </Heading>
         <p className="sg-lede mt-4 max-w-2xl">
-          {t('pricing.lede')}
+          {lede ?? t('pricing.lede')}
         </p>
       </div>
 

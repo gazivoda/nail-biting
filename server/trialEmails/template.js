@@ -8,6 +8,7 @@
 // quoted, no outcome is promised, nothing medical.
 
 import { esc } from '../weeklyEmail/template.js';
+import { FREE_TIER_DEFAULTS } from '../../shared/plans.js';
 
 const BRAND_INK = '#0B2A1E';
 const BODY_INK = '#1F2F27';
@@ -39,6 +40,9 @@ export function plansSentence(lifetimeUsd) {
     ? `The plans are $2.99 a month, $29 a year, or ${lifetimeUsd} once for Lifetime. Monthly and yearly can be cancelled anytime from the app settings.${REFUND_SENTENCE}`
     : `The plans are $2.99 a month or $29 a year, and you can cancel anytime from the app settings.${REFUND_SENTENCE}`;
 }
+
+const FREE_MINUTES = FREE_TIER_DEFAULTS.detectionMinutesPerDay;
+const FREE_DAYS = FREE_TIER_DEFAULTS.historyDays;
 
 function paragraphs(lines) {
   return lines
@@ -128,13 +132,17 @@ export function buildTrialCheckinEmail({ name, trialEndDate, appUrl }) {
 }
 
 /** Sent about a day before the trial ends, to someone who has not chosen a plan. */
-export function buildTrialEndingEmail({ name, trialEndDate, appUrl, lifetimeUsd = null }) {
+export function buildTrialEndingEmail({ name, trialEndDate, appUrl, lifetimeUsd = null, freePlan = false }) {
   const firstName = firstNameOf(name);
   const date = formatTrialEnd(trialEndDate);
+  const ends = date ? `Your free trial of Stop Biting ends on ${date}.` : 'Your free trial of Stop Biting ends in about a day.';
   const bodyLines = [
-    date
-      ? `Your free trial of Stop Biting ends on ${date}. To keep detection running after that, choose a plan in the app.`
-      : 'Your free trial of Stop Biting ends in about a day. To keep detection running after that, choose a plan in the app.',
+    ...(freePlan
+      ? [
+        `${ends} After that you keep ${FREE_MINUTES} minutes of detection a day for free, with the last ${FREE_DAYS} days of history. You do not have to do anything.`,
+        'If you want it to run all day, choose a plan in the app.',
+      ]
+      : [`${ends} To keep detection running after that, choose a plan in the app.`]),
     plansSentence(lifetimeUsd),
   ];
   const { html, text } = layout({
@@ -149,14 +157,16 @@ export function buildTrialEndingEmail({ name, trialEndDate, appUrl, lifetimeUsd 
 }
 
 /** Sent a day after the trial ended, to someone who has not chosen a plan. */
-export function buildTrialEndedEmail({ name, appUrl, lifetimeUsd = null }) {
+export function buildTrialEndedEmail({ name, appUrl, lifetimeUsd = null, freePlan = false }) {
   const firstName = firstNameOf(name);
   const subject = endedSubject(firstName);
   const { html, text } = layout({
     title: subject,
     heading: `Hey ${firstName}, how did it go?`,
     bodyLines: [
-      'Your free trial has ended. To keep using detection, choose a plan in the app.',
+      freePlan
+        ? `Your free trial has ended, and you are on the free plan now: ${FREE_MINUTES} minutes of detection a day. Spread them over the day or use them for your worst half hour. To let it run all day, choose a plan in the app.`
+        : 'Your free trial has ended. To keep using detection, choose a plan in the app.',
       plansSentence(lifetimeUsd),
     ],
     button: { label: 'Open Stop Biting', href: appUrl },

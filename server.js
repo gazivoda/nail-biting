@@ -23,6 +23,7 @@ import {
 } from './server/marketing/gatedPages.js';
 import { createCopyIsOn } from './server/marketing/copyFlags.js';
 import { postPreloadTag } from './server/marketing/postPreload.js';   // the preload hint for the article JSON on /blog/<slug>
+import { createFreeTierCopy } from './server/marketing/freeTierCopy.js';   // the free plan in the same words (flag free_tier)
 import { createLifetimeCopy } from './server/marketing/lifetimeCopy.js';   // the Lifetime plan in the words crawlers read (flag lifetime_plan)
 import { anyRuleActive, fillCopyTokens, flagAware, flagAwareDeep } from './shared/flagCopy.js';   // WS11b: copy that follows the feature flags
 import { TRIAL_HYPHEN, TRIAL_MS, describeDays, lifetimePriceUsd, referralCreditDays } from './shared/plans.js';   // WS9: the one trial length (TRIAL_DAYS), the Lifetime list price
@@ -82,7 +83,7 @@ const APP_URL = process.env.APP_URL || `http://localhost:${PORT}`;
 // Features that are on for the live site without being listed in FEATURE_FLAGS there. `FEATURE_FLAGS=...,-name` turns
 // one off again (server/features.js). The emailed sign-in link also needs RESEND_API_KEY; without it Google is offered alone.
 if (APP_URL.replace(/\/+$/, '') === 'https://stopbiting.today' && !process.env.ELECTRON_PROTOCOL) {
-  process.env.DEFAULT_FEATURE_FLAGS ??= 'signin_magic_link,locale_es,locale_de,locale_pt_br,locale_zh_cn,locale_hi,locale_ar,locale_fr,locale_bn,locale_id,locale_ur';
+  process.env.DEFAULT_FEATURE_FLAGS ??= 'signin_magic_link,free_tier,locale_es,locale_de,locale_pt_br,locale_zh_cn,locale_hi,locale_ar,locale_fr,locale_bn,locale_id,locale_ur';
 }
 
 if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !JWT_SECRET) {
@@ -852,6 +853,7 @@ if (!existsSync(distPath)) {
   // Lifetime price id (the visible card needs the same two things, server/marketing/copyFlags.js). Off, every function
   // below returns what it is given, so nothing is served differently. Decided once, here: flags change only on a restart.
   const LIFETIME = createLifetimeCopy({ on: copyIsOn('lifetime_plan'), price: lifetimePriceUsd() });
+  const FREE = createFreeTierCopy({ on: copyIsOn('free_tier') });   // runs after LIFETIME everywhere
   if (LIFETIME.on) {
     console.log(`[marketing] lifetime_plan: pricing copy names the Lifetime plan ($${LIFETIME.price}; LIFETIME_PRICE_USD must equal the Paddle price)`);
   } else if (flags.isOn('lifetime_plan')) {
@@ -1037,7 +1039,7 @@ if (!existsSync(distPath)) {
     const links = pageLinks ? gatedLinksArticleHtml(GATED_LINKS, escapeHtml) : '';
     return html
       .replace('</head>', `  ${SSR_ARTICLE_HEAD}\n  </head>`)
-      .replace('<div id="root">', `<div id="root"><article id="ssr-page-content">${LIFETIME.article(copyHtml(articleInnerHtml))}${links}</article>`);
+      .replace('<div id="root">', `<div id="root"><article id="ssr-page-content">${FREE.article(LIFETIME.article(copyHtml(articleInnerHtml)))}${links}</article>`);
   }
 
   // Sections come straight from blogPosts.ts via seo-content.json. `body` and
@@ -1582,7 +1584,7 @@ if (!existsSync(distPath)) {
   );
   if (existsSync(indexPath)) {
     // The one product node (#app) of the shell says what is for sale: with the Lifetime plan on, it lists that offer too.
-    indexHtmlRaw = LIFETIME.shell(readFileSync(indexPath, 'utf-8'));
+    indexHtmlRaw = FREE.shell(LIFETIME.shell(readFileSync(indexPath, 'utf-8')));
     // MedicalCondition comes off both shells — it is only ever re-emitted
     // per page. FAQPage comes off the default shell too, so it survives on the
     // homepage alone (see app.get('/') below); no other route may carry it.
@@ -1742,7 +1744,7 @@ if (!existsSync(distPath)) {
   // they are all off. It lists the flags as the WORDS see them (copyIsOn): for the Lifetime plan that is the flag AND the
   // Lifetime price id, the same decision the crawler copy and the FAQPage data follow, so the page's FAQ cannot say what
   // the schema does not. With the flag on but no price id it is absent and the response is the one of the flag being off.
-  const copyMarkerFlags = ['event_sync', 'phone_companion', 'lifetime_plan'].filter(name => copyIsOn(name));
+  const copyMarkerFlags = ['event_sync', 'phone_companion', 'lifetime_plan', 'free_tier'].filter(name => copyIsOn(name));
   const copyMarkerTag = copyMarkerFlags.length ? `<meta name="sb-copy-flags" content="${copyMarkerFlags.join(' ')}">` : '';
   // ── Localized marketing pages (WS12b) ───────────────────────────────────────
   // dist/i18n/<locale>.json holds each language's rendered pages and its review marker (src/i18n/locales/<x>/reviewed.ts).
@@ -2134,9 +2136,9 @@ if (!existsSync(distPath)) {
     injected = injected.replace('</head>', legalPageSchemas('/terms-and-conditions', 'Terms of Service', description));
     injected = injectSsrArticle(injected,
       '<h1>Terms of Service</h1>' +
-      '<p class="article-summary">Last updated December 26, 2026. These are the terms for using Stop Biting at stopbiting.today, including the free trial, subscriptions and billing, the Lifetime plan, the referral program, refunds, acceptable use and governing law.</p>' +
+      '<p class="article-summary">Last updated December 30, 2026. These are the terms for using Stop Biting at stopbiting.today, including the free trial, the free plan, subscriptions and billing, the Lifetime plan, the referral program, refunds, acceptable use and governing law.</p>' +
       '<h2>In this policy</h2>' +
-      '<ul><li>Acceptance of Terms</li><li>Description of Service</li><li>Free Trial</li><li>Subscriptions and Billing</li><li>Lifetime Plan</li><li>Referral Program</li><li>Refunds</li><li>User Accounts</li><li>Acceptable Use</li><li>Privacy</li><li>Disclaimer of Warranties</li><li>Limitation of Liability</li><li>Changes to Terms</li><li>Governing Law</li><li>Contact</li></ul>');
+      '<ul><li>Acceptance of Terms</li><li>Description of Service</li><li>Free Trial and Free Plan</li><li>Subscriptions and Billing</li><li>Lifetime Plan</li><li>Referral Program</li><li>Refunds</li><li>User Accounts</li><li>Acceptable Use</li><li>Privacy</li><li>Disclaimer of Warranties</li><li>Limitation of Liability</li><li>Changes to Terms</li><li>Governing Law</li><li>Contact</li></ul>');
     sendHtml(res, injectNoscriptNav(injected), 200, pageLastmod('/terms-and-conditions'));
   });
 
@@ -2193,20 +2195,22 @@ if (!existsSync(distPath)) {
   // The Lifetime plan (LIFETIME.llmsTxt / .llmsFull) is the same kind of addition: a Lifetime bullet in the Pricing
   // block, and a Pricing section llms-full.txt never had, only while the plan is for sale.
   // The pages of each live language are listed the same way (server/marketing/localePages.js).
-  if ((GATED_OPEN || LIFETIME.on || liveLocales(LOCALE_STATES).length) && existsSync(LLMS_TXT_PATH)) {
+  const freeLlmsTxt = text => FREE.llmsTxt(LIFETIME.llmsTxt(text));
+  const freeLlmsFull = text => FREE.llmsFull(LIFETIME.llmsFull(text));
+  if ((GATED_OPEN || LIFETIME.on || FREE.on || liveLocales(LOCALE_STATES).length) && existsSync(LLMS_TXT_PATH)) {
     let llmsTxt = null;   // built on the first request: COMPARE_META (the descriptions) is declared further down
     app.get('/llms.txt', (_req, res) => {
-      llmsTxt ??= withLocaleLlmsTxt(LIFETIME.llmsTxt(withGatedLlmsTxt(
+      llmsTxt ??= withLocaleLlmsTxt(freeLlmsTxt(withGatedLlmsTxt(
         readFileSync(LLMS_TXT_PATH, 'utf-8'),
         gatedLlmsTxtLines(GATED_CONTENT, path => COMPARE_META[path]),
       )), LOCALE_CTX);
       res.set('Cache-Control', 'public, max-age=0').type('text/plain; charset=utf-8').send(llmsTxt);
     });
   }
-  if ((GATED_OPEN || COPY_ACTIVE || LIFETIME.on) && existsSync(LLMS_FULL_PATH)) {
+  if ((GATED_OPEN || COPY_ACTIVE || LIFETIME.on || FREE.on) && existsSync(LLMS_FULL_PATH)) {
     // A section a marker emptied leaves a bare "### " line in the text version; drop it with its blank line.
     const resolveBlock = text => flagAware(fillCopyTokens(text, COPY_TOKENS), copyIsOn).replace(/^### *\n\n/gm, '');
-    const llmsFullTxt = LIFETIME.llmsFull(withGatedLlmsFull(
+    const llmsFullTxt = freeLlmsFull(withGatedLlmsFull(
       copyHtml(readFileSync(LLMS_FULL_PATH, 'utf-8')),
       gatedLlmsFullText(GATED_CONTENT, GATED_FILE.llmsFull, resolveBlock),
     ));
@@ -2436,11 +2440,11 @@ if (!existsSync(distPath)) {
     if (!indexHtml) return res.sendFile(indexPath, HTML_SENDFILE_OPTS);
     // LIFETIME.meta hands the object back untouched unless the Lifetime plan is for sale; the literals stay as they
     // were (scripts/sync-seo.mjs reads them for llms.txt).
-    let injected = injectMeta(indexHtml, LIFETIME.meta({
+    let injected = injectMeta(indexHtml, FREE.meta(LIFETIME.meta({
       title: 'Pricing: $2.99/month or $29/year | Stop Biting',
       description: `Stop Biting pricing: ${TRIAL_HYPHEN} free trial, no card required. Then $2.99/month or $29/year (about $2.42/month, save 19%). Cancel anytime.`,
       canonical: 'https://stopbiting.today/pricing',
-    }));
+    })));
     // This page used to declare its own SoftwareApplication with its own copy of
     // the three Offers. The shell (index.html) already ships that entity on every
     // route, so the money page described the product as two unlinked nodes — and
@@ -3228,6 +3232,7 @@ if (!ELECTRON_PROTOCOL) {
     appUrl: APP_URL,
     replyTo: ADMIN_EMAIL,
     lifetimeUsd: () => (lifetimeOnSale ? `$${lifetimePriceUsd()}` : null),
+    freePlan: flags.isOn('free_tier'),
   });
 }
 

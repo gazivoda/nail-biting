@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { hasAll, parsePricePreview, previewPrices } from './prices';
 import { forgetReferral, parseRefParam, pendingReferral, REFERRAL_KEEP_MS, rememberReferral } from './referral';
 import { cleanGiftCode, forgetGiftCode, GIFT_KEEP_MS, pendingGiftCode, rememberGiftCode, takeGiftCode } from './giftCode';
-import { addSeconds, dayKey, limitReached, minutesUsed, secondsLeft, usageToday, visibleHistory } from './freeTier';
+import { addSeconds, dayKey, elapsedSeconds, MAX_TICK_GAP_MS, limitReached, minutesUsed, secondsLeft, usageToday, visibleHistory } from './freeTier';
 import { planOverride } from './planLabel';
 import { resetStorage, useMemoryStorage } from '../../test-utils/memoryStorage';
 import { resetFlagsForTests } from '../features/flags';
@@ -185,5 +185,24 @@ describe('with every flag off the new surfaces draw nothing', () => {
   });
   it('ReferralCard (Settings), and it needs no signed-in session to say so', () => {
     expect(renderToStaticMarkup(createElement(ReferralCard))).toBe('');
+  });
+});
+
+describe('the free plan\'s clock', () => {
+  it('counts real seconds between ticks, however rarely a hidden tab ticks', () => {
+    let { last } = elapsedSeconds(null, 1000);
+    let total = 0;
+    for (const now of [2004, 3010, 63_010, 123_500]) {   // two visible ticks, then once a minute
+      const step = elapsedSeconds(last, now);
+      total += step.seconds;
+      last = step.last;
+    }
+    expect(total).toBe(122);
+  });
+
+  it('starts at zero, and does not count a sleeping computer or a clock that went back', () => {
+    expect(elapsedSeconds(null, 5000)).toEqual({ seconds: 0, last: 5000 });
+    expect(elapsedSeconds(1000, 1000 + MAX_TICK_GAP_MS + 1).seconds).toBe(0);
+    expect(elapsedSeconds(5000, 1000)).toEqual({ seconds: 0, last: 1000 });
   });
 });
