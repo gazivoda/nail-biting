@@ -178,7 +178,7 @@ function getDeskWorkersContent(): PageContent {
           '<tr><td>Wrist sensor</td><td>Vibrates on the movement, at the desk and away from it</td><td>You have to buy and wear it, and it covers the hand it is on</td></tr>' +
           '<tr><td>Bitter polish</td><td>Tastes bad once the nail is in your mouth</td><td>Acts after the bite starts, and needs putting on again</td></tr>' +
           '<tr><td>Paper log or tracker app</td><td>Shows you when and where you bite</td><td>Records only what you notice</td></tr>' +
-          '</tbody></table><p>Several webcam apps exist. We compare <a href="/compare/ai-detection-apps">ten of them on platform, price and privacy</a>, including a free one.</p>',
+          '</tbody></table><p>Several webcam apps exist. We compare <a href="/compare/ai-detection-apps">them on platform, price and privacy</a>, including a free one.</p>',
       },
       {
         heading: 'Why do I bite my nails while working?',
@@ -448,10 +448,12 @@ function getMacContent(): PageContent {
       },
       {
         heading: 'Which other nail biting apps work on a Mac?',
-        body: 'Nine others do, going by each vendor’s own pages. We have not tested them. If you want something free, look at BitingOff, a Mac app, or Nonyxa Steady, which runs in the browser. If you would rather pay once than subscribe, look at Nailed’s Mac app, BiteBye, NoFingo or Awaira. If you want other habits covered too, look at Hands Off, Awaira or SmartBehavior.',
+        body: 'Eleven others do, going by each vendor’s own pages. We have not tested them. If you want something free, look at Habitron or BitingOff, which you install, or Nonyxa Steady, which runs in the browser. If you would rather pay once than subscribe, look at Nailed’s Mac app, BiteBye, NoFingo or Awaira. If you want other habits covered too, look at Hands Off, Awaira or SmartBehavior.',
         html: '<table><thead><tr><th>App</th><th>How it runs on a Mac</th><th>Price</th><th>Checked</th></tr></thead><tbody>' +
           '<tr><td>Awaira</td><td>Mac app or browser version</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted prices</td><td>26 December 2026</td></tr>' +
           '<tr><td>BiteBye</td><td>Installed app</td><td>$19 one-time, shown as a launch price</td><td>26 December 2026</td></tr>' +
+          '<tr><td>Habitron</td><td>Installed app, Apple silicon, macOS 11 or later</td><td>Free</td><td>30 December 2026</td></tr>' +
+          '<tr><td>Habit Guard</td><td>Installed app, Apple silicon, macOS 14 or later; an early version</td><td>Free, open source</td><td>30 December 2026</td></tr>' +
           '<tr><td>BitingOff</td><td>Mac App Store app, macOS 12 or later</td><td>Free on the US App Store</td><td>29 December 2026</td></tr>' +
           '<tr><td>Hands Off</td><td>Installed app</td><td>€2.99/mo</td><td>27 December 2026</td></tr>' +
           '<tr><td>NailBiteMenu</td><td>Open-source menu bar app, macOS 15.6 or later</td><td>No price found</td><td>13 October 2026</td></tr>' +
@@ -474,7 +476,7 @@ function getMacContent(): PageContent {
           ['What does it cost?', `A ${TRIAL_HYPHEN} free trial with no credit card, then $2.99/month or $29/year.`],
         ],
       ),
-      verificationSection('This page was last reviewed on 29 December 2026. It describes the browser version of Stop Biting only. Each other app in the table was read on its own website or App Store listing on the date shown beside it, and none was tested. Prices and features change, so confirm on the vendor’s own site before buying.'),
+      verificationSection('This page was last reviewed on 30 December 2026. It describes the browser version of Stop Biting only. Each other app in the table was read on its own website or App Store listing on the date shown beside it, and none was tested. Prices and features change, so confirm on the vendor’s own site before buying.'),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
@@ -509,11 +511,13 @@ function getWindowsContent(): PageContent {
       },
       {
         heading: 'Which other nail biting apps work on Windows?',
-        body: 'Seven others do, going by each vendor’s own pages. We have not tested them. If you want a free sound reminder and nothing else, try Nonyxa Steady. If you would rather pay once than subscribe, look at BiteBye, HabitCam or Awaira. If you want other habits covered too, look at Hands Off, Awaira or SmartBehavior.',
+        body: 'Nine others do, going by each vendor’s own pages. We have not tested them. If you want something free, look at Habitron, which you install, or Nonyxa Steady, which runs in the browser. If you would rather pay once than subscribe, look at BiteBye, HabitCam or Awaira. If you want other habits covered too, look at Hands Off, Awaira or SmartBehavior.',
         html: '<table><thead><tr><th>App</th><th>How it runs on Windows</th><th>Price</th><th>Checked</th></tr></thead><tbody>' +
           '<tr><td>Awaira</td><td>Windows app or browser version</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted prices</td><td>26 December 2026</td></tr>' +
           '<tr><td>BiteBye</td><td>Installed app, Windows 10 and 11</td><td>$19 one-time, shown as a launch price</td><td>26 December 2026</td></tr>' +
           '<tr><td>HabitCam</td><td>Installed app</td><td>$19.99 one-time at launch, regularly $39.99</td><td>13 October 2026</td></tr>' +
+          '<tr><td>Habitron</td><td>Installed app, Windows 10 and 11</td><td>Free</td><td>30 December 2026</td></tr>' +
+          '<tr><td>Habit Guard</td><td>Installed app, Windows 10 and 11; an early version</td><td>Free, open source</td><td>30 December 2026</td></tr>' +
           '<tr><td>Hands Off</td><td>Installed app</td><td>€2.99/mo</td><td>27 December 2026</td></tr>' +
           '<tr><td>Nailed</td><td>In the browser</td><td>Free for 30 minutes a day, then $2.99/mo, $24.99/yr or $49.99 one-time</td><td>26 December 2026</td></tr>' +
           '<tr><td>Nonyxa Steady</td><td>In the browser, no sign-in, no saved history</td><td>Free</td><td>27 December 2026</td></tr>' +
@@ -533,7 +537,7 @@ function getWindowsContent(): PageContent {
           ['What does it cost?', `A ${TRIAL_HYPHEN} free trial with no credit card, then $2.99/month or $29/year.`],
         ],
       ),
-      verificationSection('This page was last reviewed on 27 December 2026. The table of other apps uses details we read on each vendor’s own site or store listing on the date in its row, and the comparison page links to those sources. Prices change, so confirm before buying.'),
+      verificationSection('This page was last reviewed on 30 December 2026. The table of other apps uses details we read on each vendor’s own site or store listing on the date in its row, and the comparison page links to those sources. Prices change, so confirm before buying.'),
       MEDICAL_DISCLAIMER_SECTION,
     ],
     relatedPosts: [
@@ -906,13 +910,14 @@ function getVsHandsOffContent(): PageContent {
           '<tr><td>Awaira</td><td>Mac, Windows, Linux, Android, iPhone and a browser version</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted prices</td><td>26 December 2026</td></tr>' +
           '<tr><td>BiteBye</td><td>Mac, Windows 10 and 11</td><td>$19 one-time, shown as a launch price</td><td>26 December 2026</td></tr>' +
           '<tr><td>Nonyxa Steady</td><td>Computer browser, no sign-in, no saved history</td><td>Free</td><td>29 December 2026</td></tr>' +
+          '<tr><td>Habitron</td><td>Mac (Apple silicon), Windows, Android</td><td>Free</td><td>30 December 2026</td></tr>' +
           '<tr><td>BitingOff</td><td>Mac, macOS 12 or later</td><td>Free on the US App Store</td><td>29 December 2026</td></tr>' +
-          '</tbody></table><p>Behaviours, trials and four more apps are in the <a href="/compare/ai-detection-apps">full comparison of AI detection apps</a>.</p>',
+          '</tbody></table><p>Behaviours, trials and more apps are in the <a href="/compare/ai-detection-apps">full comparison of AI detection apps</a>.</p>',
       },
       faqSection(
         'Unless an answer names another date, it uses the same 27 December 2026 verification against handsoffapp.com as the rest of this page.',
         [
-          ['Is there a free alternative to Hands Off?', `Yes. Nonyxa Steady is a free sound reminder in the browser, and BitingOff is a free Mac app on the US App Store (both checked on 29 December 2026). Stop Biting is paid after a ${TRIAL_HYPHEN} free trial with no credit card.`],
+          ['Is there a free alternative to Hands Off?', `Yes. Habitron is free for Mac, Windows and Android and also covers hair pulling and skin picking (checked on 30 December 2026). Nonyxa Steady is a free sound reminder in the browser, and BitingOff is a free Mac app on the US App Store (both checked on 29 December 2026). Stop Biting is paid after a ${TRIAL_HYPHEN} free trial with no credit card.`],
           ['Is Stop Biting or Hands Off more private?', 'Both process the webcam feed entirely on your device and neither transmits camera data. Stop Biting publishes a technical explainer of its on-device detection; Hands Off states it records no video and is GDPR compliant.'],
           ['Does Hands Off have a web version?', 'No — as of 27 December 2026 it’s a Mac and Windows download. Stop Biting additionally runs in the browser as a PWA.'],
           ['Which is cheaper?', 'Monthly, they’re effectively the same (~$/€2.99). Stop Biting’s $29/year annual plan is about 19% cheaper over a year; Hands Off lists no annual option.'],
@@ -1072,12 +1077,12 @@ function getVsSmartBehaviorContent(): PageContent {
 function getAiDetectionAppsContent(): PageContent {
   return {
     title: 'AI Apps That Detect Nail Biting, Compared',
-    subtitle: 'Four apps compared in detail and seven more in brief. All use on-device AI to catch nail biting in real time. Here’s the honest head-to-head, including where ours loses.',
-    intro: 'Real-time AI nail biting detection went from one app to a real category. This page compares four products in detail that watch for hand-to-mouth movement through a camera and interrupt the habit as it happens — Stop Biting ($2.99/month or $29/year), Hands Off (€2.99/month), Nailed (web app free for 30 minutes a day, then $2.99/month) and SmartBehavior (no price on its website; $4.99 on its US App Store listing). All four process video on-device. Seven more webcam apps, including Awaira, BiteBye and the free Nonyxa Steady, are in a shorter table below. Our per-app pages go deeper on each match-up. Disclosure: Stop Biting is our product. Every claim about the three main competitors was re-verified against the vendors’ own websites and app store listings on 26 December 2026 (Nailed) and 27 December 2026 (Hands Off and SmartBehavior), and we’ve noted honestly where each alternative beats us.',
+    subtitle: 'Four apps compared in detail and nine more in brief. All use on-device AI to catch nail biting in real time. Here’s the honest head-to-head, including where ours loses.',
+    intro: 'Real-time AI nail biting detection went from one app to a real category. This page compares four products in detail that watch for hand-to-mouth movement through a camera and interrupt the habit as it happens — Stop Biting ($2.99/month or $29/year), Hands Off (€2.99/month), Nailed (web app free for 30 minutes a day, then $2.99/month) and SmartBehavior (no price on its website; $4.99 on its US App Store listing). All four process video on-device. Nine more webcam apps, including Awaira, BiteBye and the free Nonyxa Steady, are in a shorter table below. Our per-app pages go deeper on each match-up. Disclosure: Stop Biting is our product. Every claim about the three main competitors was re-verified against the vendors’ own websites and app store listings on 26 December 2026 (Nailed) and 27 December 2026 (Hands Off and SmartBehavior), and we’ve noted honestly where each alternative beats us.',
     sections: [
       {
         heading: 'Which apps detect nail biting in real time?',
-        body: 'We compare four in detail: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device. Seven more are in the next table: Awaira, BiteBye, Nonyxa Steady, BitingOff, NoFingo, HabitCam and NailBiteMenu.\n\nThe details in this first table were re-verified against each vendor’s public website, and their app store listings where those exist: Nailed on 26 December 2026, Hands Off and SmartBehavior on 27 December 2026. Pricing and features change — confirm before buying.',
+        body: 'We compare four in detail: Stop Biting, Hands Off, Nailed and SmartBehavior. All four process video on-device. Nine more are in the next table: Awaira, BiteBye, Nonyxa Steady, BitingOff, Habitron, Habit Guard, NoFingo, HabitCam and NailBiteMenu.\n\nThe details in this first table were re-verified against each vendor’s public website, and their app store listings where those exist: Nailed on 26 December 2026, Hands Off and SmartBehavior on 27 December 2026. Pricing and features change — confirm before buying.',
         html: '<table><thead><tr><th></th><th>Stop Biting</th><th>Hands Off</th><th>Nailed</th><th>SmartBehavior</th></tr></thead><tbody>' +
           '<tr><td>Platforms</td><td>Web app (PWA) in a browser on Mac or Windows</td><td>Mac, Windows</td><td>Web app on Windows, Mac or Linux; separate Mac app for macOS 13+ on Apple M1 or later</td><td>iOS, Android, Windows; iPad app also runs on Apple Silicon Macs</td></tr>' +
           '<tr><td>Behaviors</td><td>Nail biting</td><td>Five BFRBs (nail biting, skin picking, brow/lash pulling, ear picking, nose picking listed)</td><td>Nail biting</td><td>Nail biting, skin picking, hair pulling, other BFRBs</td></tr>' +
@@ -1089,16 +1094,18 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'What other webcam apps detect nail biting?',
-        body: 'Seven more came up in our later checks. We read each vendor’s own page on the date in the table and have not tested the apps. Several cost less over time than our subscription if you want a single payment.\n\nAwaira covers the most devices and also has a browser version. BiteBye is the lowest one-time price here that we found for both Mac and Windows. Nonyxa Steady is free, runs in the browser and needs no sign-in; it plays a sound and keeps no history. BitingOff is free for Mac and does keep a history. NoFingo has a Mac app, with Windows on a waitlist. HabitCam covers Windows and Linux. NailBiteMenu is an open-source Mac app.',
+        body: 'Nine more came up in our later checks. We read each vendor’s own page on the date in the table and have not tested the apps. Several cost less over time than our subscription if you want a single payment.\n\nAwaira covers the most devices and also has a browser version. BiteBye is the lowest one-time price here that we found for both Mac and Windows. Nonyxa Steady is free, runs in the browser and needs no sign-in; it plays a sound and keeps no history. BitingOff is free for Mac and does keep a history. NoFingo has a Mac app, with Windows on a waitlist. HabitCam covers Windows and Linux. NailBiteMenu is an open-source Mac app.',
         html: '<table><thead><tr><th>App</th><th>Platforms</th><th>Behaviors</th><th>Price</th><th>Free trial</th><th>Checked</th></tr></thead><tbody>' +
           '<tr><td><a href="https://awaira.app/" target="_blank" rel="noopener noreferrer">Awaira</a></td><td>Mac, Windows, Linux, Android, iPhone and a browser version</td><td>Hair pulling, skin picking, nail biting and other BFRBs</td><td>$4.99/mo, $19.99/yr or $39.99 one-time, shown as discounted prices; iPhone sold separately</td><td>7 days</td><td>26 December 2026</td></tr>' +
           '<tr><td><a href="https://bitebye.app/" target="_blank" rel="noopener noreferrer">BiteBye</a></td><td>Mac, Windows 10 and 11</td><td>Nail biting</td><td>$19 one-time, shown as a launch price</td><td>7 days, no card</td><td>26 December 2026</td></tr>' +
           '<tr><td><a href="https://nonyxa.com/tools/steady/" target="_blank" rel="noopener noreferrer">Nonyxa Steady</a></td><td>Computer browser with a webcam; a separate iPhone app has its own version</td><td>Fingertips near the mouth</td><td>Free in the browser</td><td>Not needed</td><td>29 December 2026</td></tr>' +
           '<tr><td><a href="https://bitingoff.com/" target="_blank" rel="noopener noreferrer">BitingOff</a></td><td>macOS 12 or later</td><td>Nail biting</td><td>Free on the US App Store</td><td>Not needed</td><td>29 December 2026</td></tr>' +
+          '<tr><td><a href="https://habitron.app/" target="_blank" rel="noopener noreferrer">Habitron</a></td><td>Mac (Apple silicon), Windows 10 and 11, Android 8 or later</td><td>Nail biting, hair pulling, skin picking, nose picking, face touching</td><td>Free</td><td>Not needed</td><td>30 December 2026</td></tr>' +
+          '<tr><td><a href="https://bugraskl.github.io/habit-guard/" target="_blank" rel="noopener noreferrer">Habit Guard</a></td><td>Windows 10 and 11, macOS 14 or later, Linux; an early version</td><td>Nail biting, hair and brow pulling, lip and skin picking</td><td>Free, open source</td><td>Not needed</td><td>30 December 2026</td></tr>' +
           '<tr><td><a href="https://nofingo.com/" target="_blank" rel="noopener noreferrer">NoFingo</a></td><td>Mac; Windows waitlist</td><td>Nail biting</td><td>$30 one-time</td><td>3 days</td><td>26 December 2026</td></tr>' +
           '<tr><td><a href="/compare/stop-biting-vs-habitcam">HabitCam</a></td><td>Windows, Linux</td><td>Hair pulling, skin picking, nail biting</td><td>$19.99 one-time at launch, regularly $39.99</td><td>7 days</td><td>13 October 2026</td></tr>' +
           '<tr><td><a href="/compare/stop-biting-vs-nailbitemenu">NailBiteMenu</a></td><td>macOS 15.6 or later</td><td>Nail biting</td><td>No price found; open source</td><td>Not stated</td><td>13 October 2026</td></tr>' +
-          '</tbody></table><p>All seven say the video is processed on your own device.</p>',
+          '</tbody></table><p>All nine say the video is processed on your own device.</p>',
       },
       {
         heading: 'Why do AI detectors work when willpower and bitter polish don’t?',
@@ -1122,12 +1129,17 @@ function getAiDetectionAppsContent(): PageContent {
       },
       {
         heading: 'How do I choose between these nail biting apps?',
-        body: 'Match the app to where your habit lives, not to feature counts.\n\nBite mainly at a computer, want tracking and a method around the alarm: Stop Biting — and the free trial needs no card, so testing it costs nothing.\n\nMultiple BFRBs (skin picking, brow pulling, ear picking) at a desktop: Hands Off or Awaira.\n\nOne payment instead of a subscription, on Mac or Windows: BiteBye or Awaira.\n\nJust an alert, for as little as possible: Nonyxa Steady, free in the browser, or Nailed, free for 30 minutes a day in its web app.\n\nBite mainly away from the computer, want it on your phone: SmartBehavior or Awaira.\n\nWhichever you pick, the mechanism is the same evidence-aligned idea: automate the awareness that habit reversal training requires and the habit itself suppresses.',
+        body: 'Match the app to where your habit lives, not to feature counts.\n\nBite mainly at a computer, want tracking and a method around the alarm: Stop Biting — and the free trial needs no card, so testing it costs nothing.\n\nMultiple BFRBs (skin picking, brow pulling, ear picking) at a desktop: Hands Off or Awaira.\n\nOne payment instead of a subscription, on Mac or Windows: BiteBye or Awaira.\n\nJust an alert, for nothing: Habitron if you can install an app, or in the browser Nonyxa Steady, or Nailed for 30 minutes a day.\n\nBite mainly away from the computer, want it on your phone: SmartBehavior or Awaira.\n\nWhichever you pick, the mechanism is the same evidence-aligned idea: automate the awareness that habit reversal training requires and the habit itself suppresses.',
+      },
+      {
+        heading: 'Why pay when some of these apps are free?',
+        body: 'You may not need to. If all you want is a sound when your hand goes up, try a free one first. Habitron, Habit Guard, Nonyxa Steady and BitingOff cost nothing.\n\nWhat a paid plan adds with Stop Biting is that nothing has to be installed, so it can run on a computer where you cannot add software. It also keeps a history of when you bite, counts your streaks, and explains what to do when the alarm sounds. Some free apps keep a history too: BitingOff and Habit Guard both say they do.',
+        html: '<p>The quickest way to decide is to try both. Our <a href="/#live-demo">60-second demo</a> needs no account.</p>',
       },
       faqSection(
         'These answers rest on our checks of the vendors’ own websites and app store listings between 26 and 29 December 2026; answers that depend on another check name its date.',
         [
-          ['Are there any free nail biting detection apps?', `Yes. Nonyxa Steady is a free sound reminder in the browser, with no sign-in and no saved history, and BitingOff is a free Mac app with an incident history (both checked on 29 December 2026). Nailed’s web app is free for 30 minutes a day (checked on 26 December 2026). NailBiteMenu is an open-source Mac app with no price on its pages (checked on 13 October 2026). Stop Biting has a ${TRIAL_HYPHEN} free trial that needs no credit card.`],
+          ['Are there any free nail biting detection apps?', `Yes, several. Habitron is free for Mac, Windows and Android with no account, and Habit Guard is free and open source for Windows, Mac and Linux (both checked on 30 December 2026). Nonyxa Steady is a free sound reminder in the browser, with no sign-in and no saved history, and BitingOff is a free Mac app with an incident history (both checked on 29 December 2026). Nailed’s web app is free for 30 minutes a day (checked on 26 December 2026). NailBiteMenu is an open-source Mac app with no price on its pages (checked on 13 October 2026). Stop Biting has a ${TRIAL_HYPHEN} free trial that needs no credit card.`],
           ['Do these apps upload your camera feed?', 'No. The four main apps process video on-device: Stop Biting and Nailed run MediaPipe models in WebAssembly, Hands Off states all processing is local, and SmartBehavior states it works 100% offline.'],
           ['Which of them detect more than nail biting?', 'Hands Off lists five BFRBs — nail biting, skin picking, brow or lash pulling, ear picking and nose picking — and SmartBehavior covers nail biting, skin picking, hair pulling and other BFRBs. Awaira covers hair pulling, skin picking and nail biting (checked 26 December 2026). Stop Biting and Nailed detect nail biting.'],
           ['Is there a nail biting detection app for iPhone or Android?', 'SmartBehavior has native iOS and Android apps, and so does Awaira (checked 26 December 2026). Stop Biting runs on a phone as a web app rather than an installed detector.'],

@@ -2697,12 +2697,12 @@ if (!existsSync(distPath)) {
     },
     '/solutions/for-mac': {
       title: 'Nail Biting App for Mac, No Install | Stop Biting',
-      description: `Stop Biting runs on a Mac in a browser tab and sounds an alarm as your hand reaches your mouth. See how nine other Mac apps compare. ${TRIAL_HYPHEN} free trial.`,
+      description: `Stop Biting runs on a Mac in a browser tab and sounds an alarm as your hand reaches your mouth. See how eleven other Mac apps compare. ${TRIAL_HYPHEN} free trial.`,
     },
     '/solutions/for-windows': {
       title: 'Nail Biting App for Windows, No Install | Stop Biting',
-      description: `Stop Biting runs on Windows in a browser tab and sounds an alarm as your hand reaches your mouth. See how seven other Windows apps compare. ${TRIAL_HYPHEN} free trial.`,
-      date: '2026-12-27',
+      description: `Stop Biting runs on Windows in a browser tab and sounds an alarm as your hand reaches your mouth. See how nine other Windows apps compare. ${TRIAL_HYPHEN} free trial.`,
+      date: '2026-12-30',
     },
     '/solutions/for-therapists': {
       title: 'Free Nail Biting Resources for Therapists | Stop Biting',
@@ -2766,8 +2766,8 @@ if (!existsSync(distPath)) {
     },
     '/compare/ai-detection-apps': {
       title: 'Best AI Apps to Stop Nail Biting: 2026 Comparison',
-      description: 'AI webcam apps that detect nail biting in 2026: Stop Biting, Hands Off, Nailed, SmartBehavior and seven more, compared on platforms, price and privacy.',
-      date: '2026-12-27',
+      description: 'AI webcam apps that detect nail biting in 2026: Stop Biting, Hands Off, Nailed, SmartBehavior and nine more, compared on platforms, price and privacy.',
+      date: '2026-12-30',
     },
     // The two entries below carry `flag`: the handler below answers 404 (the branded, noindex
     // page) until that flag is on, and sitemap.xml / the noscript nav list them only then. Their
