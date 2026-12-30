@@ -315,12 +315,12 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   },
   {
     slug: "acrylics-to-stop-nail-biting",
-    title: "Can Acrylic Nails Stop Nail Biting? What Actually Happens When You Get Extensions",
-    description: "Possibly: dermatology reviews say manicures can reduce biting in motivated patients, but no controlled trial has tested acrylics. When they help, what to add.",
+    title: "Can Acrylic Nails Stop Nail Biting?",
+    description: "They can help while you wear them, but they can weaken your nails and the habit can return. Which type suits a nail biter, and how to make it last.",
     tag: "Treatment",
-    readingMinutes: 6,
+    readingMinutes: 4,
     datePublished: "2026-04-23",
-    dateModified: "2026-09-11",
+    dateModified: "2026-12-30",
   },
   {
     slug: "nail-biting-cure",
@@ -388,11 +388,11 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   {
     slug: "nail-biting-30-day-plan",
     title: "Stop Nail Biting in 30 Days: A Week-by-Week Plan",
-    description: "We found no published data pinning down which weeks of practice give the steepest drop, so 30 days is a review point, not a finish line. The plan, week by week.",
+    description: "A week-by-week plan to stop biting your nails: notice, replace, prepare, then keep going. With a free printable log and what to expect after 30 days.",
     tag: "Treatment",
     readingMinutes: 6,
     datePublished: "2026-05-12",
-    dateModified: "2026-09-15",
+    dateModified: "2026-12-30",
   },
   {
     slug: "stop-biting-app-review",
@@ -554,7 +554,7 @@ export const BLOG_INDEX: BlogPostMeta[] = [
     tag: "Psychology",
     readingMinutes: 3,
     datePublished: "2026-07-16",
-    dateModified: "2026-12-27",
+    dateModified: "2026-12-30",
   },
   {
     slug: "nail-biting-immune-system",
@@ -649,11 +649,11 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   {
     slug: "stop-nail-biting-challenge",
     title: "30-Day Nail Biting Challenge: A Day-by-Day Guide",
-    description: "The 30-day plan to stop nail biting as one small task a day, with milestones and what to do after a missed day. Our own structure, not a tested protocol.",
+    description: "One small task a day for 30 days to stop biting your nails, with a free printable log and what to do after a missed day. Start any day, January 1 included.",
     tag: "Treatment",
-    readingMinutes: 3,
+    readingMinutes: 5,
     datePublished: "2026-07-16",
-    dateModified: "2026-10-20",
+    dateModified: "2026-12-30",
   },
   {
     slug: "nail-biting-vs-hair-pulling",
@@ -1216,11 +1216,11 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   {
     slug: "nail-biting-regular-nail-polish",
     title: "Does Regular Nail Polish Help You Stop Biting?",
-    description: "Ordinary nail polish has no bitter agent and no real barrier, yet many biters report it helps. Here is what is actually going on and how to use it.",
+    description: "It can help if you want to keep a manicure nice, and it can backfire once it chips. What a dermatology review says, and how to use polish well.",
     tag: "Products",
     readingMinutes: 3,
     datePublished: "2026-07-24",
-    dateModified: "2026-09-10",
+    dateModified: "2026-12-30",
   },
   {
     slug: "nail-biting-punishing-children",
@@ -1342,11 +1342,11 @@ export const BLOG_INDEX: BlogPostMeta[] = [
   {
     slug: "is-nail-biting-self-harm",
     title: "Is Nail Biting a Form of Self-Harm?",
-    description: "By the usual definitions, no: nail biting is a body-focused repetitive behavior. What the TLC Foundation and a 1,523-person study say about the difference.",
+    description: "Usually not. Self-harm is meant to hurt; nail biting mostly is not. What a study of 1,523 people found, where the line blurs, and when to get help.",
     tag: "Psychology",
     readingMinutes: 5,
     datePublished: "2026-10-08",
-    dateModified: "2026-11-09",
+    dateModified: "2026-12-30",
   },
   {
     slug: "nail-and-cuticle-picking",
