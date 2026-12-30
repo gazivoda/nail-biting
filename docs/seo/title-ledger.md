@@ -295,3 +295,13 @@ Read through the owner's Chrome, read-only; numbers and date ranges in `docs/seo
 
 - Hands Off: AI answers left us out for "hands off app alternative" (2026-12-27 check) and the page never used the word. It now has a dated table of alternatives and an FAQ answer on free ones. Description changed too.
 - Mac: same change the Windows page got on 2026-12-27. Titles, descriptions and bodies changed together, so the effects cannot be split.
+
+## 2026-12-30 (marketing manager, third run)
+
+| Date | URL | Old title | New title | Evaluate on |
+|---|---|---|---|---|
+| 2026-12-30 | `/compare/bitter-polish-alternative` | Stop Biting vs Bitter Nail Polish: Which Works? | Bitter Nail Polish Alternatives for Nail Biting | 2027-02-05 |
+
+- The page was shown often and never clicked, and it did not answer the question in its own address. It now opens with five alternatives in a table.
+- Search titles kept, descriptions and text changed: `/blog/acrylics-to-stop-nail-biting` (rewritten from the 2022 review, the AAD and Cleveland Clinic; unsourced mechanism claims removed), `/blog/nail-biting-regular-nail-polish`, `/blog/stop-nail-biting-challenge`, `/blog/nail-biting-30-day-plan`.
+- Description only: `/blog/is-nail-biting-self-harm`. It named the TLC Foundation, which has closed.

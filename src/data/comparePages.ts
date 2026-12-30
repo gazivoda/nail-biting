@@ -38,10 +38,21 @@ const MEDICAL_DISCLAIMER_SECTION = {
 
 function getBitterPolishContent(): PageContent {
   return {
-    title: 'Stop Biting vs Bitter Nail Polish: Which Actually Works?',
-    subtitle: 'Comparing mechanisms, evidence, and who each approach works for',
-    intro: 'Bitter nail polish works on conscious biting and fails on automatic biting: tasting it takes the awareness that was already missing when the episode began. It is still the most widely recommended nail biting remedy, and its trial record is real if thin: two small controlled comparisons — 21 students in 1992, 45 chronic biters in 1996 — that disagree with each other. Habit reversal, the method Stop Biting automates, has far more behind it: a 1980 trial in which self-recorded biting fell by roughly 99% over five months, and a 2011 meta-analysis of 18 studies and 575 participants across habit disorders. Stop Biting is one of several apps that detect nail biting in real time, firing an alarm as the hand approaches the mouth. They solve different problems — and the difference matters for treatment outcomes.',
+    title: 'Bitter Nail Polish Alternatives: What to Try Instead',
+    subtitle: 'Five other ways to stop biting your nails, what the trials say, and how our webcam alarm compares with polish',
+    intro: 'If bitter polish wears off, tastes awful at lunch or has stopped bothering you, the alternative depends on where you bite. At a computer, a webcam alarm can catch your hand on the way up. Away from one, a wristband, a fidget or tape goes with you. With any of them, practising something else to do with your hands is the part with the most research behind it. Stop Biting is our own webcam alarm, so read what we say about it with that in mind.',
     sections: [
+      {
+        heading: 'What can you use instead of bitter nail polish?',
+        body: 'Match it to where you bite and what bothers you about the polish.',
+        html: '<table><thead><tr><th>Alternative</th><th>Suits you if</th><th>What the evidence says</th></tr></thead><tbody>' +
+          '<tr><td>Habit reversal: notice, then do something else with your hands</td><td>You want the habit gone, not blocked</td><td>In a trial of 30 adults, nails grew 22% longer, against 3% in the comparison group</td></tr>' +
+          '<tr><td>Webcam alarm, such as Stop Biting</td><td>You bite at a computer without noticing</td><td>No trial has tested one for nail biting that we know of</td></tr>' +
+          '<tr><td>Wristband you do not take off</td><td>You forget your plan during the day</td><td>In a trial of 80 adults it did about as well as bitter polish overall, and fewer people gave up (12% against 26%)</td></tr>' +
+          '<tr><td>Tape, plasters or gloves</td><td>One or two fingers, or one risky hour</td><td>We found no trial for nail biting</td></tr>' +
+          '<tr><td>Manicure or artificial nails</td><td>You would hate to spoil them</td><td>A 2022 review says manicures can help motivated people; acrylics can weaken nails</td></tr>' +
+          '</tbody></table><p>The trial figures are in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></p><p>Read more: <a href="/blog/habit-reversal-training-guide">habit reversal</a>, <a href="/blog/nail-biting-finger-tape">finger tape</a>, <a href="/blog/acrylics-to-stop-nail-biting">acrylic nails</a>, <a href="/compare/ai-detection-apps">webcam apps</a>. Or <a href="/#live-demo">try our alarm for 60 seconds</a>, no account needed.</p>',
+      },
       {
         heading: 'Why doesn\'t bitter nail polish stop unconscious nail biting?',
         body: 'Because tasting it requires the awareness the habit bypasses: the polish can only act once your finger has reached your mouth, and most chronic biting starts and finishes below conscious attention.\n\nBitter polish works through aversive taste conditioning: the bitter flavor creates an unpleasant association with biting. This works for conscious biting — episodes where your hand is deliberately moving to your mouth and you can taste the polish.\n\nThe problem: most nail biting is automatic. BFRB research distinguishes "automatic" from "focused" biting, and for many chronic biters a large share of episodes happens entirely outside conscious awareness — self-monitoring simply misses them. Bitter polish cannot interrupt an episode you didn\'t know was happening — because the awareness required to taste the polish is the same awareness that was absent when the biting started.\n\nStop Biting\'s AI detection works differently: it provides awareness from outside. The alarm fires before you\'ve bitten, creating the conscious moment that bitter polish requires but cannot generate.',
@@ -70,7 +81,7 @@ function getBitterPolishContent(): PageContent {
       },
       {
         heading: 'What can AI detection do that bitter polish can\'t?',
-        body: 'Stop Biting catches unconscious episodes — the majority of biting for most chronic biters. It generates incident data (how often, what time, what context) that makes treatment targeted rather than generic. It provides the external awareness signal that is the cornerstone of HRT.\n\nIt also works in contexts where polish doesn\'t: gaming (wearing headphones, can\'t taste), computer work (hands clean, polish worn off after washing), drinking or eating during sessions.\n\nThe two approaches aren\'t mutually exclusive. Some users use Stop Biting for computer-context biting and bitter polish as a backup for other contexts.',
+        body: 'Stop Biting catches unconscious episodes — the majority of biting for most chronic biters. It generates incident data (how often, what time, what context) that makes treatment targeted rather than generic. It provides the external awareness signal that is the cornerstone of HRT.\n\nIt also has nothing to wear off when you wash your hands, and nothing to taste when you eat.\n\nThe two approaches aren\'t mutually exclusive. Some users use Stop Biting for computer-context biting and bitter polish as a backup for other contexts.',
       },
       {
         heading: 'Should I use bitter polish or an AI detection app?',

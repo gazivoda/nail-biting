@@ -1159,7 +1159,7 @@ if (!existsSync(distPath)) {
     ['/tools/nail-biting-cost-calculator', 'Nail biting cost calculator'],
     ['/tools/nail-biting-tracker-printable', 'Free printable nail biting tracker'],
     ['/about', 'About Stop Biting'],
-    ['/compare/bitter-polish-alternative', 'Stop Biting vs bitter nail polish'],
+    ['/compare/bitter-polish-alternative', 'Bitter nail polish alternatives'],
     ['/compare/habit-tracking-apps', 'Why habit tracking apps do not work for nail biting'],
     ['/compare/ai-detection-apps', 'AI apps that detect nail biting compared'],
     ['/compare/stop-biting-vs-hands-off', 'Stop Biting vs Hands Off'],
@@ -2623,7 +2623,7 @@ if (!existsSync(distPath)) {
       '<section><h2>Learn more</h2><ul>' +
       '<li><a href="/blog/habit-reversal-training-guide">Habit Reversal Training: the clinical method behind the app</a></li>' +
       '<li><a href="/blog/webcam-privacy-nail-biting-app">How we verified on-device processing</a></li>' +
-      '<li><a href="/compare/bitter-polish-alternative">Stop Biting vs bitter nail polish</a></li>' +
+      '<li><a href="/compare/bitter-polish-alternative">Bitter nail polish alternatives</a></li>' +
       `<li><a href="/pricing">Pricing — $2.99/month or $29/year, ${TRIAL_HYPHEN} free trial</a></li>` +
       '</ul></section>';
     // This page describes the clinical mechanism but its prose never names
@@ -2657,12 +2657,13 @@ if (!existsSync(distPath)) {
   // src/data/comparePages.ts, re-read the matching entry here in the same edit.
   const COMPARE_META = {
     '/compare/bitter-polish-alternative': {
-      title: 'Stop Biting vs Bitter Nail Polish: Which Works?',
+      title: 'Bitter Nail Polish Alternatives for Nail Biting',
       // "solves" was a totality claim the body refuses: detection "only covers
       // the time you spend in front of the camera", and the page's evidence
       // section now says the trial record "cuts both ways" rather than clearly
       // favouring either approach.
-      description: 'AI detection catches what polish can\'t: unconscious biting. Polish has two small trials that disagree; habit reversal has 18 studies across habit disorders.',
+      description: 'Polish wears off or no longer bothers you? Five alternatives for nail biting, matched to where you bite, with trial results and how a webcam alarm compares.',
+      date: '2026-12-30',
     },
     '/compare/habit-tracking-apps': {
       title: 'Why Habit Apps Don\'t Work for Nail Biting | Stop Biting',

@@ -1677,43 +1677,51 @@ Understanding nail biting as emotional regulation explains why the intervention 
 
 BLOG_POSTS.push({
   slug: 'acrylics-to-stop-nail-biting',
-  title: 'Can Acrylic Nails Stop Nail Biting? What Actually Happens When You Get Extensions',
+  title: 'Can Acrylic Nails Stop Nail Biting?',
   seoTitle: 'Can Acrylic Nails Stop Nail Biting?',
-  description: "Possibly: dermatology reviews say manicures can reduce biting in motivated patients, but no controlled trial has tested acrylics. When they help, what to add.",
+  description: "They can help while you wear them, but they can weaken your nails and the habit can return. Which type suits a nail biter, and how to make it last.",
   tag: 'Treatment',
-  readingMinutes: 6,
+  readingMinutes: 4,
   datePublished: '2026-04-23',
-  dateModified: '2026-09-11',
+  dateModified: '2026-12-30',
   ogImage: '/og/acrylics-to-stop-nail-biting.png',
+  // Rewritten 2026-12-30: basal ganglia, "6 to 12 week window" and nail hardener brand claims had no source and are gone.
   sections: [
     {
       heading: 'Can acrylic nails stop nail biting?',
-      body: `They interrupt it, and that is a real mechanism, not a gimmick. They work best for sensory-triggered habits combined with behavioural work during the extension period. For deeply automatic, stress-driven biting, acrylics alone rarely produce lasting change.\n\nAcrylic nails, gel extensions, and press-on nails are among the most searched remedies for nail biting — and for understandable reasons. They change the physical experience of biting immediately: the material is hard, synthetic, and doesn't provide the sensory reward of natural nail. They also create a visual change that many people find motivating. For someone who has tried bitter polish, rubber bands, and sheer willpower with no success, a set of acrylics feels like a structural solution rather than another attempt at self-control.\n\nAnecdotal reports on nail biting forums and community groups consistently place acrylic and gel nails near the top of self-reported "what finally worked for me" strategies — that is community reporting, not survey data. The mechanism is logical: if you physically can't bite effectively, the habit can't complete its loop. The question is whether this physical interruption produces lasting change, or whether it simply suppresses the behavior while the extensions are in place.`,
+      body: `They can help for a while, because a hard artificial nail is difficult to bite through. They do not teach you to stop, so biting can come back when they come off. A 2022 dermatology review says professional manicures can reduce nail biting in people who are motivated to keep the manicure. It does not mention acrylics, and we found no trial that tested them.\n\nAcrylics can also weaken the nail underneath. If you want to try something on your nails, start with the gentlest option below, and use the time to work on the habit itself.`,
+      html: `<p><strong>Source for this section:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></p>`,
     },
     {
-      heading: 'How acrylic nails interrupt nail biting',
-      body: `Acrylic and gel nails work through three distinct mechanisms. First, the material is physically harder than natural nail — the bite produces different tactile feedback than the habit expects, reducing the sensory reward. Many biters report that trying to bite an acrylic nail simply doesn't feel satisfying, interrupting the reinforcement loop. Second, the visual change creates increased self-monitoring: having obviously well-maintained nails raises awareness of hand position and increases the likelihood of noticing the habit before it completes. Third, the cost and care investment creates a psychological barrier — "I paid for these" is a genuine competing motivation. This one has clinical backing of a kind: dermatology reviews of onychophagia management state that professional manicures can reduce nail biting in patients who are motivated to preserve the manicure, and that they also hide dystrophic nails while those grow out. That is clinical guidance, not trial data — no controlled trial of manicures or artificial nails for nail biting exists.\n\nThe fourth effect is less expected: acrylic nails often eliminate the specific sensory triggers that initiate many biting episodes. Nail biters frequently start a biting episode in response to a tactile cue — a rough edge, a hangnail, a slightly uneven surface. Acrylics remove this trigger completely: the surface is smooth, uniform, and gives no sensory reason to begin exploring with the teeth.`,
+      heading: 'Which type of artificial nail is best for a nail biter?',
+      body: `If you choose a salon set, the American Academy of Dermatology (AAD) prefers soak-off gel to acrylic, because it is more flexible. For a first try, a plain manicure costs the least and does the least harm.`,
+      html: `<table><thead><tr><th>Option</th><th>How it may help</th><th>What to know</th></tr></thead><tbody><tr><td>Plain manicure and polish</td><td>Smooths rough edges and gives you something to protect</td><td>Easy to bite through; pick a colour that shows chips</td></tr><tr><td>Press-ons</td><td>A hard cover you can take off yourself</td><td>The glue can irritate skin; they need enough nail to hold on to</td></tr><tr><td>Soak-off gel</td><td>Harder than polish, more flexible than acrylic</td><td>Can leave nails brittle, peeling or cracked, per the AAD</td></tr><tr><td>Acrylic</td><td>The hardest to bite</td><td>The nail is filed thinner first, and needs a touch-up every 2 to 3 weeks</td></tr></tbody></table><p><strong>Sources for this section:</strong></p><ul><li><a href="https://www.aad.org/nail-care-secrets/reduce-artificial-nail-damage" target="_blank" rel="noopener noreferrer">American Academy of Dermatology. Artificial nails: dermatologists' tips for reducing nail damage.</a> Read 30 December 2026.</li><li><a href="https://health.clevelandclinic.org/are-acrylic-nails-bad-for-you" target="_blank" rel="noopener noreferrer">Cleveland Clinic. Are acrylic nails bad for you? 24 April 2024.</a></li></ul><p>More on each: <a href="/blog/nail-biting-regular-nail-polish">ordinary nail polish</a> and <a href="/blog/nail-biting-gel-manicure">gel manicures</a>.</p>`,
     },
     {
-      heading: 'When acrylics work as a nail biting treatment',
-      body: `Acrylic nails produce the best results as a nail biting intervention for people with mild to moderate habits that are primarily triggered by sensory cues (rough edges, hangnails) and who have sufficient motivation to maintain the extensions. For this profile, acrylics can break the habit loop long enough for natural nails to grow to a length that provides its own positive reinforcement — the visual feedback of healthy nails is itself motivating.\n\nThere is no formal published data on how many people who get acrylics to stop biting actually maintain the change — what exists is anecdotal reporting from nail technicians and their clients. The picture that emerges from it: some clients find the extensions provide the 6–12 week window needed for the habit loop to weaken through non-completion, and keep the change after removal. Many others either resume biting during the extension period (typically finding ways to bite around the extensions) or relapse when the extensions come off, because the underlying habit loop was paused rather than dismantled.`,
+      heading: 'Can you get acrylics on bitten nails?',
+      body: `Often a technician can, but it is worth waiting if the nails are very short or the skin is broken. The AAD warns that covering brittle, soft or damaged nails can make existing problems worse. Do not have a set put on over bleeding, swollen or infected skin.\n\nAsk the technician not to cut your cuticles, because that opens the way to infection. If a nail lifts, changes colour or hurts, have the set taken off and see a doctor.`,
+      html: `<p>If your nails are too short right now, see <a href="/blog/how-long-do-nails-take-to-grow-back">how long a nail takes to grow back</a>.</p>`,
     },
     {
-      heading: 'Why acrylics often fail for established habits',
-      body: `For deeply established, automatic nail biting — the kind that happens below conscious awareness during screen time, stress, or focus — acrylic nails address the wrong variable. The habit fires because the automatic chain activates in the basal ganglia, not because natural nail material is present. Highly motivated chronic biters adapt: they bite the skin around the extensions, bite the extensions themselves (which can cause them to pop off, exposing the real nail), or shift to cheek biting or skin picking.\n\nIt is tempting to say the research settles this, and it doesn't. The controlled nail-biting studies that tested aversion — bitter polish — found it produced significant improvement in nail length, in one case outperforming a competing response; and in a six-week comparison against a non-removable wristband, aversion did better among the people who stuck with it. What none of those studies tested is what happens once the barrier is taken away. So the claim that a barrier suppresses rather than changes the habit is a mechanistic argument, not a measured finding.`,
+      heading: 'What are the downsides of acrylics?',
+      body: `The main one is damage to the nail you are trying to save. Filing before the set, and acetone or scraping afterwards, can leave the natural nail thin. Cleveland Clinic says weakened nails can last about six months. It also lists allergic skin reactions, nails lifting from the nail bed, and infection.\n\nThere is a habit risk too. Some people start to pick at the edges, or bite the skin around the set instead.`,
+      html: `<p><strong>Source for this section:</strong> <a href="https://health.clevelandclinic.org/are-acrylic-nails-bad-for-you" target="_blank" rel="noopener noreferrer">Cleveland Clinic. Are acrylic nails bad for you? 24 April 2024.</a></p>`,
     },
     {
-      heading: 'What to combine with acrylics for lasting results',
-      body: `The combination that produces the most durable outcomes is using acrylics as a physical barrier while simultaneously implementing awareness-based habit interruption. The extensions remove the sensory trigger that initiates many episodes; the awareness training addresses the automatic chain that drives episodes triggered by stress and concentration states.\n\nPractically, this means: while wearing extensions, keep a habit diary noting every time you attempt to bite or notice the urge. This data reveals the emotional and contextual triggers that the acrylics didn't eliminate — the patterns where the habit is being driven by something other than the sensory cue. Those are the patterns that need behavioral intervention: a competing response, external awareness cuing for screen time, and stress management for anxiety-driven urges. Addressing them during the extension period, rather than waiting until extensions are removed, is what determines whether the change lasts.`,
+      heading: 'What happens when the acrylics come off?',
+      body: `Nobody has measured it. We found no study that followed nail biters after artificial nails were removed. The nearest evidence is on another barrier: in a six-week trial of 80 adults, bitter polish worked better than a wristband reminder for those who kept using it, but 26% of the polish group dropped out against 12% of the wristband group. A barrier helps while you keep it up.\n\nSo plan for the removal date before you book the first appointment.`,
+      html: `<p><strong>Source for this section:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/21873368/" target="_blank" rel="noopener noreferrer">Koritzky G, Yechiam E. On the value of nonremovable reminders for behavior modification: an application to nail-biting (onychophagia). Behav Modif. 2011;35(6):511-530.</a></p>`,
     },
     {
-      heading: 'What about gel polish, press-ons, and nail hardeners?',
-      body: `Gel polish (a semi-permanent colored coating applied to natural nails) provides a similar effect to acrylics at lower cost and less structural intervention. Many nail biters find that gel polish alone provides sufficient deterrent: the altered surface texture reduces sensory reward, the visual presence raises self-monitoring, and the cost creates a psychological commitment. For people with lighter habits, gel polish is often the first thing to try before committing to full extensions.\n\nPress-on nails are less effective because they detach more easily and provide a less convincing tactile deterrent. Nail hardeners (products like OPI Nail Envy or Orly Nail Armor) strengthen natural nails as they grow, which can be useful in the recovery phase but don't provide a physical barrier to biting during the active habit period.\n\nFor screen-time nail biting — which acrylics alone won't catch — real-time AI detection is the strongest complementary tool: it provides awareness in the exact contexts where the habit most commonly runs automatically.`,
-    },
-    {
-      heading: 'The bottom line on acrylics for nail biting',
-      body: `Acrylic and gel nails are a legitimate nail biting intervention with a real mechanism — not a placebo or a gimmick. They work best for people with sensory-triggered habits, sufficient motivation to maintain extensions, and the willingness to combine them with behavioral habit work during the extension period. For people with deeply automatic habits driven by stress or concentration states, acrylics alone are unlikely to produce lasting change without simultaneous awareness training.\n\nIf you're considering acrylics as a starting strategy, use the time under extensions actively: track your urges, identify your triggers, and build a competing response. The extensions give you a window. Whether that window produces lasting change depends on what you do with the automatic habits that don't respond to a physical barrier.\n\nStop Biting provides the awareness layer that acrylics can't. It catches the moments when the habit fires below conscious attention during screen time — the sessions where acrylics don't help because you're not even noticing you're trying to bite. Start with a free ${TRIAL_HYPHEN} trial to see how often those moments actually occur.`,
-      html: `<p><strong>Sources:</strong></p><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/1540108/" target="_blank" rel="noopener noreferrer">Silber KP, Haynes CE. Treating nailbiting: a comparative analysis of mild aversion and competing response therapies. Behav Res Ther. 1992;30(1):15–22.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/8881096/" target="_blank" rel="noopener noreferrer">Allen KW. Chronic nailbiting: a controlled comparison of competing response and mild aversion treatments. Behav Res Ther. 1996;34(3):269–272.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/21873368/" target="_blank" rel="noopener noreferrer">Koritzky G, Yechiam E. On the value of nonremovable reminders for behavior modification: an application to nail-biting (onychophagia). Behav Modif. 2011;35(6):511–530.</a></li></ul>`,
+      heading: 'How do you make the change last?',
+      body: `Use the weeks with artificial nails to practise something that stays with you afterwards.`,
+      list: [
+        'Write down each time your hand goes to your mouth, even if you cannot bite. That shows you when and where it happens.',
+        'Choose one thing to do with your hands instead, such as a gentle fist or holding a pen, and do it for about a minute each time.',
+        'Keep a nail file close by, so a rough edge gets filed and not bitten.',
+        'Carry on for a few weeks after the set comes off. That is when it counts.',
+      ],
+      html: `<p>A <a href="/tools/nail-biting-tracker-printable">free printable 30-day log</a> covers the first step, and the <a href="/blog/habit-reversal-training-guide">habit reversal guide</a> covers the rest. If you bite at a computer without noticing, our webcam alarm does the noticing for you: <a href="/#live-demo">try it for 60 seconds</a> without an account.</p>`,
     },
     {
       heading: `Related reading`,
@@ -2075,17 +2083,17 @@ BLOG_POSTS.push({
 BLOG_POSTS.push({
   slug: 'nail-biting-30-day-plan',
   title: 'Stop Nail Biting in 30 Days: A Week-by-Week Plan',
-  description: 'We found no published data pinning down which weeks of practice give the steepest drop, so 30 days is a review point, not a finish line. The plan, week by week.',
+  description: 'A week-by-week plan to stop biting your nails: notice, replace, prepare, then keep going. With a free printable log and what to expect after 30 days.',
   tag: 'Treatment',
   readingMinutes: 6,
   datePublished: '2026-05-12',
-  dateModified: '2026-09-15',
+  dateModified: '2026-12-30',
   ogImage: '/og/nail-biting-30-day-plan.png',
   sections: [
     {
       heading: 'Can you stop nail biting in 30 days?',
       body: `Treat 30 days as a review point, not a finish line. It is long enough to establish the competing response and produce measurable change, though some people need six to eight weeks or longer.\n\nThe trials are less tidy than a 30-day framework suggests: the controlled habit-reversal studies in nail biting delivered the whole treatment in one to three sessions — roughly two hours in total — and then measured outcomes over the following weeks and months. We could not find published data pinning down which weeks of practice produce the steepest drop in biting frequency, so treat 30 days as a practical review point rather than a research-derived milestone: long enough to produce measurable change, short enough that an approach that is not working gets corrected early.\n\nThat said, 30 days is a starting point, not a finish line. The goal of a 30-day plan is to establish the competing response habit as automatic and to reduce biting frequency enough that the new pattern is self-sustaining. Some people achieve this in 30 days; others need 6–8 weeks. What 30 days does reliably is produce enough data and progress to know whether your current approach is working.`,
-      html: `<p>If you would rather work from a daily checklist than a weekly plan, the <a href="/blog/stop-nail-biting-challenge">30-day nail biting challenge</a> splits the same steps into one small task a day. For the method behind both, see the <a href="/blog/habit-reversal-training-guide">habit reversal training guide</a>.</p>`,
+      html: `<p><a href="/tools/nail-biting-tracker-printable">Print the free 30-day tracker</a> before you start. It has one row for each day and needs no sign-up.</p><p>If you would rather work from a daily checklist than a weekly plan, the <a href="/blog/stop-nail-biting-challenge">30-day nail biting challenge</a> splits the same steps into one small task a day. For the method behind both, see the <a href="/blog/habit-reversal-training-guide">habit reversal training guide</a>.</p>`,
     },
     {
       heading: 'Before you start: three things to prepare',
@@ -2937,7 +2945,7 @@ BLOG_POSTS.push({
   tag: 'Psychology',
   readingMinutes: 3,
   datePublished: '2026-07-16',
-  dateModified: '2026-12-27',
+  dateModified: '2026-12-30',
   ogImage: '/og/nail-biting-new-years-resolution.png',
   sections: [
     {
@@ -2949,7 +2957,7 @@ BLOG_POSTS.push({
         'January 15 to 21: look at your log, pick the two or three situations that come up most, and prepare for each one.',
         'January 22 to 31: carry on, and expect a bad day. Note what set it off and continue. It does not end the resolution.',
       ],
-      html: `<p>Print the <a href="/tools/nail-biting-tracker-printable">free 30-day tracker</a> before you start, or read the <a href="/blog/nail-biting-30-day-plan">full 30-day plan</a>, which lists the studies behind it. If you bite mostly at a computer, a webcam alarm can do the noticing: <a href="/#live-demo">try the 60 second demo</a>, no account needed.</p>`,
+      html: `<p>Print the <a href="/tools/nail-biting-tracker-printable">free 30-day tracker</a> before you start, follow the <a href="/blog/stop-nail-biting-challenge">30-day challenge</a> for one task a day, or read the <a href="/blog/nail-biting-30-day-plan">full 30-day plan</a>, which lists the studies behind it. If you bite mostly at a computer, a webcam alarm can do the noticing: <a href="/#live-demo">try the 60 second demo</a>, no account needed.</p>`,
     },
     {
       heading: `Why is nail biting such a common resolution?`,
@@ -3421,13 +3429,18 @@ BLOG_POSTS.push({
 BLOG_POSTS.push({
   slug: 'stop-nail-biting-challenge',
   title: `30-Day Nail Biting Challenge: A Day-by-Day Guide`,
-  description: "The 30-day plan to stop nail biting as one small task a day, with milestones and what to do after a missed day. Our own structure, not a tested protocol.",
+  description: "One small task a day for 30 days to stop biting your nails, with a free printable log and what to do after a missed day. Start any day, January 1 included.",
   tag: 'Treatment',
-  readingMinutes: 3,
+  readingMinutes: 5,
   datePublished: '2026-07-16',
-  dateModified: '2026-10-20',
+  dateModified: '2026-12-30',
   ogImage: '/og/stop-nail-biting-challenge.png',
   sections: [
+    {
+      heading: `How does the 30-day nail biting challenge work?`,
+      body: `You do one small task a day, in four stages. You can start on any day. If you start on January 1, you finish on January 30.`,
+      html: `<table><thead><tr><th>Days</th><th>Your task</th><th>If you start on January 1</th></tr></thead><tbody><tr><td>1 to 7</td><td>Notice and log each time. Do not try to stop yet</td><td>January 1 to 7</td></tr><tr><td>8 to 14</td><td>Do one thing with your hands instead</td><td>January 8 to 14</td></tr><tr><td>15 to 21</td><td>Prepare for the situation that comes up most</td><td>January 15 to 21</td></tr><tr><td>22 to 30</td><td>Carry on, and handle a slip without starting over</td><td>January 22 to 30</td></tr></tbody></table><p><a href="/tools/nail-biting-tracker-printable">Print the free 30-day tracker</a>, with one row for each day and no sign-up. If you bite at a computer, a webcam alarm can catch the times you miss: <a href="/#live-demo">try the 60-second demo</a>.</p>`,
+    },
     {
       heading: `Why does a day-by-day structure help?`,
       body: `A week-by-week habit plan tells you the broad phase you're in; a day-by-day challenge tells you exactly what to do today. For a habit as automatic as nail biting, that level of specificity matters — vague weekly goals ("build awareness this week") are easy to let slide on any individual day, while a concrete daily instruction ("log every episode today, nothing else") is harder to skip without noticing.\n\nThis isn't a different method from Habit Reversal Training — it's the same evidence-based components (awareness training, a competing response, and social support) broken into daily units so there's never a day without a clear, small task. The daily split is our own structure, not a protocol that any trial has tested.`,
@@ -6198,22 +6211,23 @@ BLOG_POSTS.push(
     slug: 'nail-biting-regular-nail-polish',
     title: 'Does Regular Nail Polish Help You Stop Biting?',
     seoTitle: 'Does Nail Polish Stop Nail Biting?',
-    description: 'Ordinary nail polish has no bitter agent and no real barrier, yet many biters report it helps. Here is what is actually going on and how to use it.',
+    description: 'It can help if you want to keep a manicure nice, and it can backfire once it chips. What a dermatology review says, and how to use polish well.',
     tag: 'Products',
     readingMinutes: 3,
     datePublished: '2026-07-24',
-    dateModified: '2026-09-10',
+    dateModified: '2026-12-30',
     ogImage: '/og/nail-biting-regular-nail-polish.png',
     sections: [
       {
         heading: 'Does regular nail polish help you stop biting?',
-        body: `For some people, yes — but not because it deters anything. Three indirect mechanisms do the work: smoothing the rough spots that prompt episodes, a moment of reluctance to ruin something you paid for, and visible chip damage as crude monitoring.\n\nRegular nail polish contains nothing designed to deter biting. It is not bitter, it is thin enough to bite through without noticing, and it offers no protection to the skin around the nail — which is where a lot of biters do most of their damage.\n\nAnd yet a consistent number of people report that keeping their nails painted reduces their biting. That is worth taking seriously rather than dismissing, because the reasons it happens are informative about how the habit works.`,
+        body: `It can, if you care about keeping it nice. A 2022 dermatology review says professional manicures can reduce nail biting in people who are motivated to preserve the manicure. No trial we found has tested ordinary polish on its own.\n\nRegular nail polish contains nothing designed to deter biting. It is not bitter, it is thin enough to bite through without noticing, and it offers no protection to the skin around the nail — which is where a lot of biters do most of their damage.\n\nSo any help comes from you, not from the polish: you notice it, and you do not want to spoil it.`,
+        html: `<p><strong>Source for this section:</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8953487/" target="_blank" rel="noopener noreferrer">Lee DK, Lipner SR. Update on Diagnosis and Management of Onychophagia and Onychotillomania. Int J Environ Res Public Health. 2022;19(6):3392.</a></p><p>Want something harder to bite? See <a href="/blog/acrylics-to-stop-nail-biting">whether acrylic nails stop nail biting</a>. Want a taste that puts you off? See <a href="/blog/bitter-nail-polish-review">whether bitter polish works</a>.</p>`,
       },
       {
-        heading: 'The three mechanisms that are probably responsible',
-        body: `None of them involve the polish deterring anything.`,
+        heading: 'Three ways it may help',
+        body: `These are our reading of how it could work, not measured effects.`,
         list: [
-          'Surface smoothing. Polish fills and covers minor ridges and irregularities. Since a large share of episodes begin with fingers finding a rough spot, removing the rough spots removes the prompts. This is likely the biggest effect and it is purely mechanical.',
+          'Surface smoothing. Polish fills and covers minor ridges and irregularities. If a rough spot is what sets you off, there is less to find.',
           'Investment reluctance. Having spent time and money on something creates a small moment of hesitation before ruining it. For a habit that operates on very fine margins, a small hesitation is occasionally enough to break the sequence.',
           'Visual feedback. Chips and damage are immediately visible against coloured polish in a way that damage to a bare bitten nail is not. That is a crude form of monitoring — it tells you something happened, even if not when.',
         ],
@@ -6228,7 +6242,7 @@ BLOG_POSTS.push(
       },
       {
         heading: 'Where it sits among the options',
-        body: `Regular polish belongs in the same category as gloves, tape, and bitter formulations: supporting measures that alter the physical situation without touching the habit loop. It is the mildest of them, which makes it the easiest to sustain and the least likely to be sufficient alone.\n\nIf you are already someone who paints their nails, using it deliberately as a trigger-reduction measure is sensible and cheap. If you are considering taking it up specifically to stop biting, it is worth knowing that the effect is real but small, and that it works by removing physical prompts rather than by changing the automatic sequence that produces the majority of episodes.`,
+        body: `Regular polish belongs in the same category as gloves, tape, and bitter formulations: supporting measures that alter the physical situation without touching the habit loop. It is the mildest of them, which makes it the easiest to sustain and the least likely to be sufficient alone.\n\nIf you are already someone who paints their nails, using it deliberately as a trigger-reduction measure is sensible and cheap. If you are considering taking it up specifically to stop biting, do not expect it to be enough alone. Pair it with noticing when you bite and doing something else with your hands.`,
       },
       {
         heading: `Related reading`,
@@ -6845,11 +6859,11 @@ BLOG_POSTS.push({
   slug: 'is-nail-biting-self-harm',
   title: `Is Nail Biting a Form of Self-Harm?`,
   seoTitle: 'Is Nail Biting a Form of Self-Harm?',
-  description: `By the usual definitions, no: nail biting is a body-focused repetitive behavior. What the TLC Foundation and a 1,523-person study say about the difference.`,
+  description: `Usually not. Self-harm is meant to hurt; nail biting mostly is not. What a study of 1,523 people found, where the line blurs, and when to get help.`,
   tag: 'Psychology',
   readingMinutes: 5,
   datePublished: '2026-10-08',
-  dateModified: '2026-11-09',
+  dateModified: '2026-12-30',
   ogImage: '/og/is-nail-biting-self-harm.png',
   sections: [
     {
