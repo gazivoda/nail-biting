@@ -5,6 +5,7 @@
 //   PUT  /api/email/weekly                 { enabled: boolean, timezone?: string } -> the same shape
 //   GET  /api/email/unsubscribe/:token     a page that ASKS ("Unsubscribe?"); changes nothing
 //   POST /api/email/unsubscribe/:token     switches the weekly email off (RFC 8058 one-click lands here)
+//   GET, POST /api/email/stop/:token       the same pair for the trial and free plan emails: stops every optional email
 //
 // The first two are behind the `weekly_email` flag (404 while it is off, for everyone)
 // and need a signed-in user. The unsubscribe pair is deliberately NOT behind the flag
@@ -29,9 +30,12 @@ import { createEventStore } from '../events/store.js';
 import { clientIp } from '../auth/session.js';
 import { startWeeklyEmailJob } from '../jobs/weeklyEmail.js';
 import { WEEKLY_EMAIL_MIGRATIONS, createPrefsStore } from '../weeklyEmail/prefs.js';
-import { readUnsubscribeToken, verifyUnsubscribeToken } from '../weeklyEmail/token.js';
+import { STOP_ALL_CONTEXT, readUnsubscribeToken, verifyUnsubscribeToken } from '../weeklyEmail/token.js';
+import { STOP_ALL_PATH, createOptOutStore } from '../emailOptOut.js';
 import { validTimeZone } from '../weeklyEmail/week.js';
-import { confirmPageHtml, doneUnsubscribedPageHtml, invalidLinkPageHtml } from '../weeklyEmail/template.js';
+import {
+  confirmPageHtml, confirmStopAllPageHtml, doneStopAllPageHtml, doneUnsubscribedPageHtml, invalidLinkPageHtml, invalidStopAllPageHtml,
+} from '../weeklyEmail/template.js';
 
 const PUT_KEYS = new Set(['enabled', 'timezone']);
 const FALLBACK_APP_URL = 'https://stopbiting.today';
@@ -131,34 +135,61 @@ export function createWeeklyEmailModule(options = {}) {
         });
       };
 
-      /** The user id the token is valid for, or null. Unknown person and forged token look the same. */
-      function resolveToken(token) {
-        const parsed = readUnsubscribeToken(token);
-        if (!parsed) return null;
-        const row = prefs.get(parsed.userId);
-        if (!row) return null;
-        return verifyUnsubscribeToken(token, row.unsubscribe_secret) ? parsed.userId : null;
+      /**
+       * One pair of routes per kind of link. `context` binds a token to its kind, so a weekly link
+       * cannot stop everything and the other way round.
+       */
+      function unsubscribeRoutes({ path, context, confirm, done, invalid, apply }) {
+        /** The user id the token is valid for, or null. Unknown person and forged token look the same. */
+        const resolveToken = token => {
+          const parsed = readUnsubscribeToken(token);
+          if (!parsed) return null;
+          const row = prefs.get(parsed.userId);
+          if (!row) return null;
+          return verifyUnsubscribeToken(token, row.unsubscribe_secret, context) ? parsed.userId : null;
+        };
+
+        app.get(`${path}/:token`, unsubscribeLimiter, (req, res) => {
+          noStore(res);
+          const userId = resolveToken(req.params.token);
+          if (userId === null) return res.status(404).type('html').send(invalid(appUrl));
+          // Opening the link changes nothing: mail scanners and link previewers open links.
+          return res.status(200).type('html').send(confirm(`${path}/${req.params.token}`));
+        });
+
+        app.post(`${path}/:token`, unsubscribeLimiter, (req, res) => {
+          noStore(res);
+          const wantsJson = req.accepts(['html', 'json']) === 'json';
+          const userId = resolveToken(req.params.token);
+          if (userId === null) {
+            return wantsJson
+              ? res.status(404).json({ error: 'not_found' })
+              : res.status(404).type('html').send(invalid(appUrl));
+          }
+          apply(userId);
+          return wantsJson ? res.json({ ok: true }) : res.status(200).type('html').send(done(appUrl));
+        });
       }
 
-      app.get('/api/email/unsubscribe/:token', unsubscribeLimiter, (req, res) => {
-        noStore(res);
-        const userId = resolveToken(req.params.token);
-        if (userId === null) return res.status(404).type('html').send(invalidLinkPageHtml(appUrl));
-        // Opening the link changes nothing: mail scanners and link previewers open links.
-        return res.status(200).type('html').send(confirmPageHtml(`/api/email/unsubscribe/${req.params.token}`));
+      unsubscribeRoutes({
+        path: '/api/email/unsubscribe',
+        confirm: confirmPageHtml,
+        done: doneUnsubscribedPageHtml,
+        invalid: invalidLinkPageHtml,
+        apply: userId => prefs.unsubscribe(userId),
       });
-
-      app.post('/api/email/unsubscribe/:token', unsubscribeLimiter, (req, res) => {
-        noStore(res);
-        const wantsJson = req.accepts(['html', 'json']) === 'json';
-        const userId = resolveToken(req.params.token);
-        if (userId === null) {
-          return wantsJson
-            ? res.status(404).json({ error: 'not_found' })
-            : res.status(404).type('html').send(invalidLinkPageHtml(appUrl));
-        }
-        prefs.unsubscribe(userId);
-        return wantsJson ? res.json({ ok: true }) : res.status(200).type('html').send(doneUnsubscribedPageHtml(appUrl));
+      // The link in the trial emails and the free plan email: every optional email, the weekly one included.
+      const optOuts = createOptOutStore(db, options.now ? { now: options.now } : {});
+      unsubscribeRoutes({
+        path: STOP_ALL_PATH,
+        context: STOP_ALL_CONTEXT,
+        confirm: confirmStopAllPageHtml,
+        done: doneStopAllPageHtml,
+        invalid: invalidStopAllPageHtml,
+        apply: userId => {
+          optOuts.stop(userId);
+          prefs.unsubscribe(userId);
+        },
       });
 
       // ── The hourly job ─────────────────────────────────────────────────────────

@@ -50,7 +50,10 @@ function paragraphs(lines) {
     .join('\n');
 }
 
-function layout({ title, heading, bodyLines, button, afterButtonLines = [], appUrl }) {
+const TRIAL_REASON = "You're receiving this because you started a free trial of Stop Biting.";
+
+/** `unsubscribeUrl`: the person's own stop link. The welcome email has none: it answers their sign-up. */
+export function layout({ title, heading, bodyLines, button, afterButtonLines = [], appUrl, reason = TRIAL_REASON, unsubscribeUrl = null }) {
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title></head>
@@ -70,8 +73,9 @@ function layout({ title, heading, bodyLines, button, afterButtonLines = [], appU
         </td></tr>
       </table>
       <p style="margin:20px 0 0;font-size:12px;color:${MUTED_INK};">
-        You're receiving this because you started a free trial of Stop Biting.
-        <a href="${esc(appUrl)}" style="color:${MUTED_INK};">stopbiting.today</a>
+        ${esc(reason)}
+        <a href="${esc(appUrl)}" style="color:${MUTED_INK};">stopbiting.today</a>${unsubscribeUrl ? `
+        · <a href="${esc(unsubscribeUrl)}" style="color:${MUTED_INK};">Unsubscribe</a>` : ''}
       </p>
     </td></tr>
   </table>
@@ -85,6 +89,7 @@ function layout({ title, heading, bodyLines, button, afterButtonLines = [], appU
     '',
     ...afterButtonLines.flatMap(l => [l, '']),
     'Igor, maker of Stop Biting',
+    ...(unsubscribeUrl ? ['', reason, `Unsubscribe: ${unsubscribeUrl}`] : []),
   ].join('\n');
   return { html, text };
 }
@@ -114,7 +119,7 @@ export function buildWelcomeEmail({ name, trialEndDate, appUrl }) {
 export const CHECKIN_SUBJECT = 'Has the alarm caught you yet?';
 
 /** Sent on about the third day, while there is still time to use the trial. */
-export function buildTrialCheckinEmail({ name, trialEndDate, appUrl }) {
+export function buildTrialCheckinEmail({ name, trialEndDate, appUrl, unsubscribeUrl = null }) {
   const date = formatTrialEnd(trialEndDate);
   const { html, text } = layout({
     title: CHECKIN_SUBJECT,
@@ -127,12 +132,13 @@ export function buildTrialCheckinEmail({ name, trialEndDate, appUrl }) {
     button: { label: 'Open Stop Biting', href: appUrl },
     afterButtonLines: ['Does it go off when it should not, or miss bites? Reply and tell me what you were doing. That helps me fix it.'],
     appUrl,
+    unsubscribeUrl,
   });
   return { subject: CHECKIN_SUBJECT, html, text };
 }
 
 /** Sent about a day before the trial ends, to someone who has not chosen a plan. */
-export function buildTrialEndingEmail({ name, trialEndDate, appUrl, lifetimeUsd = null, freePlan = false }) {
+export function buildTrialEndingEmail({ name, trialEndDate, appUrl, lifetimeUsd = null, freePlan = false, unsubscribeUrl = null }) {
   const firstName = firstNameOf(name);
   const date = formatTrialEnd(trialEndDate);
   const ends = date ? `Your free trial of Stop Biting ends on ${date}.` : 'Your free trial of Stop Biting ends in about a day.';
@@ -152,12 +158,13 @@ export function buildTrialEndingEmail({ name, trialEndDate, appUrl, lifetimeUsd 
     button: { label: 'Open Stop Biting', href: appUrl },
     afterButtonLines: ['If the app did not catch your bites, or something was confusing, reply to this email and tell me.'],
     appUrl,
+    unsubscribeUrl,
   });
   return { subject: ENDING_SUBJECT, html, text };
 }
 
 /** Sent a day after the trial ended, to someone who has not chosen a plan. */
-export function buildTrialEndedEmail({ name, appUrl, lifetimeUsd = null, freePlan = false }) {
+export function buildTrialEndedEmail({ name, appUrl, lifetimeUsd = null, freePlan = false, unsubscribeUrl = null }) {
   const firstName = firstNameOf(name);
   const subject = endedSubject(firstName);
   const { html, text } = layout({
@@ -175,6 +182,30 @@ export function buildTrialEndedEmail({ name, appUrl, lifetimeUsd = null, freePla
       'If the app helped, a short review goes a long way for a tiny indie app. A sentence or two in a reply is plenty.',
     ],
     appUrl,
+    unsubscribeUrl,
   });
   return { subject, html, text };
+}
+
+export const FREE_PLAN_SUBJECT = `Stop Biting is now free for ${FREE_MINUTES} minutes a day`;
+
+/** The one-time note to people whose trial ended before the free plan existed (server/jobs/freePlanEmail.js). Change the text only with the owner's yes. */
+export function buildFreePlanEmail({ name, appUrl, unsubscribeUrl }) {
+  const { html, text } = layout({
+    title: FREE_PLAN_SUBJECT,
+    heading: `Hi ${firstNameOf(name)},`,
+    bodyLines: [
+      `You tried Stop Biting, and your free trial has ended. You can use it again without paying: everyone now keeps ${FREE_MINUTES} minutes of detection a day for free after the trial.`,
+      `There is nothing to set up. Sign in on your computer with the same account, start detection, and use the ${FREE_MINUTES} minutes when you bite most.`,
+    ],
+    button: { label: 'Open Stop Biting', href: appUrl },
+    afterButtonLines: [
+      `The free plan shows your last ${FREE_DAYS} days of history. If you want detection to run all day, there are paid plans in the app.`,
+      'If Stop Biting did not work for you the first time, reply and tell me why. I read every answer.',
+    ],
+    appUrl,
+    reason: 'You get this one email because you signed up for a free trial of Stop Biting.',
+    unsubscribeUrl,
+  });
+  return { subject: FREE_PLAN_SUBJECT, html, text };
 }

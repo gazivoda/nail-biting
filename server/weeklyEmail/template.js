@@ -205,6 +205,28 @@ export function doneUnsubscribedPageHtml(appUrl) {
       <p><a class="btn" href="${esc(appUrl)}">Open the app</a></p>`);
 }
 
+/** GET for the link in the trial and free plan emails, which stops every optional email. Asks first, like the one above. */
+export function confirmStopAllPageHtml(postUrl) {
+  return page('Unsubscribe from Stop Biting emails', `      <h1>Unsubscribe from Stop Biting emails?</h1>
+      <p>You will stop getting emails about your trial, the free plan and your weekly summary. Emails you ask for, such as sign-in links, still arrive. Your history and your account are not touched.</p>
+      <form method="post" action="${esc(postUrl)}">
+        <button type="submit">Unsubscribe</button>
+      </form>`);
+}
+
+export function doneStopAllPageHtml(appUrl) {
+  return page('You are unsubscribed', `      <h1>You are unsubscribed</h1>
+      <p>You will not get these emails any more. Emails you ask for, such as sign-in links, still arrive.</p>
+      <p><a class="btn" href="${esc(appUrl)}">Open the app</a></p>`);
+}
+
+/** The same for a stop-all link that does not check out. */
+export function invalidStopAllPageHtml(appUrl) {
+  return page('This link does not work', `      <h1>This link does not work</h1>
+      <p>It may be incomplete. Try the link in the email again, or reply to the email and ask to be taken off the list.</p>
+      <p><a href="${esc(appUrl)}">Open the app</a></p>`);
+}
+
 /** Same page for a link that is forged, damaged or unknown: nothing tells the cases apart. */
 export function invalidLinkPageHtml(appUrl) {
   return page('This link does not work', `      <h1>This link does not work</h1>

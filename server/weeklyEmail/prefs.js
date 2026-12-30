@@ -13,6 +13,18 @@
 
 import { newUnsubscribeSecret } from './token.js';
 
+/** The "stop every optional email" switch: server/emailOptOut.js. */
+const EMAIL_OPT_OUT_MIGRATION = {
+  id: 'email_opt_outs_001',
+  up: h => {
+    h.createTable(`
+      CREATE TABLE IF NOT EXISTS email_opt_outs (
+        user_id      TEXT    PRIMARY KEY,
+        opted_out_at INTEGER NOT NULL
+      )`);
+  },
+};
+
 export const WEEKLY_EMAIL_MIGRATIONS = [
   {
     id: 'ws5_001_email_preferences',
@@ -30,6 +42,7 @@ export const WEEKLY_EMAIL_MIGRATIONS = [
       h.createIndex('CREATE INDEX IF NOT EXISTS idx_email_preferences_weekly ON email_preferences (weekly_summary)');
     },
   },
+  EMAIL_OPT_OUT_MIGRATION,
 ];
 
 /**

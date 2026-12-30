@@ -8,7 +8,8 @@
 //
 // Who: a trial user ('trial', or the lazily flipped 'expired') with an email address,
 // no Paddle subscription and no live grant (lifetime, gift, referral days). Someone who
-// paid at some point is 'cancelled', not a trial leaver, and is never mailed here.
+// paid at some point is 'cancelled', not a trial leaver, and is never mailed here. Neither is
+// anyone who used the unsubscribe link in one of these emails (server/emailOptOut.js).
 //
 // Once only: each step has its own column on users. The job CLAIMS the row with one
 // UPDATE ... WHERE column IS NULL and only the run that changed it sends; a refused or
@@ -19,6 +20,8 @@
 
 import { runMigrations, tableExists } from '../db/migrate.js';
 import { isSendSuccess } from './weeklyEmail.js';
+import { NOT_OPTED_OUT_SQL, createStopLinks, stopHeaders } from '../emailOptOut.js';
+import { WEEKLY_EMAIL_MIGRATIONS } from '../weeklyEmail/prefs.js';
 import { buildTrialCheckinEmail, buildTrialEndedEmail, buildTrialEndingEmail } from '../trialEmails/template.js';
 
 export const HOUR = 60 * 60 * 1000;
@@ -43,14 +46,14 @@ export const TRIAL_EMAIL_STEPS = Object.freeze([
     // Counted from the end, like the others: 4 to 5 days before it. A trial of 4 days or less never gets it.
     window: now => ({ from: now + 4 * 24 * HOUR, until: now + 5 * 24 * HOUR }),
     minAgeMs: 36 * HOUR,
-    build: ({ user, appUrl }) => buildTrialCheckinEmail({ name: user.name, trialEndDate: user.trial_end_date, appUrl }),
+    build: ({ user, appUrl, unsubscribeUrl }) => buildTrialCheckinEmail({ name: user.name, trialEndDate: user.trial_end_date, appUrl, unsubscribeUrl }),
   }),
   Object.freeze({
     id: 'ending',
     column: 'trial_reminder_sent_at',
     window: now => ({ from: now, until: now + 24 * HOUR }),
     minAgeMs: 12 * HOUR,
-    build: ({ user, appUrl, lifetimeUsd, freePlan }) => buildTrialEndingEmail({ name: user.name, trialEndDate: user.trial_end_date, appUrl, lifetimeUsd, freePlan }),
+    build: ({ user, ...rest }) => buildTrialEndingEmail({ name: user.name, trialEndDate: user.trial_end_date, ...rest }),
   }),
   Object.freeze({
     id: 'ended',
@@ -58,7 +61,7 @@ export const TRIAL_EMAIL_STEPS = Object.freeze([
     // A day after the end, and no later than a week after, so a first run never mails trials that lapsed months ago.
     window: now => ({ from: now - 7 * 24 * HOUR, until: now - 24 * HOUR }),
     minAgeMs: 0,
-    build: ({ user, appUrl, lifetimeUsd, freePlan }) => buildTrialEndedEmail({ name: user.name, appUrl, lifetimeUsd, freePlan }),
+    build: ({ user, ...rest }) => buildTrialEndedEmail({ name: user.name, ...rest }),
   }),
 ]);
 
@@ -70,6 +73,7 @@ export function findDue(db, step, now) {
   const noGrant = tableExists(db, 'entitlements')
     ? 'AND NOT EXISTS (SELECT 1 FROM entitlements e WHERE e.user_id = users.id AND e.revoked_at IS NULL)'
     : '';
+  const notOptedOut = tableExists(db, 'email_opt_outs') ? NOT_OPTED_OUT_SQL : '';
   return db.prepare(`
     SELECT * FROM users
     WHERE ${step.column} IS NULL
@@ -80,6 +84,7 @@ export function findDue(db, step, now) {
       AND trial_end_date <  ?
       AND created_at <= ?
       ${noGrant}
+      ${notOptedOut}
   `).all(iso(from), iso(until), iso(now - step.minAgeMs));
 }
 
@@ -97,6 +102,7 @@ export function findDue(db, step, now) {
  */
 export async function runTrialEmails({ db, send, appUrl, lifetimeUsd = null, freePlan = false, replyTo, now = Date.now(), log = console, cap = MAX_SENDS_PER_RUN, steps = TRIAL_EMAIL_STEPS }) {
   const result = { sent: 0, failed: 0, byStep: {} };
+  const stopLink = createStopLinks(db, appUrl);
   for (const step of steps) {
     const claim = db.prepare(`UPDATE users SET ${step.column} = ? WHERE id = ? AND ${step.column} IS NULL`);
     const release = db.prepare(`UPDATE users SET ${step.column} = NULL WHERE id = ? AND ${step.column} = ?`);
@@ -109,8 +115,9 @@ export async function runTrialEmails({ db, send, appUrl, lifetimeUsd = null, fre
 
       let ok = false;
       try {
-        const message = step.build({ user, appUrl, lifetimeUsd, freePlan });
-        const response = await send({ to: user.email, subject: message.subject, html: message.html, text: message.text, replyTo });
+        const unsubscribeUrl = stopLink(user.id);
+        const message = step.build({ user, appUrl, lifetimeUsd, freePlan, unsubscribeUrl });
+        const response = await send({ to: user.email, subject: message.subject, html: message.html, text: message.text, replyTo, headers: stopHeaders(unsubscribeUrl) });
         ok = isSendSuccess(response);
         if (!ok) log.error(`[trial-emails] ${step.id} not accepted for user ${user.id}:`, response?.error?.name ?? response?.error?.message ?? 'no result');
       } catch (err) {
@@ -139,7 +146,7 @@ export function startTrialEmailsJob({ db, send, appUrl, lifetimeUsd = () => null
     log.warn('[trial-emails] RESEND_API_KEY not set, job disabled');
     return null;
   }
-  runMigrations(db, TRIAL_EMAIL_MIGRATIONS);
+  runMigrations(db, [...TRIAL_EMAIL_MIGRATIONS, ...WEEKLY_EMAIL_MIGRATIONS]); // the second list has the tables behind the unsubscribe link
   const tick = () => Promise.resolve()
     .then(() => run({ db, send, appUrl, lifetimeUsd: lifetimeUsd(), freePlan, replyTo, now: Date.now(), log }))
     .catch(err => log.error('[trial-emails] run failed:', err?.message ?? err));

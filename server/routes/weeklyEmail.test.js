@@ -4,6 +4,7 @@ import { ROUTE_MODULES } from './index.js';
 import weeklyEmailModule, { createWeeklyEmailModule } from './weeklyEmail.js';
 import { HOUR, startWeeklyEmailJob } from '../jobs/weeklyEmail.js';
 import { signUnsubscribeToken, newUnsubscribeSecret } from '../weeklyEmail/token.js';
+import { createOptOutStore, createStopLinks } from '../emailOptOut.js';
 
 let open = [];
 async function boot(opts) {
@@ -401,7 +402,42 @@ describe('createWeeklyEmailModule', () => {
   it('has a name and migrations the registry can run', () => {
     const m = createWeeklyEmailModule();
     expect(m.name).toBe('weeklyEmail');
-    expect(m.migrations.map(s => s.id)).toEqual(['ws5_001_email_preferences']);
+    expect(m.migrations.map(s => s.id)).toEqual(['ws5_001_email_preferences', 'email_opt_outs_001']);
     expect(typeof m.register).toBe('function');
+  });
+});
+
+describe('the stop link (trial and free plan emails)', () => {
+  const stopPath = (h, id) => createStopLinks(h.db, TEST_APP_URL)(id).slice(TEST_APP_URL.length);
+
+  it('opening it asks and changes nothing; posting stops every optional email', async () => {
+    const h = await boot({ flags: '' });
+    h.addUser('u1');
+    h.addUser('u2');
+    h.prefs.setEnabled('u1', true);
+    const outs = createOptOutStore(h.db);
+    const path = stopPath(h, 'u1');
+    const page = await h.call('GET', path);
+    expect(page.status).toBe(200);
+    expect(await page.text()).toContain('Unsubscribe from Stop Biting emails?');
+    expect(outs.has('u1')).toBe(false);
+
+    const done = await h.call('POST', path, { raw: 'List-Unsubscribe=One-Click', headers: form });
+    expect(done.status).toBe(200);
+    expect(await done.text()).toContain('You are unsubscribed');
+    expect(outs.has('u1')).toBe(true);
+    expect(outs.has('u2')).toBe(false);
+    expect(h.prefs.get('u1').weekly_summary).toBe(0);
+    expect((await h.call('POST', path, { raw: '', headers: form })).status).toBe(200);
+  });
+
+  it('a weekly link does not work here, nor this one there, nor a forged one', async () => {
+    const h = await boot();
+    h.addUser('u1');
+    const stop = stopPath(h, 'u1');
+    expect((await h.call('POST', `/api/email/stop/${h.tokenFor('u1')}`)).status).toBe(404);
+    expect((await h.call('POST', stop.replace('/stop/', '/unsubscribe/'))).status).toBe(404);
+    expect((await h.call('GET', '/api/email/stop/abc.def')).status).toBe(404);
+    expect(createOptOutStore(h.db).has('u1')).toBe(false);
   });
 });

@@ -5,6 +5,8 @@ import { BILLING_MIGRATIONS } from '../billing/schema.js';
 import {
   HOUR, TRIAL_EMAIL_MIGRATIONS, TRIAL_EMAIL_STEPS, findDue, runTrialEmails, startTrialEmailsJob,
 } from './trialEmails.js';
+import { WEEKLY_EMAIL_MIGRATIONS } from '../weeklyEmail/prefs.js';
+import { createOptOutStore } from '../emailOptOut.js';
 import { ENDING_SUBJECT } from '../trialEmails/template.js';
 
 const NOW = Date.parse('2026-12-22T12:00:00Z');
@@ -17,7 +19,7 @@ const step = id => TRIAL_EMAIL_STEPS.find(s => s.id === id);
 
 function world({ billing = false } = {}) {
   const db = createMemoryDb({ users: true });
-  runMigrations(db, TRIAL_EMAIL_MIGRATIONS);
+  runMigrations(db, [...TRIAL_EMAIL_MIGRATIONS, ...WEEKLY_EMAIL_MIGRATIONS]);
   if (billing) runMigrations(db, BILLING_MIGRATIONS);
   const add = (id, { trialEnd, created = NOW - 3 * DAY, status = 'trial', sub = null, email = `${id}@example.com` }) =>
     db.prepare(`INSERT INTO users (id, email, name, trial_end_date, subscription_status, paddle_subscription_id, created_at)
@@ -126,6 +128,23 @@ describe('runTrialEmails', () => {
     expect((await runTrialEmails({ db, send: throws, appUrl: APP, now: NOW + HOUR, log: quietLog() })).failed).toBe(1);
     const ok = vi.fn(async () => ACCEPTED);
     expect((await runTrialEmails({ db, send: ok, appUrl: APP, now: NOW + 2 * HOUR, log: quietLog() })).sent).toBe(1);
+  });
+
+  it('carries a personal unsubscribe link, and leaves out whoever used it', async () => {
+    const { db, add } = world();
+    add('a', { trialEnd: NOW + 20 * HOUR });
+    add('b', { trialEnd: NOW + 20 * HOUR });
+    createOptOutStore(db).stop('b');
+    const send = vi.fn(async () => ACCEPTED);
+    await runTrialEmails({ db, send, appUrl: APP, now: NOW, log: quietLog() });
+    expect(send).toHaveBeenCalledTimes(1);
+    const mail = send.mock.calls[0][0];
+    const url = mail.headers['List-Unsubscribe'].slice(1, -1);
+    expect(mail.to).toBe('a@example.com');
+    expect(url).toMatch(/^https:\/\/stopbiting\.test\/api\/email\/stop\/[\w-]+\.[\w-]+$/);
+    expect(mail.headers['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
+    expect(mail.html).toContain(`href="${url}"`);
+    expect(mail.text).toContain(`Unsubscribe: ${url}`);
   });
 
   it('stops at the cap', async () => {

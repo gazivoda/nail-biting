@@ -13,6 +13,7 @@ import { dirname, join } from 'path';
 import { randomBytes, createHmac } from 'crypto';
 import { sendWelcomeEmail, sendAdminNotification, sendEmail, ADMIN_EMAIL } from './email.js';
 import { startTrialEmailsJob } from './server/jobs/trialEmails.js';
+import { startFreePlanEmailJob } from './server/jobs/freePlanEmail.js';
 import { registerRoutes } from './server/routes/index.js';
 import { createGoogleLinker } from './server/auth/googleLink.js';
 import { clientIp } from './server/auth/session.js';
@@ -3234,6 +3235,8 @@ if (!ELECTRON_PROTOCOL) {
     lifetimeUsd: () => (lifetimeOnSale ? `$${lifetimePriceUsd()}` : null),
     freePlan: flags.isOn('free_tier'),
   });
+  // Locked: it only counts, until the owner approves the number (SEND_APPROVED in the job).
+  if (flags.isOn('free_tier')) startFreePlanEmailJob({ db, send: sendEmail, appUrl: APP_URL, ownerEmail: ADMIN_EMAIL });
 }
 
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

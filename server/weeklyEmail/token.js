@@ -13,6 +13,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const CONTEXT = 'weekly-summary-unsubscribe:v1:';
+/** The link that stops every optional email (server/emailOptOut.js). A separate context: neither link can do the other's job. */
+export const STOP_ALL_CONTEXT = 'stop-all-email:v1:';
 /** Longest user id we will put in a link (Google subjects are about 21 digits, WS8 ids are uuids). */
 const MAX_USER_ID_BYTES = 128;
 const MAC_BYTES = 32;
@@ -23,15 +25,15 @@ export function newUnsubscribeSecret() {
   return randomBytes(32).toString('base64url');
 }
 
-function mac(secret, userId) {
-  return createHmac('sha256', secret).update(CONTEXT + userId).digest();
+function mac(secret, userId, context) {
+  return createHmac('sha256', secret).update(context + userId).digest();
 }
 
-export function signUnsubscribeToken(userId, secret) {
+export function signUnsubscribeToken(userId, secret, context = CONTEXT) {
   const id = String(userId);
   if (Buffer.byteLength(id) > MAX_USER_ID_BYTES) throw new Error('user id too long for an unsubscribe token');
   if (typeof secret !== 'string' || secret.length < 16) throw new Error('unsubscribe secret missing or too short');
-  return `${Buffer.from(id).toString('base64url')}.${mac(secret, id).toString('base64url')}`;
+  return `${Buffer.from(id).toString('base64url')}.${mac(secret, id, context).toString('base64url')}`;
 }
 
 /**
@@ -56,9 +58,9 @@ export function readUnsubscribeToken(token) {
  * True only if `token` was made for the user it names with exactly this `secret`.
  * Use readUnsubscribeToken first to learn whose secret to look up.
  */
-export function verifyUnsubscribeToken(token, secret) {
+export function verifyUnsubscribeToken(token, secret, context = CONTEXT) {
   const parsed = readUnsubscribeToken(token);
   if (!parsed || typeof secret !== 'string' || secret.length < 16) return false;
-  const expected = mac(secret, parsed.userId);
+  const expected = mac(secret, parsed.userId, context);
   return expected.length === parsed.mac.length && timingSafeEqual(expected, parsed.mac);
 }

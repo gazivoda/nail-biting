@@ -62,6 +62,7 @@ shared/                   WS9: plans.js (TRIAL_DAYS and the other plan numbers),
                           plain JS + .d.ts, imported by src/, server/, scripts/ and vite.config.ts
 email.js                  Resend: welcome, feedback, admin notice, generic sendEmail()
 (trial emails: server/jobs/trialEmails.js, hourly: a reminder about a day before a trial ends, a follow-up a day after)
+(one-time free plan email: server/jobs/freePlanEmail.js, locked until SEND_APPROVED; server/emailOptOut.js: the stop link in both)
 src/
   App.tsx                 path-based routing; AuthProvider > AppRouter (Landing | Paywall | tabbed app)
   main.tsx                React root + service worker registration
